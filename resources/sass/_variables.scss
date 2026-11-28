@@ -1,0 +1,10 @@
+// Saidi oma Sass-muutujad.
+// NB: Bootstrap laaditakse valmis CSS-ina (public/vendor), seega Bootstrapi Sass-muutujad siin ei mõju.
+// Bootstrapi välimust muudetakse CSS-muutujatega failis app.scss (:root { --bs-... }).
+
+// Ekraanilaiused (samad mis Bootstrapis)
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+
+// Loetava tekstiveeru laius
+$reading-width: 70ch;

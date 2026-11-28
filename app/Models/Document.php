@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Models;
+
+use App\Support\Slug;
+use Database\Factories\DocumentFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Facades\Storage;
+
+#[Fillable([
+    'category_id', 'title', 'slug', 'header_image', 'summary',
+    'body', 'keywords', 'sort_order', 'is_published',
+])]
+class Document extends Model
+{
+    /** @use HasFactory<DocumentFactory> */
+    use HasFactory;
+
+    protected function casts(): array
+    {
+        return [
+            'is_published' => 'boolean',
+            'sort_order' => 'integer',
+        ];
+    }
+
+    protected static function booted(): void
+    {
+        // Lühinimi genereeritakse pealkirjast, kui seda pole sisestatud
+        static::saving(function (Document $document) {
+            if (blank($document->slug)) {
+                $document->slug = Slug::unique(static::class, $document->title, $document->id);
+            }
+        });
+
+        // Kustutamisel eemaldatakse päise pilt ja viited (koos failidega)
+        static::deleting(function (Document $document) {
+            if ($document->header_image) {
+                Storage::disk('public')->delete($document->header_image);
+            }
+
+            $document->links()->get()->each->delete();
+        });
+    }
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function links(): MorphMany
+    {
+        return $this->morphMany(Link::class, 'linkable')->orderBy('sort_order')->orderBy('id');
+    }
+
+    // Päise pildi avalik URL või null
+    public function headerImageUrl(): ?string
+    {
+        return $this->header_image ? Storage::disk('public')->url($this->header_image) : null;
+    }
+
+    #[Scope]
+    protected function published(Builder $query): void
+    {
+        $query->where('is_published', true);
+    }
+
+    #[Scope]
+    protected function ordered(Builder $query): void
+    {
+        $query->orderBy('sort_order')->orderBy('id');
+    }
+}

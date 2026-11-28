@@ -1,0 +1,20 @@
+// Saidi oma stiilid (Bootstrap 5.3 laaditakse eraldi: public/vendor/bootstrap)
+@use 'variables' as *;
+
+// Bootstrapi CSS-muutujate kohandamine
+:root {
+    --bs-body-bg: #f8f9fa;
+    --bs-body-color: #212529;
+    --bs-link-color-rgb: 13, 79, 140;
+    --bs-link-hover-color-rgb: 8, 54, 97;
+}
+
+// Loetav tekstiveerg (dokumendid, laulud)
+.reading {
+    max-width: $reading-width;
+}
+
+// Administreerimisliides
+.admin-body {
+    min-height: 100vh;
+}
