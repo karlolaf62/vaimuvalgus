@@ -17,7 +17,8 @@ const packages = {
         ['bootstrap/dist/js/bootstrap.bundle.min.js', 'bootstrap/js/bootstrap.bundle.min.js'],
         ['bootstrap/dist/js/bootstrap.bundle.min.js.map', 'bootstrap/js/bootstrap.bundle.min.js.map'],
     ],
-    // Hiljem: tinymce: [['tinymce', 'tinymce']],
+    // TinyMCE vajab kogu kausta (teemad, skin'id, ikoonid, pluginad)
+    tinymce: [['tinymce', 'tinymce']],
 };
 
 let copied = 0;

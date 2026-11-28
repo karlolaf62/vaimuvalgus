@@ -1022,6 +1022,7 @@ __metadata:
     bootstrap: "npm:^5.3.9"
     concurrently: "npm:^10.0.3"
     sass: "npm:^1.56.1"
+    tinymce: "npm:^8"
     vite: "npm:^8.0.0"
   dependenciesMeta:
     "@laravel/multiplex":
@@ -1192,6 +1193,13 @@ __metadata:
     fdir: "npm:^6.5.0"
     picomatch: "npm:^4.0.4"
   checksum: 10c0/7f7bb0f197c88bc4b20c231e0deca4240ca3bf313a88f5a7fee93a872b84966a4d50220947c0455ad07a60b3b360961c5b7fd979222aeb716a9f99b412002e4c
+  languageName: node
+  linkType: hard
+
+"tinymce@npm:^8":
+  version: 8.11.0
+  resolution: "tinymce@npm:8.11.0"
+  checksum: 10c0/11c22226a8e38cc55e4e7204c331e2d0f918a1c8ebf1aa9af4b37949de17ab13020f9c6701ef68100d76199b36a0565c6fbc49a3eaa69f267fa7bdffbd2c1e44
   languageName: node
   linkType: hard
 

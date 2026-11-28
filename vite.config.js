@@ -22,6 +22,8 @@ export default defineConfig(({ mode }) => ({
             // Sisendid: igast sisendist tekib js/<nimi>.js (+ style/<nimi>.css, kui see impordib stiile)
             input: {
                 app: resolve(import.meta.dirname, 'resources/js/app.js'),
+                // TinyMCE käivitamine (ainult vormidel, kus on rich-text redaktor)
+                editor: resolve(import.meta.dirname, 'resources/js/editor.js'),
             },
             output: {
                 entryFileNames: 'js/[name].js',

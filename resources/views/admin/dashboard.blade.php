@@ -17,7 +17,10 @@
 </div>
 
 <div class="row g-3">
-    @foreach (['Viimati muudetud dokumendid' => $latestDocuments, 'Viimati muudetud laulud' => $latestSongs] as $heading => $items)
+    @foreach ([
+        'Viimati muudetud dokumendid' => [$latestDocuments, 'admin.documents.edit'],
+        'Viimati muudetud laulud' => [$latestSongs, 'admin.songs.edit'],
+    ] as $heading => [$items, $editRoute])
         <div class="col-lg-6">
             <div class="card h-100">
                 <div class="card-header">{{ $heading }}</div>
@@ -25,7 +28,11 @@
                     @forelse ($items as $item)
                         <li class="list-group-item d-flex justify-content-between align-items-center">
                             <span>
-                                {{ $item->title }}
+                                @if (Route::has($editRoute))
+                                    <a href="{{ route($editRoute, $item) }}">{{ $item->title }}</a>
+                                @else
+                                    {{ $item->title }}
+                                @endif
                                 @unless ($item->is_published)
                                     <span class="badge text-bg-secondary ms-1">mustand</span>
                                 @endunless

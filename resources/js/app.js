@@ -10,3 +10,16 @@ document.addEventListener('submit', (event) => {
         event.preventDefault();
     }
 });
+
+// Viite lisamise vorm: näita valitud liigile vastavat välja (URL või PDF-fail)
+document.addEventListener('change', (event) => {
+    if (!event.target.matches('[data-link-type]')) {
+        return;
+    }
+
+    const form = event.target.closest('form');
+
+    form.querySelectorAll('[data-link-field]').forEach((field) => {
+        field.hidden = field.dataset.linkField !== event.target.value;
+    });
+});

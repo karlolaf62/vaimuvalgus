@@ -12,6 +12,7 @@
         "bootstrap": "^5.3.9",
         "concurrently": "^10.0.3",
         "sass": "^1.56.1",
+        "tinymce": "^8",
         "vite": "^8.0.0"
     },
     "optionalDependencies": {
