@@ -14,11 +14,15 @@
 
         <div class="mb-3">
             <label for="lyrics" class="form-label">Sõnad</label>
-            {{-- TinyMCE redaktor 'lyrics' seadistusega; akordide plugin lisandub hiljem --}}
+            {{-- TinyMCE redaktor 'lyrics' seadistusega (akordide plugin: resources/js/tinymce/chords.js) --}}
             <textarea id="lyrics" name="lyrics" rows="20" data-editor="lyrics"
                       data-base-url="{{ asset('vendor/tinymce') }}"
                       class="form-control @error('lyrics') is-invalid @enderror">{{ old('lyrics', $song->lyrics) }}</textarea>
-            <div class="form-text">Iga rida eraldi lõiguna (Enter). Akordide lisamise nupp tuleb järgmises etapis.</div>
+            <div class="form-text">
+                Iga rida eraldi lõiguna (Enter). <b>Akord</b> (Ctrl+Shift+K) lisab akordi kursori kohale, topeltklikk akordil muudab seda.
+                <b>Laulu osa</b> märgib valitud read salmiks, refrääniks vms. <b>↳ Refr.</b> lisab refrääni viite.
+                <b>Impordi</b> teisendab kleebitud teksti (ChordPro või akordid rea kohal).
+            </div>
             @error('lyrics')
                 <div class="invalid-feedback d-block">{{ $message }}</div>
             @enderror

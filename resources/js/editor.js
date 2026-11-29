@@ -2,6 +2,11 @@
 // TinyMCE ise laaditakse eraldi failist public/vendor/tinymce/tinymce.min.js (globaalne window.tinymce).
 // Redaktor luuakse igale tekstiväljale, millel on atribuut data-editor="<seadistus>".
 
+import { registerChordsPlugin } from './tinymce/chords.js';
+
+// Akordide plugin registreeritakse enne redaktori loomist (TinyMCE ei laadi seda eraldi failist)
+registerChordsPlugin(window.tinymce);
+
 // Laulusõnade märgendite näitamine redaktoris (akord sildina rea sees, laulu osad äärejoonega)
 const lyricsContentStyle = `
     body { font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
@@ -9,8 +14,9 @@ const lyricsContentStyle = `
     section.song-part { border-left: 3px solid #adb5bd; padding-left: 10px; margin: 0 0 1em; }
     section.song-part[data-part="chorus"] { border-left-color: #0d6efd; }
     section.song-part[data-part="bridge"] { border-left-color: #6f42c1; }
-    span.chord { background: #e7f1ff; color: #0a3d6e; border-radius: 3px; padding: 0 3px;
-        font-size: .8em; font-weight: 600; vertical-align: .15em; }
+    span.chord { background: #e7f1ff; color: #0a3d6e; border-radius: 3px; padding: 0 3px; margin: 0 1px;
+        font-size: .8em; font-weight: 600; vertical-align: .15em; cursor: pointer; }
+    span.chord:hover { background: #cfe2ff; }
     p.song-ref::before { content: "↳ Refr."; font-style: italic; color: #6c757d; }
 `;
 
@@ -24,10 +30,10 @@ const presets = {
         height: 520,
     },
 
-    // Laulusõnad: lihtne redaktor; akordide ja laulu osade nupud lisab hiljem plugin (lyrics-editor.md)
+    // Laulusõnad koos akordidega (plugin: resources/js/tinymce/chords.js, kirjeldus: lyrics-editor.md)
     lyrics: {
-        plugins: 'code',
-        toolbar: 'undo redo | bold italic | removeformat | code',
+        plugins: 'code chords',
+        toolbar: 'undo redo | chord songpart chorusref | importsong | bold italic | removeformat | code',
         height: 560,
         // Akordid, laulu osad ja refrääni viide peavad redaktoris alles jääma
         extended_valid_elements: 'section[class|data-part],span[class|data-chord|contenteditable],p[class|data-ref]',

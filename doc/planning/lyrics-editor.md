@@ -74,9 +74,11 @@ Avalikul lehel kuvatakse metaandmed laulu all väikeses kirjas (nt "Sõnad: … 
 Akordi juur ja bass on ranged; lõpp (akordi liik) on vaba, sest transponeerimine seda ei puuduta.
 
 ```
-^([A-G])([#b]?)([^/\s]{0,12})(?:/([A-G])([#b]?))?$
-  juur   märk    lõpp          bass (valikuline)
+^([A-G])([#b]?)([A-Za-z0-9#+()°ø-]{0,12})(?:/([A-G])([#b]?))?$
+  juur   märk    lõpp                         bass (valikuline)
 ```
+
+Lõpus on lubatud ainult tähed, numbrid ja `# + - ( ) ° ø`, et HTML-i erimärgid (`< > " ' &`) ei saaks akordi sisse sattuda (muudetud 29.11.2026). Muster on failides `app/Support/Chord.php` ja `resources/js/chords-core.js`.
 
 Näited: `A`, `Bm7#3`, `F#m`, `Bbmaj7`, `Csus4`, `Dadd9`, `C/E`, `G/F#`, `E7(b9)`.
 Vigaseks loetakse nt `H`, `Am B` (tühik), `x7`.
@@ -248,15 +250,15 @@ app/Support/HtmlCleaner.php        laulude profiil (lubatud märgendid + akordi 
 
 ## 8. Arendusjärjekord (etapp 13 osad)
 
-1. `chords-core.js`: süntaks + transponeerimine.
-2. TinyMCE plugin: akordi lisamine/muutmine/kustutamine.
-3. Laulu osad.
+1. ✅ `chords-core.js`: süntaks + transponeerimine + import (29.11.2026).
+2. ✅ TinyMCE plugin: akordi lisamine/muutmine/kustutamine.
+3. ✅ Laulu osad.
 4. `HtmlCleaner` laulude profiil + `ChordRenderer` + testid.
 5. Avalik laululeht: kuvamine, peitmine, transponeerimine, kirjasuurus.
 6. Täisekraan + wake lock.
 7. Prindivaade.
-8. Import (ChordPro / akordid rea kohal).
-9. Refrääni viide (redaktor + kuvamine).
+8. ✅ Import (ChordPro / akordid rea kohal).
+9. Refrääni viide (✅ redaktor, kuvamine koos avaliku lehega).
 10. Automaatne kerimine.
 11. Laulude nimekirjad (punkt 10), eraldi etapina pärast avaliku poole põhiosa.
 

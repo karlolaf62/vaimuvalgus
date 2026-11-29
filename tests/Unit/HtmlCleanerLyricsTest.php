@@ -74,8 +74,10 @@ class HtmlCleanerLyricsTest extends TestCase
     {
         return [
             ['A', true], ['Bm7#3', true], ['F#m', true], ['Bbmaj7', true], ['Csus4', true],
-            ['Dadd9', true], ['C/E', true], ['G/F#', true], ['E7(b9)', true],
+            ['Dadd9', true], ['C/E', true], ['G/F#', true], ['E7(b9)', true], ['C°', true], ['Cø7', true],
             ['H', false], ['H7', false], ['Am B', false], ['x7', false], ['', false], ['C/H', false],
+            // HTML-i erimärgid ei tohi akordi sisse sattuda
+            ['A"><b', false], ["A'x", false], ['A<b>', false], ['A&amp;', false],
         ];
     }
 }
