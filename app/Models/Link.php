@@ -45,6 +45,38 @@ class Link extends Model
         return $this->type === LinkType::File;
     }
 
+    // Faili suurus baitides (ainult failiviidetel, kui fail on olemas)
+    public function fileSize(): ?int
+    {
+        if (! $this->isFile() || ! $this->file_path || ! Storage::disk('public')->exists($this->file_path)) {
+            return null;
+        }
+
+        return Storage::disk('public')->size($this->file_path);
+    }
+
+    // Faili suurus loetaval kujul, nt "230 MB", "1,5 MB", "340 KB" (ilma intl laienduseta)
+    public function fileSizeLabel(): ?string
+    {
+        $bytes = $this->fileSize();
+
+        if ($bytes === null) {
+            return null;
+        }
+
+        if ($bytes >= 1024 ** 3) {
+            return number_format($bytes / 1024 ** 3, 1, ',', ' ').' GB';
+        }
+
+        if ($bytes >= 1024 ** 2) {
+            $mb = $bytes / 1024 ** 2;
+
+            return number_format($mb, $mb >= 10 ? 0 : 1, ',', ' ').' MB';
+        }
+
+        return max(1, (int) round($bytes / 1024)).' KB';
+    }
+
     // Aadress, kuhu viide avalikul poolel suunab
     public function href(): ?string
     {

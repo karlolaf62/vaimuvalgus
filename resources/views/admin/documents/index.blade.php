@@ -12,7 +12,7 @@
 <form method="GET" action="{{ route('admin.documents.index') }}" class="row g-2 align-items-end mb-3">
     <div class="col-sm-6 col-lg-4">
         <label for="q" class="form-label small mb-1">Otsi pealkirjast</label>
-        <input type="search" id="q" name="q" value="{{ $filters['q'] }}" class="form-control">
+        <input type="search" id="q" name="q" value="{{ $filters['q'] }}" class="form-control" data-clear-search>
     </div>
     <div class="col-sm-6 col-lg-3">
         <label for="category" class="form-label small mb-1">Kategooria</label>

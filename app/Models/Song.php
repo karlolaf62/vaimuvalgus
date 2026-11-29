@@ -63,6 +63,19 @@ class Song extends Model
         $query->where('is_published', true);
     }
 
+    // Avalikul poolel nähtav: avaldatud ja ei ole peidetud kategoorias (kategooriata laul on nähtav)
+    #[Scope]
+    protected function publiclyVisible(Builder $query): void
+    {
+        $query->where('is_published', true)
+            ->whereDoesntHave('category', fn (Builder $query) => $query->where('is_hidden', true));
+    }
+
+    public function isPubliclyVisible(): bool
+    {
+        return $this->is_published && ! $this->category?->is_hidden;
+    }
+
     // Tähestikuline järjestus (MariaDB-s eesti collation'iga)
     #[Scope]
     protected function alphabetical(Builder $query): void

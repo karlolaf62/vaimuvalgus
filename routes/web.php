@@ -1,15 +1,22 @@
 <?php
 
-use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\DocumentController;
-use App\Http\Controllers\Admin\LinkController;
-use App\Http\Controllers\Admin\SongController;
+use App\Http\Controllers\Admin;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SongController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-// Avalik pool (täiendatakse 4. etapis)
-Route::view('/', 'home')->name('home');
+// Avalik pool
+Route::get('/', HomeController::class)->name('home');
+
+Route::get('/dokumendid', [DocumentController::class, 'index'])->name('documents.index');
+Route::get('/dokumendid/{categorySlug}', [DocumentController::class, 'index'])->name('documents.category');
+Route::get('/dokument/{document:slug}', [DocumentController::class, 'show'])->name('documents.show');
+
+Route::get('/laulud', [SongController::class, 'index'])->name('songs.index');
+Route::get('/laulud/{categorySlug}', [SongController::class, 'index'])->name('songs.category');
+Route::get('/laul/{song:slug}', [SongController::class, 'show'])->name('songs.show');
 
 // Sisselogimine; registreerimine, parooli lähtestamine ja e-posti kinnitamine on välja lülitatud
 Auth::routes([
@@ -21,25 +28,28 @@ Auth::routes([
 
 // Administreerimisliides
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', DashboardController::class)->name('dashboard');
+    Route::get('/', Admin\DashboardController::class)->name('dashboard');
 
-    Route::resource('categories', CategoryController::class)->except('show');
+    Route::resource('categories', Admin\CategoryController::class)->except('show');
 
-    Route::resource('documents', DocumentController::class)->except('show');
-    Route::post('documents/{document}/move/{direction}', [DocumentController::class, 'move'])
+    Route::resource('documents', Admin\DocumentController::class)->except('show');
+    Route::post('documents/{document}/move/{direction}', [Admin\DocumentController::class, 'move'])
         ->whereIn('direction', ['up', 'down'])
         ->name('documents.move');
 
-    Route::resource('songs', SongController::class)->except('show');
+    Route::resource('songs', Admin\SongController::class)->except('show');
 
     // Viited: lisamine dokumendile või muusikapalale (morph map'i nimi), muutmine, kustutamine, järjestus
-    Route::post('{linkableType}/{linkableId}/links', [LinkController::class, 'store'])
+    Route::post('{linkableType}/{linkableId}/links', [Admin\LinkController::class, 'store'])
         ->whereIn('linkableType', ['document', 'song'])
         ->whereNumber('linkableId')
         ->name('links.store');
-    Route::put('links/{link}', [LinkController::class, 'update'])->name('links.update');
-    Route::delete('links/{link}', [LinkController::class, 'destroy'])->name('links.destroy');
-    Route::post('links/{link}/move/{direction}', [LinkController::class, 'move'])
+    Route::put('links/{link}', [Admin\LinkController::class, 'update'])->name('links.update');
+    Route::delete('links/{link}', [Admin\LinkController::class, 'destroy'])->name('links.destroy');
+    Route::post('links/{link}/move/{direction}', [Admin\LinkController::class, 'move'])
         ->whereIn('direction', ['up', 'down'])
         ->name('links.move');
+
+    // Suurte PDF-failide üleslaadimine tükkidena
+    Route::post('uploads/chunk', [Admin\UploadController::class, 'chunk'])->name('uploads.chunk');
 });

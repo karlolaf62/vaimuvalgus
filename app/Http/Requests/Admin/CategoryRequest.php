@@ -25,6 +25,7 @@ class CategoryRequest extends FormRequest
         $this->merge([
             'slug' => $this->filled('slug') ? mb_strtolower(trim((string) $this->input('slug'))) : null,
             'sort_order' => $this->filled('sort_order') ? $this->input('sort_order') : 0,
+            'is_hidden' => $this->boolean('is_hidden'),
         ]);
     }
 
@@ -44,6 +45,7 @@ class CategoryRequest extends FormRequest
                     ->ignore($this->route('category')),
             ],
             'sort_order' => ['integer', 'min:0', 'max:65535'],
+            'is_hidden' => ['boolean'],
         ];
     }
 

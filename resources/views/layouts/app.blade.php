@@ -3,11 +3,11 @@
 <head>
     @include('layouts.partials.head')
 </head>
-<body>
-    {{-- Avaliku poole paigutus (täiendatakse 4. etapis) --}}
-    <nav class="navbar navbar-expand-md bg-white border-bottom">
+<body class="d-flex flex-column min-vh-100 @yield('body_class')">
+    {{-- Avaliku poole paigutus --}}
+    <nav class="navbar navbar-expand-md bg-body border-bottom site-nav">
         <div class="container">
-            <a class="navbar-brand fw-semibold" href="{{ url('/') }}">{{ config('app.name') }}</a>
+            <a class="navbar-brand fw-semibold" href="{{ route('home') }}">{{ config('app.name') }}</a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                     aria-controls="mainNav" aria-expanded="false" aria-label="Menüü">
@@ -15,7 +15,15 @@
             </button>
 
             <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link @if (request()->routeIs('documents.*')) active @endif" href="{{ route('documents.index') }}">Dokumendid</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link @if (request()->routeIs('songs.*')) active @endif" href="{{ route('songs.index') }}">Laulud</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
                     @auth
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('admin.dashboard') }}">Haldus</a>
@@ -26,9 +34,13 @@
         </div>
     </nav>
 
-    <main class="py-4">
+    <main class="flex-grow-1 py-4">
         @yield('content')
     </main>
+
+    <footer class="border-top py-3 small text-body-secondary site-footer">
+        <div class="container">{{ config('app.name') }}</div>
+    </footer>
 
     @include('layouts.partials.scripts')
 </body>

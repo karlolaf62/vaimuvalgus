@@ -19,12 +19,23 @@ class LinkRequest extends FormRequest
 
     public function rules(): array
     {
+        $isFile = $this->input('type') === LinkType::File->value;
+
         return [
             'type' => ['required', Rule::enum(LinkType::class)],
             'label' => ['required', 'string', 'max:255'],
             'url' => ['nullable', 'required_if:type,url', 'url:http,https', 'max:2048'],
-            // PDF max 20 MB
-            'file' => ['nullable', 'required_if:type,file', 'file', 'mimes:pdf', 'max:20480'],
+
+            // PDF: tavaliselt tükkidena üles laaditud (upload_id, vt App\Support\ChunkedUpload);
+            // otse vormiga saatmine on varuvariant väikestele failidele (nt kui JavaScript ei tööta)
+            'upload_id' => ['nullable', 'uuid'],
+            'file' => [
+                'nullable',
+                Rule::requiredIf($isFile && ! $this->filled('upload_id')),
+                'file',
+                'mimes:pdf',
+                'max:20480',
+            ],
         ];
     }
 
@@ -32,7 +43,7 @@ class LinkRequest extends FormRequest
     {
         return [
             'url.required_if' => 'Sisesta veebiaadress.',
-            'file.required_if' => 'Vali PDF-fail.',
+            'file.required' => 'Vali PDF-fail.',
         ];
     }
 }

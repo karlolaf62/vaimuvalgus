@@ -6,6 +6,7 @@ use App\Enums\LinkType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\LinkRequest;
 use App\Models\Link;
+use App\Support\ChunkedUpload;
 use App\Support\Ordering;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -26,7 +27,13 @@ class LinkController extends Controller
             'sort_order' => Ordering::next($linkable->links()->getQuery()),
         ];
 
-        if ($type === LinkType::File) {
+        if ($type === LinkType::File && $request->filled('upload_id')) {
+            // Tükkidena üles laaditud suur fail
+            $upload = ChunkedUpload::claim($request->user()->id, $request->validated('upload_id'));
+            $data['file_path'] = $upload['path'];
+            $data['original_filename'] = $upload['name'];
+        } elseif ($type === LinkType::File) {
+            // Väike fail otse vormiga
             $file = $request->file('file');
             $data['file_path'] = $file->store('links', 'public');
             $data['original_filename'] = mb_substr($file->getClientOriginalName(), 0, 255);

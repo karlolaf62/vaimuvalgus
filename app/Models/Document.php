@@ -71,6 +71,19 @@ class Document extends Model
         $query->where('is_published', true);
     }
 
+    // Avalikul poolel nähtav: avaldatud ja kategooria ei ole peidetud
+    #[Scope]
+    protected function publiclyVisible(Builder $query): void
+    {
+        $query->where('is_published', true)
+            ->whereHas('category', fn (Builder $query) => $query->where('is_hidden', false));
+    }
+
+    public function isPubliclyVisible(): bool
+    {
+        return $this->is_published && ! $this->category?->is_hidden;
+    }
+
     #[Scope]
     protected function ordered(Builder $query): void
     {

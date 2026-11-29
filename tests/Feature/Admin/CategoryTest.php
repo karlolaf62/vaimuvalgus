@@ -134,6 +134,42 @@ class CategoryTest extends TestCase
         $this->assertModelMissing($category);
     }
 
+    public function test_category_can_be_hidden_and_shown(): void
+    {
+        $this->post('/admin/categories', ['type' => 'song', 'name' => 'Uued laulud', 'is_hidden' => '1'])
+            ->assertSessionHasNoErrors();
+
+        $category = Category::sole();
+        $this->assertTrue($category->is_hidden);
+
+        $this->get('/admin/categories')->assertSee('peidetud');
+
+        $this->put("/admin/categories/{$category->id}", [
+            'type' => 'song',
+            'name' => 'Uued laulud',
+            'slug' => $category->slug,
+            'is_hidden' => '0',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertFalse($category->fresh()->is_hidden);
+    }
+
+    public function test_edit_page_offers_delete_only_for_empty_category(): void
+    {
+        $empty = Category::factory()->song()->create();
+        $full = Category::factory()->song()->create();
+        Song::factory()->for($full)->count(2)->create();
+
+        $this->get("/admin/categories/{$empty->id}/edit")
+            ->assertOk()
+            ->assertSee('Kustuta kategooria</button>', false);
+
+        $this->get("/admin/categories/{$full->id}/edit")
+            ->assertOk()
+            ->assertSee('2 laulu')
+            ->assertDontSee('Kustuta kategooria</button>', false);
+    }
+
     public function test_category_with_content_cannot_be_deleted(): void
     {
         $category = Category::factory()->song()->create();

@@ -24,6 +24,8 @@ export default defineConfig(({ mode }) => ({
                 app: resolve(import.meta.dirname, 'resources/js/app.js'),
                 // TinyMCE käivitamine (ainult vormidel, kus on rich-text redaktor)
                 editor: resolve(import.meta.dirname, 'resources/js/editor.js'),
+                // Avaliku laululehe tööriistad (akordid, transponeerimine, kerimine, täisekraan)
+                song: resolve(import.meta.dirname, 'resources/js/song.js'),
             },
             output: {
                 entryFileNames: 'js/[name].js',

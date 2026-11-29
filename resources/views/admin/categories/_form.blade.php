@@ -42,6 +42,14 @@
     @enderror
 </div>
 
+<div class="form-check form-switch mb-3">
+    <input type="hidden" name="is_hidden" value="0">
+    <input class="form-check-input" type="checkbox" role="switch" id="is_hidden" name="is_hidden" value="1"
+           @checked(old('is_hidden', $category->is_hidden))>
+    <label class="form-check-label" for="is_hidden">Peidetud</label>
+    <div class="form-text">Peidetud kategooriat ja selle sisu avalikul lehel ei näidata (ka avaldatud laule). Sobib uue kategooria ettevalmistamiseks.</div>
+</div>
+
 <div class="mb-4">
     <label for="sort_order" class="form-label">Järjekord</label>
     <input type="number" id="sort_order" name="sort_order" value="{{ old('sort_order', $category->sort_order) }}"

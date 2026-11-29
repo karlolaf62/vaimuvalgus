@@ -1,0 +1,111 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Category;
+use App\Models\Document;
+use App\Models\Link;
+use App\Models\Song;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PublicDocumentTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_home_shows_latest_documents_and_categories(): void
+    {
+        $articles = Category::factory()->document()->create(['name' => 'Artiklid']);
+        $hidden = Category::factory()->document()->create(['name' => 'Salajane kategooria', 'is_hidden' => true]);
+        $songs = Category::factory()->song()->create(['name' => 'Ülistuslaulud']);
+
+        Document::factory()->for($articles)->create(['title' => 'Avaldatud artikkel']);
+        Document::factory()->for($articles)->draft()->create(['title' => 'Mustandi artikkel']);
+        Document::factory()->for($hidden)->create(['title' => 'Peidetud artikkel']);
+        Song::factory()->for($songs)->create();
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Avaldatud artikkel')
+            ->assertSee('Artiklid')
+            ->assertSee('Ülistuslaulud')
+            ->assertDontSee('Mustandi artikkel')
+            ->assertDontSee('Peidetud artikkel')
+            ->assertDontSee('Salajane kategooria');
+    }
+
+    public function test_documents_index_groups_by_category_in_manual_order(): void
+    {
+        $category = Category::factory()->document()->create(['name' => 'Õpetused']);
+        Document::factory()->for($category)->create(['title' => 'Teine', 'sort_order' => 2]);
+        Document::factory()->for($category)->create(['title' => 'Esimene', 'sort_order' => 1]);
+
+        $this->get('/dokumendid')
+            ->assertOk()
+            ->assertSee('Õpetused')
+            ->assertSeeInOrder(['Esimene', 'Teine']);
+    }
+
+    public function test_category_page_shows_only_its_documents(): void
+    {
+        $first = Category::factory()->document()->create(['slug' => 'artiklid']);
+        $second = Category::factory()->document()->create();
+        Document::factory()->for($first)->create(['title' => 'Siin']);
+        Document::factory()->for($second)->create(['title' => 'Mujal']);
+
+        $this->get('/dokumendid/artiklid')
+            ->assertOk()
+            ->assertSee('Siin')
+            ->assertDontSee('Mujal');
+    }
+
+    public function test_song_category_slug_is_not_a_document_category(): void
+    {
+        Category::factory()->song()->create(['slug' => 'joululaulud']);
+
+        $this->get('/dokumendid/joululaulud')->assertNotFound();
+    }
+
+    public function test_document_page_shows_content_and_meta(): void
+    {
+        $document = Document::factory()->create([
+            'title' => 'Tere tulemast',
+            'slug' => 'tere-tulemast',
+            'summary' => 'Lühike kokkuvõte',
+            'body' => '<p>Sisu <strong>tekst</strong></p>',
+        ]);
+        Link::factory()->for($document, 'linkable')->create(['label' => 'Lisalugemine']);
+
+        $this->get('/dokument/tere-tulemast')
+            ->assertOk()
+            ->assertSee('Tere tulemast')
+            ->assertSee('<p>Sisu <strong>tekst</strong></p>', false)
+            ->assertSee('<meta name="description" content="Lühike kokkuvõte">', false)
+            ->assertSee('Lisalugemine');
+    }
+
+    public function test_draft_and_hidden_category_documents_are_hidden_from_guests(): void
+    {
+        $hidden = Category::factory()->document()->create(['slug' => 'peidetud', 'is_hidden' => true]);
+        Document::factory()->draft()->create(['slug' => 'mustand']);
+        Document::factory()->for($hidden)->create(['slug' => 'peidetud-dokument']);
+
+        $this->get('/dokument/mustand')->assertNotFound();
+        $this->get('/dokument/peidetud-dokument')->assertNotFound();
+        $this->get('/dokumendid/peidetud')->assertNotFound();
+    }
+
+    public function test_admin_can_preview_draft_and_hidden_documents(): void
+    {
+        $hidden = Category::factory()->document()->create(['slug' => 'peidetud', 'is_hidden' => true]);
+        Document::factory()->draft()->create(['slug' => 'mustand']);
+        Document::factory()->for($hidden)->create(['slug' => 'peidetud-dokument', 'title' => 'Peidetud dokument']);
+
+        $this->actingAs(User::factory()->create());
+
+        $this->get('/dokument/mustand')->assertOk()->assertSee('mustand – avalikult nähtamatu');
+        $this->get('/dokument/peidetud-dokument')->assertOk()->assertSee('peidetud kategoorias – avalikult nähtamatu');
+        $this->get('/dokumendid/peidetud')->assertOk()->assertSee('Peidetud dokument');
+    }
+}

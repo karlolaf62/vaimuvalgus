@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['type', 'name', 'slug', 'sort_order'])]
+#[Fillable(['type', 'name', 'slug', 'sort_order', 'is_hidden'])]
 class Category extends Model
 {
     /** @use HasFactory<CategoryFactory> */
@@ -23,6 +23,7 @@ class Category extends Model
         return [
             'type' => CategoryType::class,
             'sort_order' => 'integer',
+            'is_hidden' => 'boolean',
         ];
     }
 
@@ -61,6 +62,13 @@ class Category extends Model
     protected function ofType(Builder $query, CategoryType $type): void
     {
         $query->where('type', $type);
+    }
+
+    // Avalikul poolel nähtavad kategooriad
+    #[Scope]
+    protected function visible(Builder $query): void
+    {
+        $query->where('is_hidden', false);
     }
 
     #[Scope]

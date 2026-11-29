@@ -39,7 +39,14 @@
                 </div>
 
                 <div class="small text-body-secondary mt-1 text-break">
-                    {{ $link->isFile() ? $link->original_filename : $link->url }}
+                    @if ($link->isFile())
+                        {{ $link->original_filename }}
+                        @if ($size = $link->fileSizeLabel())
+                            ({{ $size }})
+                        @endif
+                    @else
+                        {{ $link->url }}
+                    @endif
                 </div>
                 @if ($bag->has('label'))
                     <div class="invalid-feedback d-block">{{ $bag->first('label') }}</div>
@@ -54,8 +61,14 @@
     <div class="card-body border-top">
         <h2 class="h6 mb-3">Lisa viide</h2>
 
-        <form method="POST" action="{{ route('admin.links.store', [$linkableType, $linkable->id]) }}" enctype="multipart/form-data">
+        {{-- PDF laaditakse üles tükkidena (resources/js/chunked-upload.js), seejärel saadetakse vorm upload_id-ga --}}
+        <form method="POST" action="{{ route('admin.links.store', [$linkableType, $linkable->id]) }}" enctype="multipart/form-data"
+              data-chunked-upload
+              data-upload-url="{{ route('admin.uploads.chunk') }}"
+              data-chunk-size="{{ App\Support\ChunkedUpload::chunkSize() }}"
+              data-max-size="{{ App\Support\ChunkedUpload::maxSize() }}">
             @csrf
+            <input type="hidden" name="upload_id" value="">
 
             @php($selectedType = old('type', 'url'))
             <div class="mb-3">
@@ -88,8 +101,8 @@
                 </div>
 
                 <div class="col-md-6" data-link-field="file" @if ($selectedType !== 'file') hidden @endif>
-                    <label for="link_file" class="form-label">PDF-fail (max 20 MB)</label>
-                    <input type="file" id="link_file" name="file" accept="application/pdf"
+                    <label for="link_file" class="form-label">PDF-fail (max {{ config('uploads.max_mb') }} MB)</label>
+                    <input type="file" id="link_file" name="file" accept="application/pdf" data-chunked
                            class="form-control @if ($linkErrors->has('file')) is-invalid @endif">
                     @if ($linkErrors->has('file'))
                         <div class="invalid-feedback">{{ $linkErrors->first('file') }}</div>
@@ -100,6 +113,13 @@
                     <button type="submit" class="btn btn-primary w-100">Lisa</button>
                 </div>
             </div>
+
+            {{-- Üleslaadimise edenemine ja vead (chunked-upload.js) --}}
+            <div class="progress mt-3" style="height: 1.5rem" role="progressbar" aria-label="Üleslaadimine"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-upload-progress hidden>
+                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%">0%</div>
+            </div>
+            <div class="text-danger small mt-2" data-upload-error hidden></div>
         </form>
     </div>
 </div>

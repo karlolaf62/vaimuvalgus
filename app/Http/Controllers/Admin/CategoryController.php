@@ -52,9 +52,14 @@ class CategoryController extends Controller
 
     public function edit(Category $category): View
     {
+        $documentsCount = $category->documents()->count();
+        $songsCount = $category->songs()->count();
+
         return view('admin.categories.edit', [
             'category' => $category,
-            'hasContent' => $category->hasContent(),
+            'hasContent' => $documentsCount + $songsCount > 0,
+            'documentsCount' => $documentsCount,
+            'songsCount' => $songsCount,
         ]);
     }
 

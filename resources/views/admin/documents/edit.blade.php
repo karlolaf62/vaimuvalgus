@@ -3,6 +3,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <h1 class="h3 mb-0">Muuda dokumenti</h1>
+    <a href="{{ route('documents.show', $document->slug) }}" target="_blank" class="btn btn-outline-secondary ms-auto">Vaata saidil</a>
     <form method="POST" action="{{ route('admin.documents.destroy', $document) }}"
           data-confirm="Kas kustutada dokument „{{ $document->title }}” koos piltide ja viidetega?">
         @csrf

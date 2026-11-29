@@ -5,6 +5,17 @@
 
 <title>{{ isset($title) ? $title.' – ' : '' }}{{ config('app.name') }}</title>
 
+{{-- Kirjeldus ja jagamise eelvaade (Open Graph), kui leht need annab --}}
+@isset($description)
+    <meta name="description" content="{{ Str::limit($description, 160) }}">
+    <meta property="og:description" content="{{ Str::limit($description, 200) }}">
+@endisset
+<meta property="og:title" content="{{ $title ?? config('app.name') }}">
+<meta property="og:site_name" content="{{ config('app.name') }}">
+@isset($image)
+    <meta property="og:image" content="{{ $image }}">
+@endisset
+
 <link rel="stylesheet" href="{{ App\Support\Asset::url('vendor/bootstrap/css/bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ App\Support\Asset::url('build/style/app.css') }}">
 @stack('styles')

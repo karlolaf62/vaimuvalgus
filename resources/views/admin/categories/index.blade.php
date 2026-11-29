@@ -40,6 +40,9 @@
                     <tr>
                         <td>
                             <a href="{{ route('admin.categories.edit', $category) }}">{{ $category->name }}</a>
+                            @if ($category->is_hidden)
+                                <span class="badge text-bg-warning ms-1">peidetud</span>
+                            @endif
                         </td>
                         <td>{{ $category->type->label() }}</td>
                         <td><code>{{ $category->slug }}</code></td>

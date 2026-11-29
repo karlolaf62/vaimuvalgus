@@ -3,6 +3,7 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
     <h1 class="h3 mb-0">Muuda laulu</h1>
+    <a href="{{ route('songs.show', $song->slug) }}" target="_blank" class="btn btn-outline-secondary ms-auto">Vaata saidil</a>
     <form method="POST" action="{{ route('admin.songs.destroy', $song) }}"
           data-confirm="Kas kustutada laul „{{ $song->title }}” koos viidetega?">
         @csrf
