@@ -6,7 +6,7 @@
 <body class="admin-body">
     {{-- Administreerimisliidese paigutus --}}
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
+        <div class="container">
             <a class="navbar-brand" href="{{ route('admin.dashboard') }}">{{ config('app.name') }} · haldus</a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav"
@@ -57,7 +57,7 @@
         </div>
     </nav>
 
-    <main class="container-fluid py-4">
+    <main class="container py-4">
         @if (session('status'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 {{ session('status') }}

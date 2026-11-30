@@ -39,6 +39,35 @@ const clearSearch = (event) => {
 document.addEventListener('search', clearSearch, true);
 document.addEventListener('input', clearSearch);
 
+// Loendi kiirfilter: <input data-filter-list="#loendi-id">, loendi read [data-filter-item],
+// tühja tulemuse teade [data-filter-empty] samas lõigus. Suur- ja väiketähed ning täpid ei loe (päev = paev).
+// \p{M} = kõik diakriitilised märgid (täpid, tilded), mis NFD eraldab tähest
+const normalize = (text) => text.toLocaleLowerCase('et').normalize('NFD').replace(/\p{M}/gu, '');
+
+document.addEventListener('input', (event) => {
+    const input = event.target;
+
+    if (!input.matches?.('input[data-filter-list]')) {
+        return;
+    }
+
+    const list = document.querySelector(input.dataset.filterList);
+    const query = normalize(input.value.trim());
+    let visible = 0;
+
+    list?.querySelectorAll('[data-filter-item]').forEach((item) => {
+        const match = query === '' || normalize(item.textContent).includes(query);
+        item.hidden = !match;
+        visible += match ? 1 : 0;
+    });
+
+    const empty = list?.closest('section')?.querySelector('[data-filter-empty]');
+
+    if (empty) {
+        empty.hidden = visible > 0;
+    }
+});
+
 // Viite lisamise vorm: näita valitud liigile vastavat välja (URL või PDF-fail)
 document.addEventListener('change', (event) => {
     if (!event.target.matches('[data-link-type]')) {

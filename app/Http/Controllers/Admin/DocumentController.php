@@ -25,7 +25,14 @@ class DocumentController extends Controller
 
         $documents = Document::query()
             ->with('category:id,name')
-            ->when($search !== '', fn ($query) => $query->where('title', 'like', '%'.$search.'%'))
+            // Otsing pealkirjast ja peatükkidest (pealkiri, kirjakoht, kirjeldus)
+            ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search) {
+                $like = '%'.$search.'%';
+                $query->where('title', 'like', $like)
+                    ->orWhereHas('chapters', fn ($query) => $query->where('title', 'like', $like)
+                        ->orWhere('bible_passage', 'like', $like)
+                        ->orWhere('description', 'like', $like));
+            }))
             ->when($categoryId, fn ($query) => $query->where('category_id', $categoryId))
             ->when($status === 'published', fn ($query) => $query->where('is_published', true))
             ->when($status === 'draft', fn ($query) => $query->where('is_published', false))
@@ -73,7 +80,7 @@ class DocumentController extends Controller
 
     public function edit(Document $document): View
     {
-        $document->load('links');
+        $document->load(['links', 'chapters']);
 
         return view('admin.documents.edit', [
             'document' => $document,

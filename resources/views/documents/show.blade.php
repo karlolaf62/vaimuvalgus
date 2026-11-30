@@ -39,6 +39,48 @@
             {!! $document->body !!}
         </div>
 
+        {{-- Sisukord: peatükid / jutlused koos lingiga PDF-i leheküljele --}}
+        @if ($document->chapters->isNotEmpty())
+            @php($pdfUrl = $document->firstPdfLink()?->href())
+            <section class="mt-5 pt-3 border-top" id="sisukord">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h2 class="h5 mb-0">Sisukord <span class="text-body-secondary fw-normal small">({{ $document->chapters->count() }})</span></h2>
+                    @if ($document->chapters->count() > 5)
+                        <input type="search" class="form-control form-control-sm" style="max-width: 16rem"
+                               placeholder="Filtreeri sisukorda" aria-label="Filtreeri sisukorda"
+                               data-filter-list="#chapter-list">
+                    @endif
+                </div>
+
+                <ol class="list-unstyled chapter-list mb-0" id="chapter-list">
+                    @foreach ($document->chapters as $chapter)
+                        <li class="chapter py-2 border-bottom" data-filter-item>
+                            <div class="d-flex justify-content-between gap-3">
+                                <div>
+                                    <span class="text-body-secondary me-1">{{ $loop->iteration }}.</span>
+                                    <strong>{{ $chapter->title }}</strong>
+                                    @if ($chapter->bible_passage || $chapter->date)
+                                        <div class="small text-body-secondary">
+                                            {{ $chapter->bible_passage }}
+                                            @if ($chapter->bible_passage && $chapter->date) · @endif
+                                            {{ $chapter->date?->format('d.m.Y') }}
+                                        </div>
+                                    @endif
+                                </div>
+                                @if ($pageUrl = $chapter->pdfPageUrl($pdfUrl))
+                                    <a href="{{ $pageUrl }}" target="_blank" rel="noopener" class="small text-nowrap">lk {{ $chapter->pdf_page }} →</a>
+                                @endif
+                            </div>
+                            @if ($chapter->description)
+                                <p class="small mb-0 mt-1">{!! nl2br(e($chapter->description)) !!}</p>
+                            @endif
+                        </li>
+                    @endforeach
+                </ol>
+                <p class="text-body-secondary small mt-2" data-filter-empty hidden>Sisukorrast ei leitud.</p>
+            </section>
+        @endif
+
         @if ($document->links->isNotEmpty())
             <section class="mt-5 pt-3 border-top">
                 <h2 class="h5">Viited</h2>

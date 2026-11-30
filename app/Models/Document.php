@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Facades\Storage;
 
@@ -52,6 +53,18 @@ class Document extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    // Peatükid (nt jutlused), käsitsi järjestuses
+    public function chapters(): HasMany
+    {
+        return $this->hasMany(Chapter::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    // Esimene PDF-viide (peatükkide leheküljelingid viitavad sellele); eeldab, et viited on laaditud
+    public function firstPdfLink(): ?Link
+    {
+        return $this->links->first(fn (Link $link) => $link->isFile());
     }
 
     public function links(): MorphMany

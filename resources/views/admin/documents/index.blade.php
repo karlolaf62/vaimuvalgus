@@ -11,7 +11,7 @@
 {{-- Filtrid --}}
 <form method="GET" action="{{ route('admin.documents.index') }}" class="row g-2 align-items-end mb-3">
     <div class="col-sm-6 col-lg-4">
-        <label for="q" class="form-label small mb-1">Otsi pealkirjast</label>
+        <label for="q" class="form-label small mb-1">Otsi pealkirjast või peatükkidest</label>
         <input type="search" id="q" name="q" value="{{ $filters['q'] }}" class="form-control" data-clear-search>
     </div>
     <div class="col-sm-6 col-lg-3">

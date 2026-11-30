@@ -37,6 +37,15 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         ->whereIn('direction', ['up', 'down'])
         ->name('documents.move');
 
+    // Dokumendi peatükid (jutlused)
+    Route::post('documents/{document}/chapters', [Admin\ChapterController::class, 'store'])->name('chapters.store');
+    Route::post('documents/{document}/chapters/bulk', [Admin\ChapterController::class, 'bulk'])->name('chapters.bulk');
+    Route::put('chapters/{chapter}', [Admin\ChapterController::class, 'update'])->name('chapters.update');
+    Route::delete('chapters/{chapter}', [Admin\ChapterController::class, 'destroy'])->name('chapters.destroy');
+    Route::post('chapters/{chapter}/move/{direction}', [Admin\ChapterController::class, 'move'])
+        ->whereIn('direction', ['up', 'down'])
+        ->name('chapters.move');
+
     Route::resource('songs', Admin\SongController::class)->except('show');
 
     // Viited: lisamine dokumendile või muusikapalale (morph map'i nimi), muutmine, kustutamine, järjestus

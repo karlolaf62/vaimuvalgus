@@ -22,4 +22,8 @@
 </div>
 
 @include('admin.links._manage', ['linkable' => $document, 'linkableType' => 'document'])
+
+<div class="mt-4">
+    @include('admin.chapters._manage', ['document' => $document])
+</div>
 @endsection
