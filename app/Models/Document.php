@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Facades\Storage;
 
 #[Fillable([
@@ -47,6 +48,7 @@ class Document extends Model
             }
 
             $document->links()->get()->each->delete();
+            $document->authors()->detach();
         });
     }
 
@@ -70,6 +72,14 @@ class Document extends Model
     public function links(): MorphMany
     {
         return $this->morphMany(Link::class, 'linkable')->orderBy('sort_order')->orderBy('id');
+    }
+
+    // Autorid koos rolliga (pivot->role: App\Enums\AuthorRole)
+    public function authors(): MorphToMany
+    {
+        return $this->morphToMany(Author::class, 'authorable')
+            ->withPivot('role', 'sort_order')
+            ->orderByPivot('sort_order');
     }
 
     // Päise pildi avalik URL või null

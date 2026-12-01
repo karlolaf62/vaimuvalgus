@@ -48,9 +48,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('songs', Admin\SongController::class)->except('show');
 
-    // Viited: lisamine dokumendile või muusikapalale (morph map'i nimi), muutmine, kustutamine, järjestus
+    // Viited: lisamine dokumendile, muusikapalale või autorile (morph map'i nimi), muutmine, kustutamine, järjestus
     Route::post('{linkableType}/{linkableId}/links', [Admin\LinkController::class, 'store'])
-        ->whereIn('linkableType', ['document', 'song'])
+        ->whereIn('linkableType', ['author', 'document', 'song'])
         ->whereNumber('linkableId')
         ->name('links.store');
     Route::put('links/{link}', [Admin\LinkController::class, 'update'])->name('links.update');

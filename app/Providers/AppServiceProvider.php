@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Author;
 use App\Models\Document;
 use App\Models\Song;
 use Illuminate\Database\Eloquent\Model;
@@ -26,6 +27,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // Polümorfsetes seostes salvestatakse lühinimi, mitte klassi nimi
         Relation::enforceMorphMap([
+            'author' => Author::class,
             'document' => Document::class,
             'song' => Song::class,
         ]);

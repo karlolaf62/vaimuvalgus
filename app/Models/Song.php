@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 #[Fillable([
     'category_id', 'title', 'slug', 'lyrics',
@@ -41,9 +42,10 @@ class Song extends Model
             }
         });
 
-        // Kustutamisel eemaldatakse viited (koos failidega)
+        // Kustutamisel eemaldatakse viited (koos failidega) ja seosed autoritega
         static::deleting(function (Song $song) {
             $song->links()->get()->each->delete();
+            $song->authors()->detach();
         });
     }
 
@@ -55,6 +57,14 @@ class Song extends Model
     public function links(): MorphMany
     {
         return $this->morphMany(Link::class, 'linkable')->orderBy('sort_order')->orderBy('id');
+    }
+
+    // Autorid koos rolliga (pivot->role: App\Enums\AuthorRole); tekstiväljad lyrics_author jne jäävad varuks
+    public function authors(): MorphToMany
+    {
+        return $this->morphToMany(Author::class, 'authorable')
+            ->withPivot('role', 'sort_order')
+            ->orderByPivot('sort_order');
     }
 
     #[Scope]
