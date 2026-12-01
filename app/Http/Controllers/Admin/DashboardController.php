@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\CategoryType;
 use App\Http\Controllers\Controller;
+use App\Models\Author;
 use App\Models\Category;
 use App\Models\Document;
 use App\Models\Song;
@@ -20,6 +21,7 @@ class DashboardController extends Controller
                 'Laulude kategooriad' => Category::ofType(CategoryType::Song)->count(),
                 'Dokumendid' => Document::count(),
                 'Laulud' => Song::count(),
+                'Autorid' => Author::count(),
             ],
             'latestDocuments' => Document::latest('updated_at')->limit(5)->get(['id', 'title', 'is_published', 'updated_at']),
             'latestSongs' => Song::latest('updated_at')->limit(5)->get(['id', 'title', 'is_published', 'updated_at']),

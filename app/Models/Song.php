@@ -63,7 +63,7 @@ class Song extends Model
     public function authors(): MorphToMany
     {
         return $this->morphToMany(Author::class, 'authorable')
-            ->withPivot('role', 'sort_order')
+            ->withPivot('id', 'role', 'sort_order')
             ->orderByPivot('sort_order');
     }
 

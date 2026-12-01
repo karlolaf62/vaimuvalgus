@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\CategoryType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\DocumentRequest;
+use App\Models\Author;
 use App\Models\Category;
 use App\Models\Document;
 use App\Support\HeaderImage;
@@ -80,11 +81,12 @@ class DocumentController extends Controller
 
     public function edit(Document $document): View
     {
-        $document->load(['links', 'chapters']);
+        $document->load(['links', 'chapters', 'authors']);
 
         return view('admin.documents.edit', [
             'document' => $document,
             'categories' => $this->categories(),
+            'authorOptions' => Author::alphabetical()->get(['id', 'name', 'sort_name', 'born', 'died']),
         ]);
     }
 

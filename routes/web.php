@@ -48,6 +48,18 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('songs', Admin\SongController::class)->except('show');
 
+    Route::resource('authors', Admin\AuthorController::class)->except('show');
+
+    // Autorite sidumine dokumendi või muusikapalaga (morph map'i nimi), eemaldamine, järjestus
+    Route::post('{authorableType}/{authorableId}/authors', [Admin\AuthorableController::class, 'store'])
+        ->whereIn('authorableType', ['document', 'song'])
+        ->whereNumber('authorableId')
+        ->name('authorables.store');
+    Route::delete('authorables/{authorable}', [Admin\AuthorableController::class, 'destroy'])->name('authorables.destroy');
+    Route::post('authorables/{authorable}/move/{direction}', [Admin\AuthorableController::class, 'move'])
+        ->whereIn('direction', ['up', 'down'])
+        ->name('authorables.move');
+
     // Viited: lisamine dokumendile, muusikapalale või autorile (morph map'i nimi), muutmine, kustutamine, järjestus
     Route::post('{linkableType}/{linkableId}/links', [Admin\LinkController::class, 'store'])
         ->whereIn('linkableType', ['author', 'document', 'song'])

@@ -21,6 +21,10 @@
     </div>
 </div>
 
+<div class="mb-4">
+    @include('admin.authorables._manage', ['authorable' => $document, 'authorableType' => 'document'])
+</div>
+
 @include('admin.links._manage', ['linkable' => $document, 'linkableType' => 'document'])
 
 <div class="mt-4">

@@ -11,5 +11,5 @@
     </div>
 </div>
 
-<p class="text-body-secondary small mt-3">Viiteid saab lisada pärast laulu salvestamist.</p>
+<p class="text-body-secondary small mt-3">Autoreid ja viiteid saab lisada pärast laulu salvestamist.</p>
 @endsection

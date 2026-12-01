@@ -21,5 +21,9 @@
     </div>
 </div>
 
+<div class="mb-4">
+    @include('admin.authorables._manage', ['authorable' => $song, 'authorableType' => 'song'])
+</div>
+
 @include('admin.links._manage', ['linkable' => $song, 'linkableType' => 'song'])
 @endsection

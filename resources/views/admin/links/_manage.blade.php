@@ -1,4 +1,4 @@
-{{-- Viidete haldus muutmislehel (parameetrid: $linkable = Document|Song, $linkableType = 'document'|'song') --}}
+{{-- Viidete haldus muutmislehel (parameetrid: $linkable = Document|Song|Author, $linkableType = 'document'|'song'|'author') --}}
 @php($linkErrors = $errors->getBag('link'))
 
 <div class="card" id="links">

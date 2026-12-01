@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\CategoryType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SongRequest;
+use App\Models\Author;
 use App\Models\Category;
 use App\Models\Song;
 use App\Support\HtmlCleaner;
@@ -68,11 +69,12 @@ class SongController extends Controller
 
     public function edit(Song $song): View
     {
-        $song->load('links');
+        $song->load(['links', 'authors']);
 
         return view('admin.songs.edit', [
             'song' => $song,
             'categories' => $this->categories(),
+            'authorOptions' => Author::alphabetical()->get(['id', 'name', 'sort_name', 'born', 'died']),
         ]);
     }
 
