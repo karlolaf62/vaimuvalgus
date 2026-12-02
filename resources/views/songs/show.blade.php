@@ -85,19 +85,21 @@
         </div>
 
         @php
-            $meta = array_filter([
-                'Sõnad' => $song->lyrics_author,
-                'Viis' => $song->music_author,
-                'Tõlge' => $song->translator,
-                'Allikas' => trim($song->source.($song->source_number ? ' nr '.$song->source_number : '')),
+            // Seotud autorid (lingiga autori lehele); kui rollis autorit pole, näidatakse tekstivälja
+            $credits = App\Support\Credits::build($song->authors, App\Enums\AuthorRole::forSongs(), [
+                'lyrics' => $song->lyrics_author,
+                'music' => $song->music_author,
+                'translation' => $song->translator,
             ]);
+            $source = trim($song->source.($song->source_number ? ' nr '.$song->source_number : ''));
         @endphp
 
-        @if ($meta)
+        @if ($credits || $source !== '')
             <footer class="song-meta small text-body-secondary mt-4 pt-2 border-top">
-                @foreach ($meta as $label => $value)
-                    <span class="me-3">{{ $label }}: {{ $value }}</span>
-                @endforeach
+                @include('partials.credits', ['credits' => $credits])
+                @if ($source !== '')
+                    <span class="me-3">Allikas: {{ $source }}</span>
+                @endif
             </footer>
         @endif
 

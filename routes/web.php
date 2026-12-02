@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SongController;
@@ -17,6 +18,9 @@ Route::get('/dokument/{document:slug}', [DocumentController::class, 'show'])->na
 Route::get('/laulud', [SongController::class, 'index'])->name('songs.index');
 Route::get('/laulud/{categorySlug}', [SongController::class, 'index'])->name('songs.category');
 Route::get('/laul/{song:slug}', [SongController::class, 'show'])->name('songs.show');
+
+Route::get('/autorid', [AuthorController::class, 'index'])->name('authors.index');
+Route::get('/autor/{author:slug}', [AuthorController::class, 'show'])->name('authors.show');
 
 // Sisselogimine; registreerimine, parooli lähtestamine ja e-posti kinnitamine on välja lülitatud
 Auth::routes([

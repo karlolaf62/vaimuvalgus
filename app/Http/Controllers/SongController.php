@@ -58,7 +58,7 @@ class SongController extends Controller
 
     public function show(Song $song): View
     {
-        $song->load(['category:id,name,slug,is_hidden', 'links']);
+        $song->load(['category:id,name,slug,is_hidden', 'links', 'authors']);
 
         // Mustandit või peidetud kategooria laulu näeb ainult sisselogitud administraator (eelvaade)
         abort_unless($song->isPubliclyVisible() || auth()->check(), 404);

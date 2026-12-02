@@ -22,6 +22,14 @@
             @endif
         </h1>
 
+        {{-- Autorid (autor, koostaja, tõlkija) lingiga autori lehele --}}
+        @php($credits = App\Support\Credits::build($document->authors, App\Enums\AuthorRole::forDocuments()))
+        @if ($credits)
+            <p class="text-body-secondary mb-3 document-credits">
+                @include('partials.credits', ['credits' => $credits])
+            </p>
+        @endif
+
         @auth
             <p class="small"><a href="{{ route('admin.documents.edit', $document) }}">Muuda halduses</a></p>
         @endauth

@@ -22,6 +22,9 @@
                     <li class="nav-item">
                         <a class="nav-link @if (request()->routeIs('songs.*')) active @endif" href="{{ route('songs.index') }}">Laulud</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link @if (request()->routeIs('authors.*')) active @endif" href="{{ route('authors.index') }}">Autorid</a>
+                    </li>
                 </ul>
                 <ul class="navbar-nav">
                     @auth
@@ -39,7 +42,11 @@
     </main>
 
     <footer class="border-top py-3 small text-body-secondary site-footer">
-        <div class="container">{{ config('app.name') }}</div>
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>{{ config('app.name') }}</span>
+            {{-- Halduse link on alati nähtav; sisselogimata kasutaja suunatakse sisselogimislehele --}}
+            <a href="{{ route('admin.dashboard') }}" class="link-secondary" rel="nofollow">Haldus</a>
+        </div>
     </footer>
 
     @include('layouts.partials.scripts')

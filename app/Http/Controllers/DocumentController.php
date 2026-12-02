@@ -38,7 +38,7 @@ class DocumentController extends Controller
 
     public function show(Document $document): View
     {
-        $document->load(['category:id,name,slug,is_hidden', 'links', 'chapters']);
+        $document->load(['category:id,name,slug,is_hidden', 'links', 'chapters', 'authors']);
 
         // Mustandit või peidetud kategooria dokumenti näeb ainult sisselogitud administraator (eelvaade)
         abort_unless($document->isPubliclyVisible() || auth()->check(), 404);

@@ -58,6 +58,13 @@ class AuthTest extends TestCase
             ->assertRedirect('/admin');
     }
 
+    public function test_footer_has_admin_link_for_guests(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('href="'.route('admin.dashboard').'"', false);
+    }
+
     public function test_assets_are_loaded_from_vendor_and_build_folders(): void
     {
         $this->get('/')
