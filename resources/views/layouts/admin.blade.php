@@ -26,6 +26,7 @@
                         'admin.documents.index' => 'Dokumendid',
                         'admin.songs.index' => 'Laulud',
                         'admin.authors.index' => 'Autorid',
+                        'admin.verses.index' => 'Salmid',
                     ] as $routeName => $label)
                         @if (Route::has($routeName))
                             <li class="nav-item">

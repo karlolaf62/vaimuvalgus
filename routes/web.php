@@ -54,6 +54,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('authors', Admin\AuthorController::class)->except('show');
 
+    // Salmiriba salmid
+    Route::resource('verses', Admin\VerseController::class)->except('show');
+
     // Autorite sidumine dokumendi või muusikapalaga (morph map'i nimi), eemaldamine, järjestus
     Route::post('{authorableType}/{authorableId}/authors', [Admin\AuthorableController::class, 'store'])
         ->whereIn('authorableType', ['document', 'song'])

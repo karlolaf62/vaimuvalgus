@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\VerseSection;
 use App\Models\Author;
+use App\Models\Verse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -30,6 +32,8 @@ class AuthorController extends Controller
             // Rühmitamine järjestusnime algustähe järgi
             'groups' => $authors->groupBy(fn (Author $author) => mb_strtoupper(mb_substr($author->sort_name, 0, 1))),
             'search' => $search,
+            // Salmiriba: autorite jaotise salm
+            'verseBar' => Verse::pick(VerseSection::Author),
         ]);
     }
 

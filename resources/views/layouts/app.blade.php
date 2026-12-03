@@ -37,6 +37,8 @@
         </div>
     </nav>
 
+    @include('partials.verse-bar')
+
     <main class="flex-grow-1 py-4">
         @yield('content')
     </main>

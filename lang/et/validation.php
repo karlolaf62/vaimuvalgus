@@ -186,6 +186,9 @@ return [
         'label' => 'nimetus',
         'url' => 'URL',
         'file' => 'fail',
+        'text' => 'salmi tekst',
+        'section' => 'jaotis',
+        'is_pinned' => 'püsiv',
     ],
 
 ];

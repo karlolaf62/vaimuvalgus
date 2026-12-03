@@ -8,6 +8,7 @@ use App\Models\Author;
 use App\Models\Category;
 use App\Models\Document;
 use App\Models\Song;
+use App\Models\Verse;
 use Illuminate\View\View;
 
 // Administreerimisliidese töölaud
@@ -22,6 +23,7 @@ class DashboardController extends Controller
                 'Dokumendid' => Document::count(),
                 'Laulud' => Song::count(),
                 'Autorid' => Author::count(),
+                'Salmid' => Verse::count(),
             ],
             'latestDocuments' => Document::latest('updated_at')->limit(5)->get(['id', 'title', 'is_published', 'updated_at']),
             'latestSongs' => Song::latest('updated_at')->limit(5)->get(['id', 'title', 'is_published', 'updated_at']),

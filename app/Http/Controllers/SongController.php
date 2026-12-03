@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Enums\CategoryType;
+use App\Enums\VerseSection;
 use App\Models\Category;
 use App\Models\Song;
+use App\Models\Verse;
 use App\Support\ChordRenderer;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -53,6 +55,8 @@ class SongController extends Controller
             'categories' => $categories,
             'category' => $category,
             'search' => $search,
+            // Salmiriba: laulude jaotise salm (sama kõigis laulude kategooriates)
+            'verseBar' => Verse::pick(VerseSection::Song),
         ]);
     }
 

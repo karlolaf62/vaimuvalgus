@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Enums\CategoryType;
+use App\Enums\VerseSection;
 use App\Models\Category;
 use App\Models\Document;
+use App\Models\Verse;
 use Illuminate\View\View;
 
 // Avalik pool: dokumendid kategooriate kaupa ja dokumendi leht.
@@ -33,6 +35,8 @@ class DocumentController extends Controller
         return view('documents.index', [
             'categories' => $categories,
             'category' => $category,
+            // Salmiriba: dokumentide jaotise salm (sama kõigis dokumentide kategooriates)
+            'verseBar' => Verse::pick(VerseSection::Document),
         ]);
     }
 

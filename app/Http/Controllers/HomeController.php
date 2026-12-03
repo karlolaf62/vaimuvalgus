@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Enums\CategoryType;
+use App\Enums\VerseSection;
 use App\Models\Category;
 use App\Models\Document;
+use App\Models\Verse;
 use Illuminate\View\View;
 
 // Avaleht: viimati lisatud dokumendid ning dokumentide ja laulude kategooriad
@@ -31,6 +33,9 @@ class HomeController extends Controller
                 ->whereHas('songs', fn ($query) => $query->published())
                 ->ordered()
                 ->get(['id', 'name', 'slug']),
+
+            // Salmiriba: üldine salm
+            'verseBar' => Verse::pick(VerseSection::General),
         ]);
     }
 }
