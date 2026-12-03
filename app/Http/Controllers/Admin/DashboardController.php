@@ -18,10 +18,10 @@ class DashboardController extends Controller
     {
         return view('admin.dashboard', [
             'counts' => [
-                'Dokumentide kategooriad' => Category::ofType(CategoryType::Document)->count(),
                 'Laulude kategooriad' => Category::ofType(CategoryType::Song)->count(),
-                'Dokumendid' => Document::count(),
+                'Dokumentide kategooriad' => Category::ofType(CategoryType::Document)->count(),
                 'Laulud' => Song::count(),
+                'Dokumendid' => Document::count(),
                 'Autorid' => Author::count(),
                 'Salmid' => Verse::count(),
             ],

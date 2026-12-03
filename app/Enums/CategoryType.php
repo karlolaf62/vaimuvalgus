@@ -3,10 +3,11 @@
 namespace App\Enums;
 
 // Kategooria liik: kas dokumentide või muusikapalade kategooria
+// Juhtumite järjekord määrab järjekorra filtrites ja valikutes (laulud enne dokumente, nagu peamenüüs)
 enum CategoryType: string
 {
-    case Document = 'document';
     case Song = 'song';
+    case Document = 'document';
 
     // Eestikeelne nimetus kasutajaliidese jaoks
     public function label(): string

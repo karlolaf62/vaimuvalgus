@@ -20,7 +20,8 @@ class CategoryController extends Controller
         $categories = Category::query()
             ->withCount(['documents', 'songs'])
             ->when($type, fn ($query) => $query->ofType($type))
-            ->orderBy('type')
+            // Laulude kategooriad enne dokumentide omi ('song' > 'document')
+            ->orderByDesc('type')
             ->ordered()
             ->get();
 

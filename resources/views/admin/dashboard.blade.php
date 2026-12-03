@@ -18,8 +18,8 @@
 
 <div class="row g-3">
     @foreach ([
-        'Viimati muudetud dokumendid' => [$latestDocuments, 'admin.documents.edit'],
         'Viimati muudetud laulud' => [$latestSongs, 'admin.songs.edit'],
+        'Viimati muudetud dokumendid' => [$latestDocuments, 'admin.documents.edit'],
     ] as $heading => [$items, $editRoute])
         <div class="col-lg-6">
             <div class="card h-100">

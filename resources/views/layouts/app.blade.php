@@ -20,10 +20,10 @@
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link @if (request()->routeIs('documents.*')) active @endif" href="{{ route('documents.index') }}">Dokumendid</a>
+                        <a class="nav-link @if (request()->routeIs('songs.*')) active @endif" href="{{ route('songs.index') }}">Laulud</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link @if (request()->routeIs('songs.*')) active @endif" href="{{ route('songs.index') }}">Laulud</a>
+                        <a class="nav-link @if (request()->routeIs('documents.*')) active @endif" href="{{ route('documents.index') }}">Dokumendid</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link @if (request()->routeIs('authors.*')) active @endif" href="{{ route('authors.index') }}">Autorid</a>

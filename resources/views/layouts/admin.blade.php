@@ -23,8 +23,8 @@
                     {{-- Menüüpunktid ilmuvad, kui vastavad marsruudid on olemas (2. etapp) --}}
                     @foreach ([
                         'admin.categories.index' => 'Kategooriad',
-                        'admin.documents.index' => 'Dokumendid',
                         'admin.songs.index' => 'Laulud',
+                        'admin.documents.index' => 'Dokumendid',
                         'admin.authors.index' => 'Autorid',
                         'admin.verses.index' => 'Salmid',
                     ] as $routeName => $label)

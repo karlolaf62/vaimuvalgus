@@ -23,6 +23,19 @@
     </section>
 
     <div class="row g-4">
+        {{-- Laulude kategooriad --}}
+        <section class="col-md-6">
+            <h2 class="h5 mb-3">Laulud</h2>
+            <div class="list-group">
+                <a href="{{ route('songs.index') }}" class="list-group-item list-group-item-action fw-semibold">Kõik laulud</a>
+                @foreach ($songCategories as $category)
+                    <a href="{{ route('songs.category', $category->slug) }}" class="list-group-item list-group-item-action">
+                        {{ $category->name }}
+                    </a>
+                @endforeach
+            </div>
+        </section>
+
         {{-- Dokumentide kategooriad --}}
         @if ($documentCategories->isNotEmpty())
             <section class="col-md-6">
@@ -36,19 +49,6 @@
                 </div>
             </section>
         @endif
-
-        {{-- Laulude kategooriad --}}
-        <section class="col-md-6">
-            <h2 class="h5 mb-3">Laulud</h2>
-            <div class="list-group">
-                <a href="{{ route('songs.index') }}" class="list-group-item list-group-item-action fw-semibold">Kõik laulud</a>
-                @foreach ($songCategories as $category)
-                    <a href="{{ route('songs.category', $category->slug) }}" class="list-group-item list-group-item-action">
-                        {{ $category->name }}
-                    </a>
-                @endforeach
-            </div>
-        </section>
     </div>
 </div>
 @endsection

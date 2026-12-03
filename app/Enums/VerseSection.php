@@ -5,9 +5,10 @@ namespace App\Enums;
 // Salmi jaotis: millise peamenüü osa loendilehtedel salmi näidatakse
 enum VerseSection: string
 {
+    // Järjekord nagu peamenüüs: üldine (avaleht), laulud, dokumendid, autorid
     case General = 'general';
-    case Document = 'document';
     case Song = 'song';
+    case Document = 'document';
     case Author = 'author';
 
     // Eestikeelne nimetus kasutajaliidese jaoks
@@ -15,8 +16,8 @@ enum VerseSection: string
     {
         return match ($this) {
             self::General => 'Üldine',
-            self::Document => 'Dokumendid',
             self::Song => 'Muusikapalad',
+            self::Document => 'Dokumendid',
             self::Author => 'Autorid',
         };
     }
@@ -26,8 +27,8 @@ enum VerseSection: string
     {
         return match ($this) {
             self::General => 'avaleht; ka teistes jaotistes, kui neil oma salme pole',
-            self::Document => 'dokumentide loend ja dokumentide kategooriad',
             self::Song => 'laulude loend ja laulude kategooriad',
+            self::Document => 'dokumentide loend ja dokumentide kategooriad',
             self::Author => 'autorite loend',
         };
     }
