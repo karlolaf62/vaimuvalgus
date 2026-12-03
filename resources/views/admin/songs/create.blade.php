@@ -1,7 +1,7 @@
 @extends('layouts.admin', ['title' => 'Lisa laul'])
 
 @section('content')
-<h1 class="h3 mb-4">Lisa laul</h1>
+<h1 class="h4 mb-4">Lisa laul</h1>
 
 <div class="card">
     <div class="card-body">

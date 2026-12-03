@@ -1,7 +1,7 @@
 @extends('layouts.admin', ['title' => 'Töölaud'])
 
 @section('content')
-<h1 class="h3 mb-4">Töölaud</h1>
+<h1 class="h4 mb-4">Töölaud</h1>
 
 <div class="row g-3 mb-4">
     @foreach ($counts as $label => $count)

@@ -16,7 +16,9 @@
                         'isLast' => $loop->last,
                     ])
 
-                    <span class="badge text-bg-light border">{{ $link->type->label() }}</span>
+                    <span class="badge text-bg-light border">
+                        <i class="bi {{ $link->iconClass() }} me-1" aria-hidden="true"></i>{{ $link->type->label() }}
+                    </span>
 
                     {{-- Nimetuse muutmine --}}
                     <form method="POST" action="{{ route('admin.links.update', $link) }}" class="d-flex gap-2 flex-grow-1">

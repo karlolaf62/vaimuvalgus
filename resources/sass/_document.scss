@@ -1,8 +1,5 @@
 // Dokumendi lehe ja kaartide stiilid
-
-.document h1 {
-    font-size: calc(1.5rem + 0.6vw);
-}
+// (lehe pealkirja suurus tuleb Bootstrapi klassist .h4, nagu teistel lehtedel)
 
 .document-header-image {
     width: 100%;

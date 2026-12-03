@@ -5,7 +5,7 @@
     {{-- Viimati lisatud dokumendid --}}
     <section class="mb-5">
         <div class="d-flex justify-content-between align-items-baseline mb-3">
-            <h1 class="h3 mb-0">Viimati lisatud</h1>
+            <h1 class="h4 mb-0">Viimati lisatud</h1>
             <a href="{{ route('documents.index') }}" class="small">Kõik dokumendid →</a>
         </div>
 

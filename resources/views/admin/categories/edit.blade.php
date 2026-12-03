@@ -3,7 +3,7 @@
 @section('content')
 <div class="row">
     <div class="col-lg-8 col-xl-6">
-        <h1 class="h3 mb-4">Muuda kategooriat</h1>
+        <h1 class="h4 mb-4">Muuda kategooriat</h1>
 
         <div class="card mb-4">
             <div class="card-body">

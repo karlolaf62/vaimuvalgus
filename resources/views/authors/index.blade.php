@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
     <div class="reading mx-auto">
-        <h1 class="h3 mb-3">Autorid</h1>
+        <h1 class="h4 mb-3">Autorid</h1>
 
         {{-- Otsing --}}
         <form method="GET" class="mb-4" role="search">

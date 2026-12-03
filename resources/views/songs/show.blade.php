@@ -17,7 +17,7 @@
                 @endif
             </nav>
 
-            <h1 class="h3 mb-1">
+            <h1 class="h4 mb-1">
                 {{ $song->title }}
                 @unless ($song->is_published)
                     <span class="badge text-bg-warning align-middle fs-6 no-print">mustand – avalikult nähtamatu</span>
@@ -70,7 +70,10 @@
             <div class="dropdown">
                 <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">⋯</button>
                 <ul class="dropdown-menu dropdown-menu-end">
-                    <li><button type="button" class="dropdown-item" data-action="full-chorus" aria-pressed="false">Refrään täielikult</button></li>
+                    {{-- Näidatakse ainult siis, kui laulus on refrääni viiteid (muidu ei muudaks valik midagi) --}}
+                    @if ($song->hasChorusRefs())
+                        <li><button type="button" class="dropdown-item" data-action="full-chorus" aria-pressed="false">Refrään täielikult</button></li>
+                    @endif
                     <li><button type="button" class="dropdown-item" data-action="two-columns" aria-pressed="false">Prindi kahes veerus</button></li>
                     <li><button type="button" class="dropdown-item" data-action="theme" aria-pressed="false">Tume taust</button></li>
                     <li><hr class="dropdown-divider"></li>
@@ -92,28 +95,26 @@
                 'translation' => $song->translator,
             ]);
             $source = trim($song->source.($song->source_number ? ' nr '.$song->source_number : ''));
+            $hasMeta = $credits || $source !== '';
         @endphp
 
-        @if ($credits || $source !== '')
-            <footer class="song-meta small text-body-secondary mt-4 pt-2 border-top">
+        {{-- Autorid ja allikas; prinditud lehel paremal saidi domeen (ekraanil peidetud) --}}
+        <footer class="song-meta small text-body-secondary mt-4 pt-2 border-top d-flex flex-wrap justify-content-between gap-2 {{ $hasMeta ? '' : 'd-none d-print-flex' }}">
+            <div>
                 @include('partials.credits', ['credits' => $credits])
                 @if ($source !== '')
                     <span class="me-3">Allikas: {{ $source }}</span>
                 @endif
-            </footer>
-        @endif
+            </div>
+            <span class="d-none d-print-inline ms-auto">{{ parse_url(config('app.url'), PHP_URL_HOST) }}</span>
+        </footer>
 
         @if ($song->links->isNotEmpty())
             <section class="song-links mt-4 no-print">
                 <h2 class="h6">Viited</h2>
                 <ul class="list-unstyled mb-0">
                     @foreach ($song->links as $link)
-                        <li class="mb-1">
-                            <a href="{{ $link->href() }}" target="_blank" rel="noopener">{{ $link->label }}</a>
-                            @if ($link->isFile())
-                                @include('partials.pdf-badge', ['link' => $link])
-                            @endif
-                        </li>
+                        <li class="mb-1">@include('partials.link', ['link' => $link])</li>
                     @endforeach
                 </ul>
             </section>

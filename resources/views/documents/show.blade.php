@@ -12,7 +12,7 @@
             / <a href="{{ route('documents.category', $document->category->slug) }}">{{ $document->category->name }}</a>
         </nav>
 
-        <h1 class="mb-3">
+        <h1 class="h4 mb-3">
             {{ $document->title }}
             @unless ($document->is_published)
                 <span class="badge text-bg-warning align-middle fs-6">mustand – avalikult nähtamatu</span>
@@ -94,12 +94,7 @@
                 <h2 class="h5">Viited</h2>
                 <ul class="list-unstyled mb-0">
                     @foreach ($document->links as $link)
-                        <li class="mb-2">
-                            <a href="{{ $link->href() }}" target="_blank" rel="noopener">{{ $link->label }}</a>
-                            @if ($link->isFile())
-                                @include('partials.pdf-badge', ['link' => $link])
-                            @endif
-                        </li>
+                        <li class="mb-2">@include('partials.link', ['link' => $link])</li>
                     @endforeach
                 </ul>
             </section>

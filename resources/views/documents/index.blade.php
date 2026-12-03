@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container">
-    <h1 class="h3 mb-3">
+    <h1 class="h4 mb-3">
         {{ $category?->name ?? 'Dokumendid' }}
         @if ($category?->is_hidden)
             <span class="badge text-bg-warning align-middle fs-6">peidetud – avalikult nähtamatu</span>
@@ -17,7 +17,7 @@
         <section class="mb-5">
             {{-- Kõigi kategooriate vaates kategooria pealkiri lingiga --}}
             @unless ($category)
-                <h2 class="h4 mb-3">
+                <h2 class="h5 mb-3">
                     <a href="{{ route('documents.category', $item->slug) }}" class="text-decoration-none">{{ $item->name }}</a>
                 </h2>
             @endunless

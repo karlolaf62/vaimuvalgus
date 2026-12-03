@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-    <h1 class="h3 mb-0">Autorid</h1>
+    <h1 class="h4 mb-0">Autorid</h1>
     <a href="{{ route('admin.authors.create') }}" class="btn btn-primary">Lisa autor</a>
 </div>
 

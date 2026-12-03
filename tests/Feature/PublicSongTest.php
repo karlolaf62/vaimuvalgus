@@ -123,6 +123,21 @@ class PublicSongTest extends TestCase
             ->assertSee('peidetud kategoorias – avalikult nähtamatu');
     }
 
+    public function test_full_chorus_option_is_shown_only_for_songs_with_chorus_refs(): void
+    {
+        Song::factory()->create([
+            'slug' => 'viitega',
+            'lyrics' => '<section class="song-part" data-part="chorus"><p>Refrään</p></section><section class="song-part" data-part="verse"><p>Salm</p></section><p class="song-ref" data-ref="chorus"></p>',
+        ]);
+        Song::factory()->create([
+            'slug' => 'viiteta',
+            'lyrics' => '<section class="song-part" data-part="verse"><p>Salm</p></section>',
+        ]);
+
+        $this->get('/laul/viitega')->assertOk()->assertSee('data-action="full-chorus"', false);
+        $this->get('/laul/viiteta')->assertOk()->assertDontSee('data-action="full-chorus"', false);
+    }
+
     public function test_unknown_song_returns_404(): void
     {
         $this->get('/laul/olematu')->assertNotFound();

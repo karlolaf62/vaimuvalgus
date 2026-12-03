@@ -81,6 +81,12 @@ class Song extends Model
             ->whereDoesntHave('category', fn (Builder $query) => $query->where('is_hidden', true));
     }
 
+    // Kas sõnades on refrääni viiteid (p.song-ref); ainult siis on "Refrään täielikult" lehel mõttekas
+    public function hasChorusRefs(): bool
+    {
+        return str_contains((string) $this->lyrics, 'song-ref');
+    }
+
     public function isPubliclyVisible(): bool
     {
         return $this->is_published && ! $this->category?->is_hidden;

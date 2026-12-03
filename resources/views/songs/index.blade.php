@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
     <div class="reading mx-auto">
-        <h1 class="h3 mb-3">
+        <h1 class="h4 mb-3">
             {{ $category?->name ?? 'Laulud' }}
             @if ($category?->is_hidden)
                 <span class="badge text-bg-warning align-middle fs-6">peidetud – avalikult nähtamatu</span>

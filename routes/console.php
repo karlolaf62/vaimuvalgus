@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Link;
 use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -44,3 +45,19 @@ Artisan::command('admin:create', function () {
 
     return 0;
 })->purpose('Loo uus administraator');
+
+// Viidete ikoonide uuendamine (vanadel viidetel ja pärast App\Support\LinkIcon reeglite muutmist)
+Artisan::command('links:icons', function () {
+    $changed = 0;
+
+    Link::query()->lazyById()->each(function (Link $link) use (&$changed) {
+        // Ikoon määratakse mudeli 'saving' sündmuses; ajatemplit ei muudeta
+        $link->timestamps = false;
+        $link->save();
+        $changed += (int) $link->wasChanged('icon');
+    });
+
+    $this->info("Ikoon uuendati {$changed} viitel.");
+
+    return 0;
+})->purpose('Uuenda viidete ikoonid');

@@ -20,5 +20,7 @@
 <link rel="icon" href="{{ App\Support\Asset::url('img/favicon.svg') }}" type="image/svg+xml">
 
 <link rel="stylesheet" href="{{ App\Support\Asset::url('vendor/bootstrap/css/bootstrap.min.css') }}">
+{{-- Bootstrap Icons: ettevalmistuse ajal CDN-ist, hiljem kohalikuks (public/vendor/bootstrap-icons) --}}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="{{ App\Support\Asset::url('build/style/app.css') }}">
 @stack('styles')

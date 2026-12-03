@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\LinkType;
+use App\Support\LinkIcon;
 use Database\Factories\LinkFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -26,6 +27,11 @@ class Link extends Model
 
     protected static function booted(): void
     {
+        // Ikoon määratakse igal salvestamisel aadressi või faili järgi (App\Support\LinkIcon)
+        static::saving(function (Link $link) {
+            $link->icon = LinkIcon::detect($link);
+        });
+
         // Viite kustutamisel kustutatakse ka serveris olev fail
         static::deleting(function (Link $link) {
             if ($link->file_path) {
@@ -38,6 +44,12 @@ class Link extends Model
     public function linkable(): MorphTo
     {
         return $this->morphTo();
+    }
+
+    // Bootstrap Icons klass, nt 'bi-youtube'; vanadel, veel salvestamata ikooniga viidetel tuvastatakse kohe
+    public function iconClass(): string
+    {
+        return 'bi-'.($this->icon ?: LinkIcon::detect($this));
     }
 
     public function isFile(): bool

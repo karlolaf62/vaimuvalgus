@@ -200,7 +200,7 @@ Mobiilis on tegevused kokku pandud: nähtavad on akordid, transponeerimine ja t�
 - `break-inside: avoid` laulu osadel, et salm ei jaguneks kahele lehele.
 - Must tekst valgel taustal, akordid paksus kirjas.
 - **Kaks veergu** (kinnitatud): tööriistaribal valik "Prindi kahes veerus". Vaikimisi on see sees pikkade laulude puhul (nt üle 40 rea, lävi täpsustatakse testimisel). CSS `columns: 2; column-gap: 2rem`; laulu osad ei jagune veergude vahel (`break-inside: avoid`).
-- Saidi aadressi jalusesse ei lisata.
+- Prinditud lehe jaluses on paremal saidi domeen (`APP_URL`-i host), muudetud 03.12.2026.
 
 ### 5.7 Automaatne kerimine
 - Juhtnupud: **▶ Käivita / ⏸ Peata**, **kiirus − / +** (astmed 1–10, number nähtav).
@@ -266,7 +266,7 @@ app/Support/HtmlCleaner.php        laulude profiil (lubatud märgendid + akordi 
 
 ## 9. Lahtised küsimused
 
-Kõik küsimused on vastatud. Prindivaade: kaks veergu pikkade laulude jaoks, saidi aadressi pole vaja (27.11.2026).
+Kõik küsimused on vastatud. Prindivaade: kaks veergu pikkade laulude jaoks (27.11.2026); saidi domeen jaluses paremal (03.12.2026).
 
 ---
 
