@@ -16,6 +16,9 @@
     <meta property="og:image" content="{{ $image }}">
 @endisset
 
+{{-- Saidi ikoon (SVG, tumeda teema jaoks eraldi värv faili sees) --}}
+<link rel="icon" href="{{ App\Support\Asset::url('img/favicon.svg') }}" type="image/svg+xml">
+
 <link rel="stylesheet" href="{{ App\Support\Asset::url('vendor/bootstrap/css/bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ App\Support\Asset::url('build/style/app.css') }}">
 @stack('styles')

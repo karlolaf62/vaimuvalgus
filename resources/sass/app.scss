@@ -11,6 +11,17 @@
     --bs-link-hover-color-rgb: 8, 54, 97;
 }
 
+// Saidi logo peamenüüs (SVG tekstina; joonte värv tuleb currentColor kaudu lingi värvist)
+.site-logo {
+    display: inline-flex;
+    color: rgb(var(--bs-link-color-rgb));
+
+    svg {
+        width: auto;
+        height: 2rem;
+    }
+}
+
 // Loetav tekstiveerg (dokumendid, laulud)
 .reading {
     max-width: $reading-width;

@@ -7,7 +7,10 @@
     {{-- Avaliku poole paigutus --}}
     <nav class="navbar navbar-expand-md bg-body border-bottom site-nav">
         <div class="container">
-            <a class="navbar-brand fw-semibold" href="{{ route('home') }}">{{ config('app.name') }}</a>
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="{{ route('home') }}">
+                @include('partials.logo')
+                {{ config('app.name') }}
+            </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                     aria-controls="mainNav" aria-expanded="false" aria-label="Menüü">
