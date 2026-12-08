@@ -35,16 +35,17 @@ class PublicDocumentTest extends TestCase
             ->assertDontSee('Salajane kategooria');
     }
 
-    public function test_documents_index_groups_by_category_in_manual_order(): void
+    public function test_documents_index_groups_by_category_and_first_letter(): void
     {
         $category = Category::factory()->document()->create(['name' => 'Õpetused']);
-        Document::factory()->for($category)->create(['title' => 'Teine', 'sort_order' => 2]);
-        Document::factory()->for($category)->create(['title' => 'Esimene', 'sort_order' => 1]);
+        // Käsitsi järjestus ei mõjuta loendit: näidatakse tähestikulises järjestuses
+        Document::factory()->for($category)->create(['title' => 'Teine', 'sort_order' => 1]);
+        Document::factory()->for($category)->create(['title' => 'Esimene', 'sort_order' => 2]);
 
         $this->get('/dokumendid')
             ->assertOk()
             ->assertSee('Õpetused')
-            ->assertSeeInOrder(['Esimene', 'Teine']);
+            ->assertSeeInOrder(['>E<', 'Esimene', '>T<', 'Teine'], false);
     }
 
     public function test_category_page_shows_only_its_documents(): void

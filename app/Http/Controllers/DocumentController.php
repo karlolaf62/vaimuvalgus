@@ -27,8 +27,9 @@ class DocumentController extends Controller
         $categories = Category::ofType(CategoryType::Document)
             ->when($category, fn ($query) => $query->whereKey($category->id), fn ($query) => $query->visible())
             ->whereHas('documents', fn ($query) => $query->published())
-            ->with(['documents' => fn ($query) => $query->published()->ordered()
-                ->select(['id', 'category_id', 'title', 'slug', 'summary', 'header_image', 'sort_order'])])
+            // Dokumendid tähestikulises järjestuses (loendis rühmitatakse algustähe järgi)
+            ->with(['documents' => fn ($query) => $query->published()->orderBy('title')
+                ->select(['id', 'category_id', 'title', 'slug', 'summary'])])
             ->ordered()
             ->get();
 

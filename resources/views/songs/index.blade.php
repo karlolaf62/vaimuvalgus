@@ -34,28 +34,34 @@
             </div>
         </form>
 
-        @forelse ($groups as $letter => $items)
-            <h2 class="h6 text-body-secondary border-bottom pb-1 mt-4 mb-2">{{ $letter }}</h2>
-            <ul class="list-unstyled mb-0">
-                @foreach ($items as $song)
-                    <li class="py-1 d-flex justify-content-between gap-2">
-                        <a href="{{ route('songs.show', $song->slug) }}">{{ $song->title }}</a>
-                        <span class="small text-body-secondary text-nowrap">
-                            @if ($song->source_number)
-                                nr {{ $song->source_number }}
-                            @endif
-                            @if ($song->music_key)
-                                · {{ $song->music_key }}
-                            @endif
-                        </span>
-                    </li>
+        @if ($groups->isNotEmpty())
+            <div class="letter-list">
+                @foreach ($groups as $letter => $items)
+                    <section class="letter-group">
+                        <h2 class="letter-group-letter">{{ $letter }}</h2>
+                        <ul class="letter-group-items">
+                            @foreach ($items as $song)
+                                <li class="py-1 d-flex justify-content-between gap-2">
+                                    <a href="{{ route('songs.show', $song->slug) }}">{{ $song->title }}</a>
+                                    <span class="small text-body-secondary text-nowrap">
+                                        @if ($song->source_number)
+                                            nr {{ $song->source_number }}
+                                        @endif
+                                        @if ($song->music_key)
+                                            · {{ $song->music_key }}
+                                        @endif
+                                    </span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </section>
                 @endforeach
-            </ul>
-        @empty
+            </div>
+        @else
             <p class="text-body-secondary">
                 {{ $search !== '' ? 'Otsingule vastavaid laule ei leitud.' : 'Laule pole veel lisatud.' }}
             </p>
-        @endforelse
+        @endif
     </div>
 </div>
 @endsection
