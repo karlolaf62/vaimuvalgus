@@ -112,9 +112,9 @@
         @if ($song->links->isNotEmpty())
             <section class="song-links mt-4 no-print">
                 <h2 class="h6">Viited</h2>
-                <ul class="list-unstyled mb-0">
+                <ul class="list-unstyled mb-0 link-list">
                     @foreach ($song->links as $link)
-                        <li class="mb-1">@include('partials.link', ['link' => $link])</li>
+                        <li>@include('partials.link', ['link' => $link])</li>
                     @endforeach
                 </ul>
             </section>

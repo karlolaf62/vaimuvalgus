@@ -23,6 +23,26 @@
     }
 }
 
+// Viidete loend (laulu, dokumendi ja autori lehel): rohkem vahet ridade vahel, mobiilis veel rohkem
+.link-list li {
+    padding: 0.3rem 0;
+
+    @media (max-width: ($breakpoint-md - 0.02px)) {
+        padding: 0.55rem 0;
+    }
+}
+
+// Viide ikooniga: ikoon ja tekst vahega; pikk tekst murdub ikooni kõrvale, mitte selle alla
+.site-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+
+    .bi {
+        flex-shrink: 0;
+    }
+}
+
 // Loetav tekstiveerg (dokumendid, laulud)
 .reading {
     max-width: $reading-width;

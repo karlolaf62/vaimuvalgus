@@ -92,9 +92,9 @@
         @if ($document->links->isNotEmpty())
             <section class="mt-5 pt-3 border-top">
                 <h2 class="h5">Viited</h2>
-                <ul class="list-unstyled mb-0">
+                <ul class="list-unstyled mb-0 link-list">
                     @foreach ($document->links as $link)
-                        <li class="mb-2">@include('partials.link', ['link' => $link])</li>
+                        <li>@include('partials.link', ['link' => $link])</li>
                     @endforeach
                 </ul>
             </section>
