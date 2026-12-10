@@ -25,15 +25,6 @@
             </ul>
         @endif
 
-        {{-- Otsing --}}
-        <form method="GET" class="mb-4" role="search">
-            <div class="input-group">
-                <input type="search" name="q" value="{{ $search }}" class="form-control" data-clear-search
-                       placeholder="Otsi pealkirja, märksõna või numbri järgi" aria-label="Otsi laulu">
-                <button type="submit" class="btn btn-outline-primary">Otsi</button>
-            </div>
-        </form>
-
         @if ($groups->isNotEmpty())
             <div class="letter-list">
                 @foreach ($groups as $letter => $items)

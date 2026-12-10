@@ -23,6 +23,18 @@
     }
 }
 
+// Otsinguväli peamenüüs: mobiilis täislaiuses eraldi real, laial ekraanil menüü paremas servas
+.site-search {
+    width: 100%;
+    margin-top: 0.5rem;
+
+    @media (min-width: $breakpoint-md) {
+        width: 18rem;
+        margin-top: 0;
+        margin-left: 1rem;
+    }
+}
+
 // Viidete loend (laulu, dokumendi ja autori lehel): rohkem vahet ridade vahel, mobiilis veel rohkem
 .link-list li {
     padding: 0.3rem 0;

@@ -43,7 +43,9 @@
                 </div>
             </section>
         @empty
-            <p class="text-body-secondary">Dokumente pole veel avaldatud.</p>
+            <p class="text-body-secondary">
+                {{ $search !== '' ? 'Otsingule vastavaid dokumente ei leitud.' : 'Dokumente pole veel avaldatud.' }}
+            </p>
         @endforelse
     </div>
 </div>

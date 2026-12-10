@@ -7,6 +7,7 @@ use App\Enums\VerseSection;
 use App\Models\Category;
 use App\Models\Document;
 use App\Models\Verse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 // Avalik pool: dokumendid kategooriate kaupa ja dokumendi leht.
@@ -14,10 +15,26 @@ use Illuminate\View\View;
 // sisselogitud administraator näeb eelvaatena ka peidetud kategooriaid ja mustandeid (dokumendi lehel).
 class DocumentController extends Controller
 {
-    // Kõik kategooriad koos dokumentidega või üks kategooria
-    public function index(?string $categorySlug = null): View
+    // Kõik kategooriad koos dokumentidega või üks kategooria; otsing (?q=) piirab dokumente
+    public function index(Request $request, ?string $categorySlug = null): View
     {
         $category = null;
+        $search = trim((string) $request->query('q'));
+
+        // Avaldatud dokumendid; otsingu korral pealkirja, kokkuvõtte, märksõnade, teksti ja peatükkide järgi
+        $documentFilter = fn ($query) => $query->published()
+            ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search) {
+                $like = '%'.$search.'%';
+                $query->where('title', 'like', $like)
+                    ->orWhere('summary', 'like', $like)
+                    ->orWhere('keywords', 'like', $like)
+                    ->orWhere('body', 'like', $like)
+                    ->orWhereHas('chapters', fn ($query) => $query->where(function ($query) use ($like) {
+                        $query->where('title', 'like', $like)
+                            ->orWhere('bible_passage', 'like', $like)
+                            ->orWhere('description', 'like', $like);
+                    }));
+            }));
 
         if ($categorySlug) {
             $category = Category::ofType(CategoryType::Document)->where('slug', $categorySlug)->firstOrFail();
@@ -26,9 +43,9 @@ class DocumentController extends Controller
 
         $categories = Category::ofType(CategoryType::Document)
             ->when($category, fn ($query) => $query->whereKey($category->id), fn ($query) => $query->visible())
-            ->whereHas('documents', fn ($query) => $query->published())
+            ->whereHas('documents', $documentFilter)
             // Dokumendid tähestikulises järjestuses (loendis rühmitatakse algustähe järgi)
-            ->with(['documents' => fn ($query) => $query->published()->orderBy('title')
+            ->with(['documents' => fn ($query) => $query->tap($documentFilter)->orderBy('title')
                 ->select(['id', 'category_id', 'title', 'slug', 'summary'])])
             ->ordered()
             ->get();
@@ -36,6 +53,7 @@ class DocumentController extends Controller
         return view('documents.index', [
             'categories' => $categories,
             'category' => $category,
+            'search' => $search,
             // Salmiriba: dokumentide jaotise salm (sama kõigis dokumentide kategooriates)
             'verseBar' => Verse::pick(VerseSection::Document),
         ]);

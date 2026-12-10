@@ -5,6 +5,21 @@
 </head>
 <body class="d-flex flex-column min-vh-100 @yield('body_class')">
     {{-- Avaliku poole paigutus --}}
+    @php
+        // Otsing peamenüüs: otsitakse aktiivses jaotises (laulud või dokumendid).
+        // Loendilehel jääb otsing samasse kategooriasse, sisulehel otsitakse kogu jaotisest.
+        $siteSearch = match (true) {
+            request()->routeIs('songs.*') => [
+                'action' => request()->routeIs('songs.index', 'songs.category') ? url()->current() : route('songs.index'),
+                'placeholder' => 'Otsi laule',
+            ],
+            request()->routeIs('documents.*') => [
+                'action' => request()->routeIs('documents.index', 'documents.category') ? url()->current() : route('documents.index'),
+                'placeholder' => 'Otsi dokumente',
+            ],
+            default => null,
+        };
+    @endphp
     <nav class="navbar navbar-expand-md bg-body border-bottom site-nav">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="{{ route('home') }}">
@@ -29,14 +44,18 @@
                         <a class="nav-link @if (request()->routeIs('authors.*')) active @endif" href="{{ route('authors.index') }}">Autorid</a>
                     </li>
                 </ul>
-                <ul class="navbar-nav">
-                    @auth
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('admin.dashboard') }}">Haldus</a>
-                        </li>
-                    @endauth
-                </ul>
             </div>
+
+            {{-- Otsinguväli: laial ekraanil menüü paremas servas, mobiilis eraldi real logo all --}}
+            @if ($siteSearch)
+                <form method="GET" action="{{ $siteSearch['action'] }}" class="site-search" role="search">
+                    <div class="input-group input-group-sm">
+                        <input type="search" name="q" value="{{ request()->query('q') }}" class="form-control" data-clear-search
+                               placeholder="{{ $siteSearch['placeholder'] }}" aria-label="{{ $siteSearch['placeholder'] }}">
+                        <button type="submit" class="btn btn-outline-primary">Otsi</button>
+                    </div>
+                </form>
+            @endif
         </div>
     </nav>
 

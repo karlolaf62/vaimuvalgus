@@ -127,7 +127,7 @@ class ChapterTest extends TestCase
         $this->get('/admin/documents?q=Lk 10')->assertSee('Jutlused 2025');
     }
 
-    public function test_public_page_shows_table_of_contents_with_pdf_page_links(): void
+    public function test_public_page_shows_table_of_contents_with_page_numbers_without_pdf_links(): void
     {
         Link::factory()->for($this->document, 'linkable')->file('links/jutlused.pdf')->create();
         Chapter::factory()->for($this->document)->create([
@@ -143,6 +143,8 @@ class ChapterTest extends TestCase
             ->assertSee('Kadunud poeg')
             ->assertSee('Lk 15:11–32')
             ->assertSee('Esimene rida<br />', false)
-            ->assertSee('links/jutlused.pdf#page=87', false);
+            ->assertSee('lk 87')
+            // PDF-i ja skaneeritud dokumendi leheküljed ei ühti, seetõttu PDF-i leheküljelinke ei näidata
+            ->assertDontSee('#page=87', false);
     }
 }

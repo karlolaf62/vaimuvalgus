@@ -27,15 +27,9 @@ class PublicAuthorTest extends TestCase
             ->assertDontSee('Salajane Autor');
     }
 
-    public function test_index_search_finds_by_name(): void
+    public function test_index_has_no_search_field(): void
     {
-        Author::factory()->create(['name' => 'Martin Luther']);
-        Author::factory()->create(['name' => 'Jakob Hurt']);
-
-        $this->get('/autorid?q=Luther')
-            ->assertOk()
-            ->assertSee('Martin Luther')
-            ->assertDontSee('Jakob Hurt');
+        $this->get('/autorid')->assertOk()->assertDontSee('role="search"', false);
     }
 
     public function test_author_page_shows_details_songs_documents_and_links(): void

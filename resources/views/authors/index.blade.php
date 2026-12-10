@@ -5,15 +5,6 @@
     <div class="reading mx-auto">
         <h1 class="h4 mb-3">Autorid</h1>
 
-        {{-- Otsing --}}
-        <form method="GET" class="mb-4" role="search">
-            <div class="input-group">
-                <input type="search" name="q" value="{{ $search }}" class="form-control" data-clear-search
-                       placeholder="Otsi nime või märksõna järgi" aria-label="Otsi autorit">
-                <button type="submit" class="btn btn-outline-primary">Otsi</button>
-            </div>
-        </form>
-
         @if ($groups->isNotEmpty())
             <div class="letter-list">
                 @foreach ($groups as $letter => $items)
@@ -48,9 +39,7 @@
                 @endforeach
             </div>
         @else
-            <p class="text-body-secondary">
-                {{ $search !== '' ? 'Otsingule vastavaid autoreid ei leitud.' : 'Autoreid pole veel lisatud.' }}
-            </p>
+            <p class="text-body-secondary">Autoreid pole veel lisatud.</p>
         @endif
     </div>
 </div>

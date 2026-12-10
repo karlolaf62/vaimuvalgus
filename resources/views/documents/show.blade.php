@@ -47,9 +47,8 @@
             {!! $document->body !!}
         </div>
 
-        {{-- Sisukord: peatükid / jutlused koos lingiga PDF-i leheküljele --}}
+        {{-- Sisukord: peatükid / jutlused koos leheküljenumbriga (ilma PDF-i lingita, sest PDF-i ja skaneeritud dokumendi leheküljed ei ühti) --}}
         @if ($document->chapters->isNotEmpty())
-            @php($pdfUrl = $document->firstPdfLink()?->href())
             <section class="mt-5 pt-3 border-top" id="sisukord">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                     <h2 class="h5 mb-0">Sisukord <span class="text-body-secondary fw-normal small">({{ $document->chapters->count() }})</span></h2>
@@ -75,8 +74,8 @@
                                         </div>
                                     @endif
                                 </div>
-                                @if ($pageUrl = $chapter->pdfPageUrl($pdfUrl))
-                                    <a href="{{ $pageUrl }}" target="_blank" rel="noopener" class="small text-nowrap">lk {{ $chapter->pdf_page }} →</a>
+                                @if ($chapter->pdf_page)
+                                    <span class="small text-body-secondary text-nowrap">lk {{ $chapter->pdf_page }}</span>
                                 @endif
                             </div>
                             @if ($chapter->description)

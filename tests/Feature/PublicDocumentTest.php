@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Category;
+use App\Models\Chapter;
 use App\Models\Document;
 use App\Models\Link;
 use App\Models\Song;
@@ -59,6 +60,46 @@ class PublicDocumentTest extends TestCase
             ->assertOk()
             ->assertSee('Siin')
             ->assertDontSee('Mujal');
+    }
+
+    public function test_documents_search_finds_by_title_body_and_chapter(): void
+    {
+        $category = Category::factory()->document()->create();
+        Document::factory()->for($category)->create(['title' => 'Palve õpetus']);
+        Document::factory()->for($category)->create(['title' => 'Teine', 'body' => '<p>Armu kallis hind</p>']);
+        $sermons = Document::factory()->for($category)->create(['title' => 'Jutlused']);
+        Chapter::factory()->for($sermons)->create(['title' => 'Halastaja samaarlane']);
+        Document::factory()->for($category)->create(['title' => 'Kõrvaline']);
+
+        $this->get('/dokumendid?q=palve')->assertOk()->assertSee('Palve õpetus')->assertDontSee('Kõrvaline');
+        $this->get('/dokumendid?q=kallis')->assertSee('Teine')->assertDontSee('Palve õpetus');
+        $this->get('/dokumendid?q=samaarlane')->assertSee('Jutlused')->assertDontSee('Kõrvaline');
+        $this->get('/dokumendid?q=olematu')->assertSee('Otsingule vastavaid dokumente ei leitud.');
+    }
+
+    public function test_documents_search_stays_in_category(): void
+    {
+        $first = Category::factory()->document()->create(['slug' => 'artiklid']);
+        $second = Category::factory()->document()->create();
+        Document::factory()->for($first)->create(['title' => 'Palve siin']);
+        Document::factory()->for($second)->create(['title' => 'Palve mujal']);
+
+        $this->get('/dokumendid/artiklid?q=palve')
+            ->assertOk()
+            ->assertSee('Palve siin')
+            ->assertDontSee('Palve mujal')
+            // Otsinguväli päises saadab otsingu samasse kategooriasse
+            ->assertSee('action="'.route('documents.category', 'artiklid').'"', false);
+    }
+
+    public function test_document_page_search_targets_documents_section(): void
+    {
+        Document::factory()->create(['slug' => 'dokument']);
+
+        $this->get('/dokument/dokument')
+            ->assertOk()
+            ->assertSee('action="'.route('documents.index').'"', false)
+            ->assertDontSee('>Haldus</a></li>', false);
     }
 
     public function test_song_category_slug_is_not_a_document_category(): void

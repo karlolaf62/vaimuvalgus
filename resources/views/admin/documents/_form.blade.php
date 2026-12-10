@@ -44,7 +44,7 @@
         <div class="mb-3">
             <label for="category_id" class="form-label">Kategooria</label>
             <select id="category_id" name="category_id" class="form-select @error('category_id') is-invalid @enderror" required>
-                <option value="">— vali —</option>
+                <option value="1">Jutlused</option>
                 @foreach ($categories as $category)
                     <option value="{{ $category->id }}" @selected((int) old('category_id', $document->category_id) === $category->id)>
                         {{ $category->name }}
