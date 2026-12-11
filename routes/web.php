@@ -4,9 +4,14 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SongController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
+// Otsingumootoritele (staatiline public/robots.txt ei tohi olemas olla, muidu serveerib veebiserver selle)
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 
 // Avalik pool
 Route::get('/', HomeController::class)->name('home');

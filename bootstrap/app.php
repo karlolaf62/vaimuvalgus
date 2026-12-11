@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AddRobotsHeader;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,6 +15,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Sisselogitud kasutaja suunatakse sisselogimislehelt halduse töölauale
         $middleware->redirectUsersTo('/admin');
+
+        // Indekseerimise keelud (X-Robots-Tag): mitteavalik keskkond, haldus, otsingutulemused.
+        // Grupi algusesse, et päis lisataks ka 'auth' suunamisele (prioriteediga 'auth' tõstetakse muidu ettepoole).
+        $middleware->web(prepend: [AddRobotsHeader::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

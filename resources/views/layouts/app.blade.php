@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="et">
 <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCH5S25L"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
     @include('layouts.partials.head')
 </head>
 <body class="d-flex flex-column min-vh-100 @yield('body_class')">

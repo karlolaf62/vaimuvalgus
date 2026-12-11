@@ -8,6 +8,7 @@ use App\Models\Song;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -37,5 +38,11 @@ class AppServiceProvider extends ServiceProvider
 
         // Lehekülgedeks jaotus Bootstrap 5 stiilis
         Paginator::useBootstrapFive();
+
+        // Avalikus serveris luuakse kõik lingid (sitemap, kanooniline URL) APP_URL-i alusel,
+        // mitte päringu Host-päise järgi
+        if ($this->app->isProduction()) {
+            URL::forceRootUrl(config('app.url'));
+        }
     }
 }

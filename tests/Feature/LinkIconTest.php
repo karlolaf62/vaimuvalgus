@@ -35,7 +35,7 @@ class LinkIconTest extends TestCase
 
         $this->get('/laul/laul')
             ->assertOk()
-            ->assertSee('<i class="bi bi-youtube me-1" aria-hidden="true"></i>Video', false)
+            ->assertSee('<i class="bi bi-youtube" aria-hidden="true"></i><span>Video</span>', false)
             ->assertSee('bootstrap-icons', false);
     }
 
