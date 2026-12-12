@@ -31,7 +31,6 @@ class ChapterRequest extends FormRequest
             'chapter' => ['required', 'array'],
             'chapter.title' => ['required', 'string', 'max:255'],
             'chapter.bible_passage' => ['nullable', 'string', 'max:255'],
-            'chapter.date' => ['nullable', 'date'],
             'chapter.description' => ['nullable', 'string', 'max:2000'],
             'chapter.pdf_page' => ['nullable', 'integer', 'min:1', 'max:100000'],
         ];
@@ -42,7 +41,6 @@ class ChapterRequest extends FormRequest
         return [
             'chapter.title' => 'pealkiri',
             'chapter.bible_passage' => 'kirjakoht',
-            'chapter.date' => 'kuupäev',
             'chapter.description' => 'kirjeldus',
             'chapter.pdf_page' => 'lehekülg',
         ];
@@ -55,7 +53,8 @@ class ChapterRequest extends FormRequest
     {
         $data = $this->validated('chapter');
 
-        // Puuduvad väljad (nt tühjad) salvestatakse tühjana
-        return array_merge(array_fill_keys(['bible_passage', 'date', 'description', 'pdf_page'], null), $data);
+        // Puuduvad väljad (nt tühjad) salvestatakse tühjana.
+        // Kuupäeva vormis pole: muutmisel jääb olemasolev kuupäev (nt loendist lisatud) alles.
+        return array_merge(array_fill_keys(['bible_passage', 'description', 'pdf_page'], null), $data);
     }
 }

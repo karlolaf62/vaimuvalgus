@@ -87,13 +87,13 @@
             <form method="POST" action="{{ route('admin.chapters.bulk', $document) }}" class="mt-3">
                 @csrf
                 <p class="small text-body-secondary mb-2">
-                    Üks peatükk real, väljad eraldatud püstkriipsuga:
-                    <code>lehekülg | pealkiri | kirjakoht | kuupäev | kirjeldus</code>.
-                    Kohustuslik on ainult pealkiri; tühja välja võib jätta vahele (<code>| Pealkiri | Lk 15</code>).
-                    Ilma püstkriipsuta rida on ainult pealkiri. Peatükid lisatakse olemasolevate lõppu.
+                    Üks peatükk real, lehekülg ja pealkiri eraldatud püstkriipsuga:
+                    <code>lehekülg | pealkiri</code>.
+                    Lehekülje võib jätta vahele; ilma püstkriipsuta rida on ainult pealkiri.
+                    Peatükid lisatakse olemasolevate lõppu.
                 </p>
                 <textarea name="lines" rows="10" class="form-control font-monospace small @if ($bulkErrors->any()) is-invalid @endif"
-                          placeholder="87 | Kadunud poeg | Lk 15:11–32 | 16.03.2025 | Jutlus armust ja meeleparandusest.&#10;95 | Halastaja samaarlane | Lk 10:25–37&#10;| Advendiaja ootus | Js 40:1–11">{{ $bulkErrors->any() ? old('lines') : '' }}</textarea>
+                          placeholder="87 | Kadunud poeg&#10;95 | Halastaja samaarlane&#10;Advendiaja ootus">{{ $bulkErrors->any() ? old('lines') : '' }}</textarea>
                 @if ($bulkErrors->any())
                     <div class="invalid-feedback">
                         <ul class="mb-0 ps-3">

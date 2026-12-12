@@ -41,6 +41,9 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    // Päringute ajamõõtmine faili storage/logs/timing.log (App\Http\Middleware\LogRequestTiming)
+    'request_timing' => (bool) env('REQUEST_TIMING', false),
+
     /*
     |--------------------------------------------------------------------------
     | Application URL

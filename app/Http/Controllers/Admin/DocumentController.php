@@ -51,14 +51,20 @@ class DocumentController extends Controller
 
     public function create(Request $request): View
     {
+        $categories = $this->categories();
+
+        // Vaikimisi kategooria: aadressil antud või "Jutlused" (olemas olevatest esimene, kui seda pole)
+        $categoryId = $request->integer('category')
+            ?: ($categories->firstWhere('name', 'Jutlused') ?? $categories->first())?->id;
+
         $document = new Document([
-            'category_id' => $request->integer('category') ?: null,
+            'category_id' => $categoryId,
             'is_published' => false,
         ]);
 
         return view('admin.documents.create', [
             'document' => $document,
-            'categories' => $this->categories(),
+            'categories' => $categories,
         ]);
     }
 

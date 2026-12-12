@@ -39,14 +39,13 @@ class ChapterTest extends TestCase
         $this->post("/admin/documents/{$this->document->id}/chapters", ['chapter' => [
             'title' => 'Kadunud poeg',
             'bible_passage' => 'Lk 15:11–32',
-            'date' => '2025-03-16',
             'description' => 'Jutlus armust.',
             'pdf_page' => '87',
         ]])->assertRedirect()->assertSessionHas('status');
 
         $chapter = $this->document->chapters()->sole();
         $this->assertSame('Kadunud poeg', $chapter->title);
-        $this->assertSame('2025-03-16', $chapter->date->toDateString());
+        $this->assertNull($chapter->date);
         $this->assertSame(87, $chapter->pdf_page);
         $this->assertSame(1, $chapter->sort_order);
     }
@@ -75,6 +74,20 @@ class ChapterTest extends TestCase
         $this->assertNull($chapter->pdf_page);
     }
 
+    public function test_form_has_no_date_field_and_update_keeps_existing_date(): void
+    {
+        $chapter = Chapter::factory()->for($this->document)->create(['date' => '2025-03-16']);
+
+        $this->get("/admin/documents/{$this->document->id}/edit")
+            ->assertOk()
+            ->assertDontSee('name="chapter[date]"', false);
+
+        $this->put("/admin/chapters/{$chapter->id}", ['chapter' => ['title' => 'Uus pealkiri']])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('2025-03-16', $chapter->refresh()->date->toDateString());
+    }
+
     public function test_chapters_can_be_reordered_and_deleted(): void
     {
         $first = Chapter::factory()->for($this->document)->create(['sort_order' => 1]);
@@ -92,7 +105,7 @@ class ChapterTest extends TestCase
         Chapter::factory()->for($this->document)->create(['sort_order' => 1]);
 
         $this->post("/admin/documents/{$this->document->id}/chapters/bulk", [
-            'lines' => "87 | Kadunud poeg | Lk 15:11–32\n95 | Halastaja samaarlane\nAinult pealkiri",
+            'lines' => "87 | Kadunud poeg\n95 | Halastaja samaarlane\nAinult pealkiri",
         ])->assertSessionHas('status', '3 peatükki on lisatud.');
 
         $chapters = $this->document->chapters()->get();
