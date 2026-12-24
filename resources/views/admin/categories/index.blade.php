@@ -21,6 +21,8 @@
     @endforeach
 </ul>
 
+@include('admin.partials.list-count', ['count' => $categories->count()])
+
 <div class="card">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">

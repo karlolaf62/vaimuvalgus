@@ -41,6 +41,8 @@
     <p class="small text-body-secondary">Järjekorra muutmiseks vali kategooria.</p>
 @endunless
 
+@include('admin.partials.list-count', ['count' => $documents->total()])
+
 <div class="card">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
