@@ -48,7 +48,8 @@
 
             <div class="btn-group btn-group-sm" role="group" aria-label="Transponeerimine">
                 <button type="button" class="btn btn-outline-secondary" data-action="transpose-down" title="Pooltoon madalamale">−♭</button>
-                <span class="btn btn-outline-secondary disabled text-body" data-transpose-label>0</span>
+                <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="modal" data-bs-target="#transpose-modal"
+                        title="Transponeeri helistikku või intervalli võrra"><span data-transpose-label>{{ $song->music_key ?? '0' }}</span></button>
                 <button type="button" class="btn btn-outline-secondary" data-action="transpose-up" title="Pooltoon kõrgemale">♯+</button>
                 <button type="button" class="btn btn-outline-secondary" data-action="transpose-reset" title="Algne helistik">↺</button>
             </div>
@@ -119,6 +120,55 @@
                 </ul>
             </section>
         @endif
+
+        {{-- Transponeerimise dialoog MuseScore'i eeskujul; valikud täidab resources/js/song.js --}}
+        <div class="modal fade no-print" id="transpose-modal" tabindex="-1" aria-labelledby="transpose-title" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5" id="transpose-title">Transponeeri</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Sulge"></button>
+                    </div>
+                    <div class="modal-body">
+                        <fieldset data-transpose-key-mode>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="mode" id="transpose-mode-key" value="key" checked>
+                                <label class="form-check-label" for="transpose-mode-key">Helistikku</label>
+                            </div>
+                            <div class="ms-4 mb-3">
+                                <select class="form-select" name="key" aria-label="Uus helistik (mažoor / minoor)"></select>
+                                @unless ($song->music_key)
+                                    <div class="form-text">Laulu helistik pole märgitud, kasuta intervalli.</div>
+                                @endunless
+                            </div>
+                        </fieldset>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="mode" id="transpose-mode-interval" value="interval">
+                            <label class="form-check-label" for="transpose-mode-interval">Intervalli võrra</label>
+                        </div>
+                        <div class="ms-4">
+                            <div class="mb-2">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="direction" id="transpose-up" value="up" checked>
+                                    <label class="form-check-label" for="transpose-up">Üles</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="direction" id="transpose-down" value="down">
+                                    <label class="form-check-label" for="transpose-down">Alla</label>
+                                </div>
+                            </div>
+                            <select class="form-select" name="interval" aria-label="Intervall"></select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary me-auto" data-action="transpose-reset" data-bs-dismiss="modal">Algne helistik</button>
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Tühista</button>
+                        <button type="submit" class="btn btn-primary">Transponeeri</button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </article>
 </div>
 @endsection

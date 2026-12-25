@@ -141,6 +141,22 @@ class SongTest extends TestCase
         $this->assertSame('F#m', $song->music_key);
     }
 
+    public function test_transposed_song_is_saved_with_new_key(): void
+    {
+        $song = Song::factory()->create(['music_key' => 'G']);
+
+        // Redaktor saadab juba transponeeritud akordid ja helistiku (G → Cb)
+        $this->put("/admin/songs/{$song->id}", $this->validData([
+            'lyrics' => '<p><span class="chord" data-chord="Cb" contenteditable="false">Cb</span>Rida <span class="chord" data-chord="Gb/Bb" contenteditable="false">Gb/Bb</span>kaks</p>',
+            'music_key' => 'Cb',
+        ]))->assertSessionHasNoErrors();
+
+        $song->refresh();
+        $this->assertSame('Cb', $song->music_key);
+        $this->assertStringContainsString('data-chord="Cb"', $song->lyrics);
+        $this->assertStringContainsString('data-chord="Gb/Bb"', $song->lyrics);
+    }
+
     public function test_edit_page_shows_links_section(): void
     {
         $song = Song::factory()->create();

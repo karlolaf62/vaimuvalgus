@@ -2,7 +2,10 @@
 // akordide peitmine, transponeerimine, kirja suurus, refrään täielikult, automaatne kerimine,
 // täisekraan / esitlusrežiim (koos ekraani põlema hoidmisega), tume taust, printimine.
 
-import { prefersFlats, transposeChord, transposeKey } from './chords-core.js';
+import {
+    addInterval, INTERVALS, parseKey, shiftForSemitones, shiftToSemitones, shiftToSignature,
+    SIGNATURES, signatureLabel, transposeChord, transposeKey,
+} from './transpose.js';
 
 const song = document.getElementById('song');
 
@@ -54,7 +57,7 @@ function initSong(song) {
         twoColumns: storage.get('twoColumns', null),
         dark: storage.get('dark', false),
         fontStep: storage.get('fontStep', 2),
-        transpose: 0,
+        shift: 0, // transponeerimise nihe kvindiringil (vt transpose.js)
         speed: Number(song.dataset.scrollSpeed) || storage.get('speed', 3),
         scrolling: false,
         presentation: false,
@@ -78,45 +81,111 @@ function initSong(song) {
 
     /* --- Transponeerimine ------------------------------------------------ */
 
-    // Nihe URL-ist (?t=2) jagamiseks, muidu viimati kasutatud selle laulu jaoks
-    const urlShift = Number(new URLSearchParams(window.location.search).get('t'));
-    state.transpose = Number.isInteger(urlShift) && urlShift !== 0
-        ? urlShift
-        : storage.get('t.' + songId, 0);
+    // Kui laulu helistik on teada, jäetakse meelde sihthelistik ('A'), muidu nihe pooltoonides (2).
+    // Sihthelistik jääb õigeks ka siis, kui laul halduses hiljem teise helistikku salvestatakse.
+    const songKey = parseKey(originalKey);
+
+    const savedToShift = (saved) => {
+        const target = songKey && typeof saved === 'string' ? parseKey(saved) : null;
+
+        if (target) {
+            return shiftToSignature(originalKey, target.signature);
+        }
+
+        return Number.isInteger(saved) ? shiftForSemitones(originalKey, saved) : 0;
+    };
+
+    // URL-ist (?k=A või ?t=2) jagamiseks, muidu viimati kasutatud selle laulu jaoks
+    const params = new URLSearchParams(window.location.search);
+    const urlShift = savedToShift(params.get('k')) || savedToShift(Number(params.get('t')));
+    state.shift = params.has('k') || urlShift ? urlShift : savedToShift(storage.get('t.' + songId, 0));
 
     const applyTranspose = () => {
-        state.transpose = ((state.transpose % 12) + 12 + 6) % 12 - 6; // vahemik −6…+5
-        const flats = prefersFlats(originalKey, state.transpose);
+        const semitones = shiftToSemitones(state.shift);
+        const currentKey = transposeKey(originalKey, state.shift);
 
         chordLabels.forEach((label) => {
-            const chord = transposeChord(label.dataset.original, state.transpose, flats);
+            const chord = transposeChord(label.dataset.original, state.shift);
             label.dataset.chord = chord;
             label.textContent = chord;
         });
 
-        const shiftText = state.transpose > 0 ? '+' + state.transpose : String(state.transpose);
+        const shiftText = semitones > 0 ? '+' + semitones : String(semitones);
         song.querySelectorAll('[data-transpose-label]').forEach((label) => {
-            label.textContent = originalKey
-                ? transposeKey(originalKey, state.transpose, flats) + (state.transpose ? ` (${shiftText})` : '')
+            label.textContent = songKey
+                ? currentKey + (semitones ? ` (${shiftText})` : '')
                 : shiftText;
         });
         song.querySelectorAll('[data-key-label]').forEach((label) => {
-            label.textContent = transposeKey(originalKey, state.transpose, flats);
+            label.textContent = currentKey;
         });
 
-        storage.set('t.' + songId, state.transpose);
+        const saved = songKey && state.shift ? currentKey : semitones;
+        storage.set('t.' + songId, saved);
 
-        // URL-is olev nihe uuendatakse, et lehe aadressi saaks jagada
+        // URL-is olev helistik/nihe uuendatakse, et lehe aadressi saaks jagada
         const url = new URL(window.location.href);
+        url.searchParams.delete('k');
+        url.searchParams.delete('t');
 
-        if (state.transpose) {
-            url.searchParams.set('t', state.transpose);
-        } else {
-            url.searchParams.delete('t');
+        if (saved) {
+            url.searchParams.set(songKey ? 'k' : 't', saved);
         }
 
         window.history.replaceState(null, '', url);
     };
+
+    // Pooltoon üles või alla praegusest helistikust
+    const stepTranspose = (step) => {
+        state.shift = shiftForSemitones(originalKey, shiftToSemitones(state.shift) + step, step < 0);
+        applyTranspose();
+    };
+
+    /* --- Transponeerimise dialoog (helistikku / intervalli võrra) ---------- */
+
+    const transposeModal = document.getElementById('transpose-modal');
+    const transposeForm = transposeModal.querySelector('form');
+    const { mode: modeField, key: keyField, direction: directionField, interval: intervalField } = transposeForm.elements;
+
+    SIGNATURES.forEach((signature) => {
+        const original = signature === songKey?.signature ? ' – algne' : '';
+        keyField.add(new Option(signatureLabel(signature) + original, signature));
+    });
+
+    INTERVALS.forEach(([interval, name, semitones]) => {
+        intervalField.add(new Option(`${name} (${semitones} ${semitones === 1 ? 'pooltoon' : 'pooltooni'})`, interval));
+    });
+
+    // Ilma helistikuta laulu saab transponeerida ainult intervalli võrra
+    if (!songKey) {
+        modeField.value = 'interval';
+        transposeForm.querySelector('[data-transpose-key-mode]').disabled = true;
+    }
+
+    // Avamisel on valitud praegune helistik
+    transposeModal.addEventListener('show.bs.modal', () => {
+        keyField.value = (songKey?.signature ?? 0) + state.shift;
+    });
+
+    // Valiku muutmine märgib ka vastava viisi
+    transposeForm.addEventListener('change', (event) => {
+        if (event.target === keyField) {
+            modeField.value = 'key';
+        } else if (event.target === intervalField || event.target.name === 'direction') {
+            modeField.value = 'interval';
+        }
+    });
+
+    transposeForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        state.shift = modeField.value === 'key'
+            ? shiftToSignature(originalKey, Number(keyField.value))
+            : addInterval(originalKey, state.shift, Number(intervalField.value), directionField.value === 'down');
+
+        applyTranspose();
+        window.bootstrap.Modal.getInstance(transposeModal)?.hide();
+    });
 
     /* --- Kirja suurus ---------------------------------------------------- */
 
@@ -273,9 +342,9 @@ function initSong(song) {
     const actions = {
         chords: () => { state.chords = !state.chords; storage.set('chords', state.chords); applyChords(); },
         'full-chorus': () => { state.fullChorus = !state.fullChorus; storage.set('fullChorus', state.fullChorus); applyFullChorus(); },
-        'transpose-up': () => { state.transpose++; applyTranspose(); },
-        'transpose-down': () => { state.transpose--; applyTranspose(); },
-        'transpose-reset': () => { state.transpose = 0; applyTranspose(); },
+        'transpose-up': () => stepTranspose(1),
+        'transpose-down': () => stepTranspose(-1),
+        'transpose-reset': () => { state.shift = 0; applyTranspose(); },
         'font-up': () => { state.fontStep++; applyFont(); },
         'font-down': () => { state.fontStep--; applyFont(); },
         'scroll-toggle': () => setScrolling(!state.scrolling),
@@ -299,7 +368,7 @@ function initSong(song) {
     /* --- Klaviatuur ja pedaal ------------------------------------------- */
 
     document.addEventListener('keydown', (event) => {
-        if (event.target.closest('input, textarea, select, [contenteditable]') || event.ctrlKey || event.metaKey || event.altKey) {
+        if (event.target.closest('input, textarea, select, [contenteditable], .modal') || event.ctrlKey || event.metaKey || event.altKey) {
             return;
         }
 

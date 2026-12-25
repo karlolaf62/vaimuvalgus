@@ -1,11 +1,12 @@
-// TinyMCE plugin 'chords': akordid, laulu osad, refrääni viide ja laulu teksti import.
+// TinyMCE plugin 'chords': akordid, transponeerimine, laulu osad, refrääni viide ja laulu teksti import.
 // Kirjeldus: doc/planning/lyrics-editor.md punkt 3
 //
-// Tööriistariba nupud:  chord | songpart | chorusref | importsong
+// Tööriistariba nupud:  chord | transpose | songpart | chorusref | importsong
 // Kiirklahv:            Ctrl+Shift+K (akordi lisamine)
 // Topeltklikk akordil:  akordi muutmine või eemaldamine
 
 import { chordSpanHtml, isValidChord, KEY_PATTERN, parseSongText } from '../chords-core.js';
+import { registerTranspose } from './transpose.js';
 
 const PARTS = [
     ['verse', 'Salm'],
@@ -121,6 +122,8 @@ export function registerChordsPlugin(tinymce) {
                 openChordDialog(span);
             }
         });
+
+        registerTranspose(editor);
 
         /* --- Laulu osad ----------------------------------------------------- */
 

@@ -95,7 +95,7 @@ Kui `H` sisestatakse kogemata, pakub dialoog: "Kas mõtlesid `B`?".
 ## 3. Redaktor (admin)
 
 ### 3.1 Tööriistariba (laulude režiim)
-`undo redo | bold italic | akord | laulu osa | refrääni viide | import | removeformat | eelvaade`
+`undo redo | bold italic | akord | transponeeri | laulu osa | refrääni viide | import | removeformat | eelvaade`
 
 ### 3.2 Plugin `chords` (`resources/js/tinymce/chords.js`)
 - **Nupp "Akord"** + kiirklahv **Ctrl+Shift+K**: avab dialoogi, lisab akordi kursori kohale.
@@ -138,6 +138,12 @@ Nupp **"Impordi"** avab dialoogi suure tekstiväljaga. Kleebitud tekst teisendat
 - Viide osutab **viimasele eelnevale refräänile**. Kui laulus on mitu erinevat refrääni, osutab viide lähimale eespool olevale.
 - Kui viite ees refrääni ei ole, näitab eelvaade hoiatust ja server salvestab viite siiski (kuvatakse lihtsalt "Refr.").
 
+### 3.7 Transponeerimine redaktoris (lisatud 25.12.2026)
+- Nupp **"Transponeeri"** avab dialoogi: **Helistikku** (15 helistikku) või **Intervalli võrra** (üles/alla), samad reeglid mis avalikul lehel (5.3).
+- Muudab kõik laulu akordid ja vormi välja "Helistik"; salvestatakse tavalise "Salvesta" nupuga.
+- Ctrl+Z / Ctrl+Y võtab tagasi / taastab nii akordid kui helistiku välja.
+- Kui "Helistik" on tühi, saab transponeerida ainult intervalli võrra ja väli jääb tühjaks.
+
 ---
 
 ## 4. Kuvamine serveris – `ChordRenderer`
@@ -177,13 +183,16 @@ Mobiilis on tegevused kokku pandud: nähtavad on akordid, transponeerimine ja t�
 - Valik jäetakse meelde (`localStorage`, `try/catch`-iga).
 
 ### 5.3 Transponeerimine
-- Nupud ±1 pooltooni ja Lähtesta; kuvatakse praegune helistik (kui `music_key` on täidetud) ja nihe (nt "G → A (+2)").
+- Nupud ±1 pooltooni ja Lähtesta; nende vahel nupp praeguse helistiku (kui `music_key` on täidetud) ja nihkega (nt "A (+2)").
+- See nupp avab dialoogi MuseScore'i eeskujul (muudetud 25.12.2026):
+  - **Helistikku**: 15 helistikku Cb / Abm … C# / A#m,
+  - **Intervalli võrra**: üles/alla, väike sekund … suur septim, arvestatakse praegusest helistikust.
+  - MuseScore'i valikut "Closest / Up / Down" helistiku juures ei ole, sest akordinimed on igas suunas samad.
 - JS muudab ainult juurt ja bassi, akordi liik jääb samaks (`Bm7#3` → `C#m7#3`).
-- **Dieesid või bemollid** valitakse sihthelistiku järgi:
-  - bemollid helistikes F, Bb, Eb, Ab, Db, Gb ja nende paralleelmolli helistikes (Dm, Gm, Cm, Fm, Bbm, Ebm),
-  - mujal dieesid.
-  - Kui `music_key` puudub, siis bemollid allapoole ja dieesid ülespoole transponeerimisel.
-- Nihe jäetakse meelde laulu kaupa (`localStorage`); URL-i parameeter `?t=2` võimaldab transponeeritud versiooni jagada.
+- **Dieesid või bemollid** tulevad sihthelistikust: noote nihutatakse kvindiringil, nii et G → B annab D/F# → F#/A# ja G → Cb annab D/F# → Gb/Bb. Topeltmärke ei kasutata.
+  - ±1 nupud valivad vähemate märkidega helistiku (F#/Gb puhul üles F#, alla Gb).
+  - Kui `music_key` puudub, arvutatakse märgid nii, nagu oleks laul C-s.
+- Sihthelistik jäetakse meelde laulu kaupa (`localStorage`) ja on jagamiseks URL-is `?k=A`; ilma helistikuta laulul on seal nihe pooltoonides `?t=2`. Vanad `?t=2` lingid töötavad edasi.
 
 ### 5.4 Kirjasuurus
 `A−` / `A+` (4–5 astet), jäetakse meelde. See on oluline mobiilis ja täisekraanil.
@@ -222,7 +231,9 @@ Mobiilis on tegevused kokku pandud: nähtavad on akordid, transponeerimine ja t�
 
 ```
 resources/js/tinymce/chords.js     redaktori plugin (akord, laulu osa, import)
-resources/js/chords-core.js        ühised funktsioonid: süntaks, transponeerimine (kasutavad nii redaktor kui avalik pool)
+resources/js/chords-core.js        akordi süntaks ja laulu teksti import
+resources/js/transpose.js          transponeerimise arvutused (kasutavad nii redaktor kui avalik pool)
+resources/js/tinymce/transpose.js  redaktori transponeerimise dialoog
 resources/js/song.js               avaliku laululehe tööriistariba
 resources/sass/_song.scss          laulu kuvamise, täisekraani ja prindi stiilid
 resources/sass/_editor-lyrics.scss TinyMCE content CSS laulude jaoks

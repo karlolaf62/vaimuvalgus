@@ -77,6 +77,23 @@ class PublicSongTest extends TestCase
             ->assertSee('build/js/song.js', false);
     }
 
+    public function test_song_page_has_transpose_dialog(): void
+    {
+        Song::factory()->create(['slug' => 'helistikuga', 'music_key' => 'Em']);
+        Song::factory()->create(['slug' => 'helistikuta', 'music_key' => null]);
+
+        $this->get('/laul/helistikuga')
+            ->assertOk()
+            ->assertSee('id="transpose-modal"', false)
+            ->assertSee('<span data-transpose-label>Em</span>', false)
+            ->assertDontSee('Laulu helistik pole märgitud');
+
+        $this->get('/laul/helistikuta')
+            ->assertOk()
+            ->assertSee('<span data-transpose-label>0</span>', false)
+            ->assertSee('Laulu helistik pole märgitud');
+    }
+
     public function test_draft_song_is_hidden_from_guests_but_visible_to_admin(): void
     {
         Song::factory()->draft()->create(['slug' => 'mustand']);

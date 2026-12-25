@@ -1,5 +1,5 @@
-// Akordide ühised funktsioonid: süntaks, transponeerimine, laulu teksti import.
-// Kasutavad nii redaktori plugin (tinymce/chords.js) kui hiljem avalik laululeht.
+// Akordide funktsioonid: süntaks ja laulu teksti import (kasutab redaktori plugin tinymce/chords.js).
+// Transponeerimine on eraldi failis transpose.js.
 // Vorming: doc/planning/lyrics-editor.md
 
 // Sama muster on PHP-s: app/Support/Chord.php
@@ -26,67 +26,6 @@ export function chordSpanHtml(chord, editable = false) {
     const ce = editable ? ' contenteditable="false"' : '';
 
     return `<span class="chord" data-chord="${value}"${ce}>${value}</span>`;
-}
-
-/* -------------------------------------------------------------------------
- * Transponeerimine
- * ---------------------------------------------------------------------- */
-
-const SHARPS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
-const FLATS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
-const NOTE_INDEX = {
-    C: 0, 'B#': 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, Fb: 4, 'E#': 5, F: 5,
-    'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11, Cb: 11,
-};
-
-// Helistikud, kus kasutatakse bemolle (ja nende paralleelmollid)
-const FLAT_KEYS = ['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Dm', 'Gm', 'Cm', 'Fm', 'Bbm', 'Ebm'];
-
-function transposeNote(note, semitones, useFlats) {
-    const index = NOTE_INDEX[note];
-
-    if (index === undefined) {
-        return note;
-    }
-
-    const target = (((index + semitones) % 12) + 12) % 12;
-
-    return (useFlats ? FLATS : SHARPS)[target];
-}
-
-// Kas sihthelistikus kasutatakse bemolle; kui helistik pole teada, siis allapoole = bemollid
-export function prefersFlats(originalKey, semitones) {
-    if (originalKey && KEY_PATTERN.test(originalKey)) {
-        return FLAT_KEYS.includes(transposeKey(originalKey, semitones, false))
-            || FLAT_KEYS.includes(transposeKey(originalKey, semitones, true));
-    }
-
-    return semitones < 0;
-}
-
-// Helistiku transponeerimine (nt 'Em' +2 → 'F#m')
-export function transposeKey(key, semitones, useFlats) {
-    const match = key.match(/^([A-G][#b]?)(m?)$/);
-
-    return match ? transposeNote(match[1], semitones, useFlats) + match[2] : key;
-}
-
-// Akordi transponeerimine: muudetakse ainult juurt ja bassi, akordi liik jääb samaks (Bm7#3 → C#m7#3)
-export function transposeChord(chord, semitones, useFlats = false) {
-    const match = chord.match(/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$/);
-
-    if (!match || semitones % 12 === 0) {
-        return chord;
-    }
-
-    const [, root, suffix, bass] = match;
-    let result = transposeNote(root, semitones, useFlats) + suffix;
-
-    if (bass) {
-        result += '/' + transposeNote(bass, semitones, useFlats);
-    }
-
-    return result;
 }
 
 /* -------------------------------------------------------------------------

@@ -20,6 +20,7 @@
                       class="form-control @error('lyrics') is-invalid @enderror">{{ old('lyrics', $song->lyrics) }}</textarea>
             <div class="form-text">
                 Iga rida eraldi lõiguna (Enter). <b>Akord</b> (Ctrl+Shift+K) lisab akordi kursori kohale, topeltklikk akordil muudab seda.
+                <b>Transponeeri</b> viib kogu laulu teise helistikku ja muudab ka välja „Helistik”.
                 <b>Laulu osa</b> märgib valitud read salmiks, refrääniks vms. <b>↳ Refr.</b> lisab refrääni viite.
                 <b>Impordi</b> teisendab kleebitud teksti (ChordPro või akordid rea kohal).
             </div>
