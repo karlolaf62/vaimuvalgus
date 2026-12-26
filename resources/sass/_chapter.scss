@@ -1,0 +1,20 @@
+// Peatüki (jutluse) täisteksti leht
+.chapter-body {
+    font-size: 1.075rem;
+    line-height: 1.7;
+
+    // Algse lehekülje number ja ebakindla koha märge: tekstist tagasihoidlikumad, kopeerimisel jäävad välja
+    .page-mark,
+    .unsure {
+        color: var(--bs-secondary-color);
+        font-size: 0.75em;
+        font-style: normal;
+        user-select: none;
+    }
+
+    .page-mark {
+        padding: 0 0.3em;
+        border: 1px solid var(--bs-border-color);
+        border-radius: 0.25rem;
+    }
+}

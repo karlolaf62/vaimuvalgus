@@ -87,7 +87,7 @@ class DocumentController extends Controller
 
     public function edit(Document $document): View
     {
-        $document->load(['links', 'chapters', 'authors']);
+        $document->load(['links', 'chapters' => fn ($query) => $query->withoutText(), 'authors']);
 
         return view('admin.documents.edit', [
             'document' => $document,

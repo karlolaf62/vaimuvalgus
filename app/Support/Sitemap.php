@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Enums\CategoryType;
 use App\Models\Author;
 use App\Models\Category;
+use App\Models\Chapter;
 use App\Models\Document;
 use App\Models\Song;
 use Illuminate\Support\Carbon;
@@ -66,6 +67,17 @@ class Sitemap
             $add(route('documents.category', $category->slug), $documents->where('category_id', $category->id)->max('lastmod'));
         }
         $documents->each(fn (Document $document) => $add(route('documents.show', $document->slug), $document->lastmod));
+
+        // Peatükkide täistekstid ainult siis, kui neid tohib indekseerida (config/seo.php)
+        if (config('seo.index_chapters')) {
+            Chapter::withoutText()
+                ->whereNotNull('body')
+                ->whereIn('document_id', $documents->modelKeys())
+                ->orderBy('document_id')
+                ->orderBy('sort_order')
+                ->get()
+                ->each(fn (Chapter $chapter) => $add(route('chapters.show', $chapter->urlKey()), $chapter->updated_at));
+        }
 
         // Autorid: loend ja autorite lehed
         $add(route('authors.index'), $authors->max('lastmod'));

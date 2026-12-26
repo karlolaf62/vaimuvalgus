@@ -1,0 +1,393 @@
+# Parandused, mis tehakse impordil (python/tark_sql.py); Wordi faile ei muudeta.
+# Üks parandus real: aasta/jutluse number | tekst Wordis | õige tekst
+# Tekst peab olema täpselt nagu Wordis (suured ja väikesed tähed loevad), aga tühikuid ja rõhutust ei pea jälgima.
+# Leheküljenumbri võib kirjutada kujul [39]. Parandatakse ainult terveid sõnu, kõik kohad selles jutluses.
+
+# Jumala nimed ja nimetused suure algustähega
+1966/23 | võib ta olla looja | võib ta olla Looja
+1966/24 | imetlema issanda koguduse | imetlema Issanda koguduse
+1966/38 | meie põlvkonna päästja | meie põlvkonna Päästja
+1966/44 | Jumal andis päästja | Jumal andis Päästja
+1967/8 | millal jeesus ei kõnele | millal Jeesus ei kõnele
+1967/15 | ka nõrkusest päästjaks | ka nõrkusest Päästjaks
+1967/16 | tõepoolest jumalat rohkem | tõepoolest Jumalat rohkem
+1967/20 | taeva ja maa loojat | taeva ja maa Loojat
+1967/31 | me lunastaja ja kohtunik | me Lunastaja ja kohtunik
+1968/2 | patuste päästjast | patuste Päästjast
+1968/6 | Jumala vaimust | Jumala Vaimust
+1968/7 | Jumal kui looja | Jumal kui Looja
+1968/7 | Jumala tall, kes | Jumala Tall, kes
+1968/18 | Jumala vaimu templiks | Jumala Vaimu templiks
+1968/23 | Jumala vaim näitama | Jumala Vaim näitama
+1968/26 | andeksandjaks ja päästjaks | andeksandjaks ja Päästjaks
+1968/33 | inimese Poeg | Inimese Poeg
+1969/3 | Jumala vaim elab | Jumala Vaim elab
+1969/4 | jumalikku päästjat | jumalikku Päästjat
+1969/11 | inimkonna lunastajaks | inimkonna Lunastajaks
+1969/15 | Jumala vaimu juhtimisele | Jumala Vaimu juhtimisele
+1969/27 | su looja | su Looja
+1969/27 | uue elu loojaks | uue elu Loojaks
+1969/29 | inimese looja | inimese Looja
+1969/36 | sa, jehoova, | sa, Jehoova,
+1969/37 | kui ainsat päästjat | kui ainsat Päästjat
+1969/37 | oma lunastajaks | oma Lunastajaks
+1970/15 | su lunastaja | su Lunastaja
+1970/21 | Jumala vaim võib | Jumala Vaim võib
+1970/40 | Jumalast tulnud päästjat | Jumalast tulnud Päästjat
+1971/4 | isiklikkude pattude lunastaja | isiklikkude pattude Lunastaja
+1971/8 | Jumala vaimuga | Jumala Vaimuga
+1972/3 | patuste päästjast | patuste Päästjast
+1972/5 | Kristuse oma päästjaks | Kristuse oma Päästjaks
+1972/17 | inimese looja, | inimese Looja,
+1973/1 | jõgede loojat | jõgede Loojat
+1973/13 | kõigeväeline Issand | Kõigeväeline Issand
+1973/22 | on nende päästja | on nende Päästja
+1974/2 | võtma oma päästjaks | võtma oma Päästjaks
+1974/4 | tunnistanud oma päästjaks | tunnistanud oma Päästjaks
+1974/11 | Kristus oma päästjaks | Kristus oma Päästjaks
+1974/11 | usaldab oma loojat | usaldab oma Loojat
+1974/13 | inimestele on tulnud lunastaja | inimestele on tulnud Lunastaja
+1974/13 | Jeesust kui lunastajat | Jeesust kui Lunastajat
+1974/13 | me tõeline lunastaja | me tõeline Lunastaja
+1974/13 | oma lunastajale | oma Lunastajale
+1974/21 | kui oma päästjasse | kui oma Päästjasse
+1974/25 | meie lunastaja Jeesuse | meie Lunastaja Jeesuse
+1975/11 | alluvad looja seadustele | alluvad Looja seadustele
+1975/12 | Jumala vaim on | Jumala Vaim on
+1975/15 | Jumala vaimu mõju | Jumala Vaimu mõju
+1975/19 | Taeva ja maa loojal | Taeva ja maa Loojal
+
+# Pühakiri suure algustähega (liitsõnad pühakirjasalm, pühakirjalõik, pühakirjatundja jäävad väikesega)
+1967/22 | toetume pühakirjale | toetume Pühakirjale
+1968/17 | Kuuldud pühakirja osas | Kuuldud Pühakirja osas
+1968/37 | pühakirja seletamiseks | Pühakirja seletamiseks
+1968/37 | vähesed pühakir- ja osad | vähesed Pühakir- ja osad
+1968/37 | kooskõlas pühakirjaga | kooskõlas Pühakirjaga
+1969/20 | teadis, et pühakiri | teadis, et Pühakiri
+1969/20 | Kui pühakiri annab | Kui Pühakiri annab
+1969/26 | käsib pühakiri | käsib Pühakiri
+1970/2 | käskis pühakiri | käskis Pühakiri
+1970/4 | ammutuntud pühakirja salm | ammutuntud Pühakirja salm
+1970/9 | pühakirja tundjaks | Pühakirja tundjaks
+1971/3 | teised pühakir- ja osad | teised Pühakir- ja osad
+1971/5 | psalmide ja pühakirja | psalmide ja Pühakirja
+1972/1 | annan edasi pühakirja sõnaga | annan edasi Pühakirja sõnaga
+1972/10 | neid pühakirja kohti | neid Pühakirja kohti
+1972/16 | juhib meid pühakirja kaudu | juhib meid Pühakirja kaudu
+1972/16 | Juba pühakirja tekkimisest | Juba Pühakirja tekkimisest
+1972/16 | on siis pühakiri | on siis Pühakiri
+1972/16 | pühakirja. Sellepärast | Pühakirja. Sellepärast
+1972/16 | ei mõista pühakirja | ei mõista Pühakirja
+1973/3 | öelda pühakirja sõnade | öelda Pühakirja sõnade
+1973/14 | Nimetatud pühakirja salmidest | Nimetatud Pühakirja salmidest
+1974/23 | kui pühakiri on tekkinud | kui Pühakiri on tekkinud
+1975/6 | aga pühakirja seletus | aga Pühakirja seletus
+
+# Vahemees suure algustähega ainult siis, kui tähendab Kristust
+# (1970/14 "ühtegi teist vahemeest" ja 1970/37 Joosep vahemehena jäävad väikesega)
+1966/17 | vahemees | Vahemees
+1966/26 | on vahemehe amet | on Vahemehe amet
+1966/26 | Ta on vahemees Jumala | Ta on Vahemees Jumala
+1969/19 | Vajame vahemeest | Vajame Vahemeest
+1969/30 | üks vahemees | üks Vahemees
+1969/30 | ainsaks vahemeheks | ainsaks Vahemeheks
+1969/30 | selle vahemehe kaotab | selle Vahemehe kaotab
+1970/14 | on ainus vahemees | on ainus Vahemees
+1970/37 | vaja vahemeest Jumala | vaja Vahemeest Jumala
+1974/4 | üks vahemees Jumala | üks Vahemees Jumala
+1975/1 | ka vahemees üks | ka Vahemees üks
+
+# Reavahetuse sidekriips poolitatud sõnas
+1966/1 | puhas- -tada | puhastada
+1966/2 | täies- -ti | täiesti
+1966/4 | tõeli- -selt | tõeliselt
+1966/5 | va- ja | vaja
+1966/5 | ime- -list | imelist
+1966/6 | sel- ja | selja
+1966/7 | halasta- ja | halastaja
+1966/7 | sel- -lest | sellest
+1966/8 | kar- ja | karja
+1966/9 | lähe- -vad | lähevad
+1966/11 | näl- ja | nälja
+1966/11 | Amats- ja | Amatsja
+1966/14 | vä/l- ja | välja
+1966/14 | kuuluta- ja | kuulutaja
+1966/14 | läkita- ja | läkitaja
+1966/14 | töötegi- ja | töötegija
+1966/15 | käsutund- ja | käsutundja
+1966/24 | tal- -le | talle
+1966/24 | ühendusse- ja | ühendusse ja
+1966/29 | vil- ja | vilja
+1966/33 | va- ja | vaja
+1966/34 | palveta- ja | palvetaja
+1966/35 | väl- ja | välja
+1966/37 | kur- ja | kurja
+1966/38 | allkir- ja | allkirja
+1966/39 | nur- ja | nurja
+1966/41 | Jesa- ja | Jesaja
+1966/43 | väl- ja | välja
+1966/43 | kutsu- ja | kutsuja
+1966/44 | Pääst- ja | Päästja
+1966/44 | otsi- ja | otsija
+1967/6 | kur- ja | kurja
+1967/7 | va- ja | vaja
+1967/12 | kir- ja | kirja
+1967/12 | 100- kordselt | 100-kordselt
+1967/13 | saat- ja | saatja
+1967/15 | va- ja | vaja
+1967/16 | näh- -tuste | nähtuste
+1967/17 | kir- ja | kirja
+1967/18 | vil- ja | vilja
+1967/22 | janune- ja | januneja
+1967/24 | väl- ja | välja
+1967/28 | Äs- ja | Äsja
+1967/28 | äs- ja | äsja
+1967/28 | va- ja | vaja
+1967/29 | kir- ja | kirja
+1967/36 | va- ja | vaja
+1968/2 | Pääst- ja | Päästja
+1968/7 | va- ja | vaja
+1968/7 | inimesetund- ja | inimesetundja
+1968/12 | Jesa- ja | Jesaja
+1968/13 | väl- ja | välja
+1968/15 | kaugusel- aiast | kaugusel aiast
+1968/16 | eluand- ja | eluandja
+1968/17 | Po- ja | Poja
+1968/18 | kir- ja | kirja
+1968/19 | väl- ja | välja
+1968/20 | pidi- surema | pidi surema
+1968/21 | va- ja | vaja
+1968/23 | käski- ja | käskija
+1968/26 | Pääst- ja | Päästja
+1968/29 | va- ja | vaja
+1968/30 | väl- ja | välja
+1968/30 | po- ja | poja
+1968/31 | vil- ja | vilja
+1968/36 | vil- ja | vilja
+1968/37 | Pühakir- ja | Pühakirja
+1968/38 | maavalitse- ja | maavalitseja
+1968/38 | kuula- ja | kuulaja
+1968/39 | kir- ja | kirja
+1968/40 | Jesa- ja | Jesaja
+1968/41 | va- ja | vaja
+1968/42 | Õnnistegi- ja | Õnnistegija
+1968/43 | kur- ja | kurja
+1968/44 | va- ja | vaja
+1969/2 | 19- aastane | 19-aastane
+1969/7 | po- ja | poja
+1969/8 | külva- ja | külvaja
+1969/8 | kuuluta- ja | kuulutaja
+1969/9 | külva- ja | külvaja
+1969/9 | vil- ja | vilja
+1969/10 | vil- ja | vilja
+1969/10 | liidus- kurjade | liidus kurjade
+1969/14 | ko- ja | koja
+1969/14 | va- ja | vaja
+1969/18 | tarbi- ja | tarbija
+1969/19 | vil- ja | vilja
+1969/20 | 35- aastane | 35-aastane
+1969/24 | kuuluta- ja | kuulutaja
+1969/24 | kur- ja | kurja
+1969/24 | abielurikku- ja | abielurikkuja
+1969/25 | sulased- ja | sulased ja
+1969/29 | Kuul- ja | Kuulja
+1969/30 | eestkost- ja | eestkostja
+1969/31 | oli- ja | olija
+1969/32 | Pääst- ja | Päästja
+1969/32 | esinda- ja | esindaja
+1969/34 | leivavil- ja | leivavilja
+1969/35 | va- ja | vaja
+1969/36 | Va- ja | Vaja
+1969/37 | kar- ja | karja
+1969/37 | hoolitse- ja | hoolitseja
+1969/40 | mõrs- ja | mõrsja
+1969/40 | kas- või | kasvõi
+1969/44 | Po- ja | Poja
+1969/46 | 70- aastased | 70-aastased
+1970/1 | kir- ja | kirja
+1970/2 | va- ja | vaja
+1970/4 | väl- ja | välja
+1970/7 | va- ja | vaja
+1970/8 | va- ja | vaja
+1970/9 | õpeta- ja | õpetaja
+1970/9 | kirjatund- ja | kirjatundja
+1970/14 | va- ja | vaja
+1970/15 | lunasta- ja | Lunastaja
+1970/19 | väl- ja | välja
+1970/21 | väl- ja | välja
+1970/24 | põh- ja | põhja
+1970/24 | po- ja | poja
+1970/26 | kir- ja | kirja
+1970/30 | võidujooks- ja | võidujooksja
+1970/30 | kir- ja | kirja
+1970/31 | kir- ja | kirja
+1970/34 | poolda- ja | pooldaja
+1970/42 | po- ja | poja
+1971/1 | kur- ja | kurja
+1971/3 | väl- ja | välja
+1971/3 | va- ja | vaja
+1971/3 | Pühakir- ja | Pühakirja
+1971/3 | kir- ja | kirja
+1971/4 | võit- ja | võitja
+1971/5 | maj- ja | majja
+1971/6 | Jesa- ja | Jesaja
+1971/6 | kir- ja | kirja
+1971/9 | 50- aastaseks | 50-aastaseks
+1971/12 | Po- ja | Poja
+1971/15 | põh- ja | põhja
+1971/16 | vil- ja | vilja
+1971/19 | kur- ja | kurja
+1971/21 | naise- ja | naise ja
+1971/23 | kir- ja | kirja
+1971/23 | kas- või | kasvõi
+1971/24 | jutlusta- ja | jutlustaja
+1971/25 | 30- st | 30-st
+1971/28 | va- ja | vaja
+1971/29 | va- ja | vaja
+1972/1 | va- ja | vaja
+1972/3 | nimekir- ja | nimekirja
+1972/5 | kir- ja | kirja
+1972/8 | Maar- ja | Maarja
+1972/8 | va- ja | vaja
+1972/12 | väl- ja | välja
+1972/13 | vil- ja | vilja
+1972/15 | va- ja | vaja
+1972/16 | otsi- ja | otsija
+1972/17 | Õnnistegi- ja | Õnnistegija
+1972/17 | va- ja | vaja
+1972/18 | kur- ja | kurja
+1972/20 | Maar- ja | Maarja
+1972/23 | kir- ja | kirja
+1972/25 | Po- ja | Poja
+1972/26 | lepita- ja | lepitaja
+1972/28 | Pääst- ja | Päästja
+1973/1 | väl- ja | välja
+1973/3 | väl- ja | välja
+1973/8 | Po- ja | Poja
+1973/8 | po- ja | poja
+1973/9 | otse- kui | otsekui
+1973/9 | kõrvalekaldu- ja | kõrvalekalduja
+1973/10 | Po- ja | Poja
+1973/11 | va- ja | vaja
+1973/14 | va- ja | vaja
+1973/15 | Pääst- ja | Päästja
+1973/16 | väl- ja | välja
+1973/18 | väl- ja | välja
+1973/19 | kir- ja | kirja
+1973/19 | va- ja | vaja
+1973/20 | va- ja | vaja
+1973/20 | väl- ja | välja
+1973/21 | va- ja | vaja
+1973/22 | tõsias- ja | tõsiasja
+1974/3 | kur- ja | kurja
+1974/4 | kur- ja | kurja
+1974/5 | kir- ja | kirja
+1974/7 | väl- ja | välja
+1974/7 | otse- kui | otsekui
+1974/10 | va- ja | vaja
+1974/13 | lunasta- ja | Lunastaja
+1974/14 | Sidki- ja | Sidkija
+1974/17 | kur- ja | kurja
+1974/18 | otse- kui | otsekui
+1974/18 | Va- ja | Vaja
+1974/18 | Po- ja | Poja
+1974/18 | väl- ja | välja
+1974/20 | kooliõpeta- ja | kooliõpetaja
+1974/21 | po- ja | poja
+1974/23 | kir- ja | kirja
+1974/24 | Eksi- ja | Eksija
+1974/24 | Jesa- ja | Jesaja
+1975/5 | va- ja | vaja
+1975/5 | meeleparanda- ja | meeleparandaja
+1975/11 | Jesa- ja | Jesaja
+1975/12 | Eksi- ja | Eksija
+1975/12 | palveta- ja | palvetaja
+1975/13 | kir- ja | kirja
+1975/14 | vil- ja | vilja
+1975/15 | va- ja | vaja
+1975/17 | vil- ja | vilja
+1975/19 | kar- ja | karja
+1975/21 | Palveta- ja | Palvetaja
+1975/22 | Pääst- ja | Päästja
+1975/22 | Po- ja | Poja
+
+# Sidekriips sõna sees
+1966/9 | ma-ailma | maailma
+1966/12 | tõuka-s | tõukas
+1966/17 | ta-l | tal
+1966/17 | Jumala-st | Jumalast
+1966/21 | na-gu | nagu
+1966/30 | na-d | nad
+1966/33 | Pa-ulus | Paulus
+1966/36 | ma-ailmas | maailmas
+1966/36 | Juma-l | Jumal
+1966/38 | austava-d | austavad
+1966/38 | pa-tt | patt
+1966/39 | va-stu | vastu
+1966/43 | hakkava-d | hakkavad
+1967/2 | alga-s | algas
+1967/9 | vasta-ta | vastata
+1967/14 | e-i | ei
+1967/35 | Jeesus-e | Jeesuse
+1968/7 | p-eame | peame
+1968/7 | võima-luse | võimaluse
+1968/8 | Ka-s | Kas
+1968/11 | Juma-la | Jumala
+1968/12 | na-gu | nagu
+1968/24 | rää-giks | räägiks
+1968/33 | Kolgata-t | Kolgatat
+1968/37 | milla-l | millal
+1968/40 | a-jal | ajal
+1968/42 | avava-d | avavad
+1968/43 | se-lles | selles
+1968/43 | ela-me | elame
+1969/17 | küsimu-sele | küsimusele
+1971/7 | usalda-s | usaldas
+1971/8 | Jumala-st | Jumalast
+1971/9 | võtava-d | võtavad
+1971/15 | Kaasa-jal | Kaasajal
+1971/16 | a-bikaasa | abikaasa
+1971/16 | korra-ta | korrata
+1971/21 | alusta-sid | alustasid
+1971/22 | na-d | nad
+1971/22 | Juma-la | Jumala
+1971/22 | nähtava-s | nähtavas
+1971/23 | Ka-s | Kas
+1971/23 | Jumala-st | Jumalast
+1971/26 | Pa-uluse | Pauluse
+1971/28 | jätava-d | jätavad
+1971/28 | külvava-d | külvavad
+1972/1 | Jumala-le | Jumalale
+1972/2 | Ka-dunud | Kadunud
+1972/2 | Jumala-t | Jumalat
+1972/7 | vil-ja | vilja
+1972/7 | tunnista-da | tunnistada
+1972/7 | aseta-s | asetas
+1972/10 | ka-sutama | kasutama
+1972/11 | Ara-d | Arad
+1972/16 | kuuleva-d | kuulevad
+1972/16 | jala-d | jalad
+1972/16 | moodustava-d | moodustavad
+1972/17 | lõpeva-d | lõpevad
+1972/17 | kasvata-da | kasvatada
+1972/17 | korra-ga | korraga
+1972/19 | Jumala-l | Jumalal
+1972/20 | lubava-d | lubavad
+1972/20 | ülitarga-sti | ülitargasti
+1972/21 | aha-stusest | ahastusest
+1972/21 | Maailma-s | Maailmas
+1972/22 | pika-d | pikad
+1972/24 | ka-svanud | kasvanud
+1972/26 | enna-st | ennast
+1973/12 | jä-ä | jää
+1974/19 | va-jadust | vajadust
+1974/19 | lähema-le | lähemale
+1975/5 | hä-äled | hääled
+1975/9 | arma-stuse | armastuse
+1975/13 | arma-stus | armastus
+
+# Sõna poolitatud leheküljevahetusel
+1966/5 | küllakutsu-[39] ja kõigepealt | küllakutsuja [39] kõigepealt
+1966/22 | äs-[186] ja valminud | äsja [186] valminud
+1969/21 | maailmasõ-[179] ja järele | maailmasõja [179] järele
+1975/17 | viljaväl-[160] ja ees | viljavälja [160] ees

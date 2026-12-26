@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthorController;
+use App\Http\Controllers\ChapterController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SeoController;
@@ -19,6 +20,11 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('/dokumendid', [DocumentController::class, 'index'])->name('documents.index');
 Route::get('/dokumendid/{categorySlug}', [DocumentController::class, 'index'])->name('documents.category');
 Route::get('/dokument/{document:slug}', [DocumentController::class, 'show'])->name('documents.show');
+
+// Peatüki (jutluse) täistekst: /jutlus/{id}-{pealkiri}
+Route::get('/jutlus/{chapterKey}', [ChapterController::class, 'show'])
+    ->where('chapterKey', '[0-9]{1,18}(-[a-z0-9-]*)?')
+    ->name('chapters.show');
 
 Route::get('/laulud', [SongController::class, 'index'])->name('songs.index');
 Route::get('/laulud/{categorySlug}', [SongController::class, 'index'])->name('songs.category');
@@ -50,6 +56,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('documents/{document}/chapters', [Admin\ChapterController::class, 'store'])->name('chapters.store');
     Route::post('documents/{document}/chapters/bulk', [Admin\ChapterController::class, 'bulk'])->name('chapters.bulk');
     Route::put('chapters/{chapter}', [Admin\ChapterController::class, 'update'])->name('chapters.update');
+    // Eraldi muutmisleht: kõik andmed ja täistekst redaktoriga
+    Route::get('chapters/{chapter}/edit', [Admin\ChapterTextController::class, 'edit'])->name('chapters.edit');
+    Route::put('chapters/{chapter}/text', [Admin\ChapterTextController::class, 'update'])->name('chapters.update-text');
     Route::delete('chapters/{chapter}', [Admin\ChapterController::class, 'destroy'])->name('chapters.destroy');
     Route::post('chapters/{chapter}/move/{direction}', [Admin\ChapterController::class, 'move'])
         ->whereIn('direction', ['up', 'down'])

@@ -18,6 +18,7 @@
         @else
             Leheküljelingid hakkavad tööle, kui dokumendile on lisatud PDF-viide.
         @endif
+        Täisteksti saab muuta nupuga „Muuda teksti”; muudetud teksti järgmine Wordi import üle ei kirjuta.
     </div>
 
     <ul class="list-group list-group-flush mt-2">
@@ -39,12 +40,15 @@
                             @if ($chapter->bible_passage) · {{ $chapter->bible_passage }} @endif
                             @if ($chapter->date) · {{ $chapter->date->format('d.m.Y') }} @endif
                             @if ($chapter->pdf_page) · lk {{ $chapter->pdf_page }} @endif
+                            @if ($chapter->has_text) · <a href="{{ route('chapters.show', $chapter->urlKey()) }}" target="_blank">täistekst</a> @endif
+                            @if ($chapter->text_edited_at) · muudetud halduses @endif
                         </span>
                         @if ($chapter->description)
                             <div class="small text-body-secondary">{{ Str::limit($chapter->description, 160) }}</div>
                         @endif
                     </div>
 
+                    <a href="{{ route('admin.chapters.edit', $chapter) }}" class="btn btn-sm btn-outline-primary">Muuda teksti</a>
                     <form method="POST" action="{{ route('admin.chapters.destroy', $chapter) }}"
                           data-confirm="Kas kustutada peatükk „{{ $chapter->title }}”?">
                         @csrf

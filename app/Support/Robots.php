@@ -26,6 +26,11 @@ class Robots
             return 'noindex, follow';
         }
 
+        // Peatükkide täistekstid: kuni korrektuur on tegemata, ei indekseerita (config/seo.php)
+        if ($request->routeIs('chapters.show') && ! config('seo.index_chapters')) {
+            return 'noindex, follow';
+        }
+
         return null;
     }
 

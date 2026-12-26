@@ -4,6 +4,7 @@ namespace App\Support;
 
 use Dom\HTMLDocument;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizerAction;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 
 // Rich-text redaktorist (TinyMCE) tuleva HTML-i puhastamine enne salvestamist.
@@ -16,6 +17,8 @@ class HtmlCleaner
     private static ?HtmlSanitizer $documentSanitizer = null;
 
     private static ?HtmlSanitizer $lyricsSanitizer = null;
+
+    private static ?HtmlSanitizer $chapterSanitizer = null;
 
     // Dokumendi teksti puhastamine
     public static function document(?string $html): string
@@ -35,6 +38,23 @@ class HtmlCleaner
         }
 
         return static::normalizeLyrics(static::lyricsSanitizer()->sanitize($html));
+    }
+
+    // Peatüki (jutluse) täisteksti puhastamine: ainult lihtsad märgendid ilma atribuutideta (vt ChapterText)
+    public static function chapter(?string $html): string
+    {
+        if (blank($html)) {
+            return '';
+        }
+
+        // Sanitizer kirjutab jutumärgid jms olemitena; DOM-i kaudu saab tagasi tavalise teksti
+        $document = HTMLDocument::createFromString(
+            '<!DOCTYPE html><html><body>'.static::chapterSanitizer()->sanitize($html).'</body></html>',
+            LIBXML_NOERROR,
+            'UTF-8'
+        );
+
+        return trim(str_replace(['&nbsp;', "\u{a0}"], ' ', $document->body->innerHTML));
     }
 
     private static function documentSanitizer(): HtmlSanitizer
@@ -97,6 +117,28 @@ class HtmlCleaner
             ->withMaxInputLength(1_000_000);
 
         return static::$lyricsSanitizer = new HtmlSanitizer($config);
+    }
+
+    private static function chapterSanitizer(): HtmlSanitizer
+    {
+        if (static::$chapterSanitizer) {
+            return static::$chapterSanitizer;
+        }
+
+        $config = (new HtmlSanitizerConfig)
+            // Muude märgendite (nt kleebitud div, span) puhul jääb tekst alles, kaob ainult märgend
+            ->defaultAction(HtmlSanitizerAction::Block)
+            ->dropElement('script')
+            ->dropElement('style')
+            ->allowElement('p')
+            ->allowElement('br')
+            ->allowElement('h3')
+            ->allowElement('blockquote')
+            ->allowElement('strong')
+            ->allowElement('em')
+            ->withMaxInputLength(5_000_000);
+
+        return static::$chapterSanitizer = new HtmlSanitizer($config);
     }
 
     /**

@@ -19,9 +19,9 @@
                 'action' => request()->routeIs('songs.index', 'songs.category') ? url()->current() : route('songs.index'),
                 'placeholder' => 'Otsi laule',
             ],
-            request()->routeIs('documents.*') => [
+            request()->routeIs('documents.*', 'chapters.*') => [
                 'action' => request()->routeIs('documents.index', 'documents.category') ? url()->current() : route('documents.index'),
-                'placeholder' => 'Otsi dokumente',
+                'placeholder' => 'Otsi dokumente ja jutlusi',
             ],
             default => null,
         };
@@ -44,7 +44,7 @@
                         <a class="nav-link @if (request()->routeIs('songs.*')) active @endif" href="{{ route('songs.index') }}">Laulud</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link @if (request()->routeIs('documents.*')) active @endif" href="{{ route('documents.index') }}">Dokumendid</a>
+                        <a class="nav-link @if (request()->routeIs('documents.*', 'chapters.*')) active @endif" href="{{ route('documents.index') }}">Dokumendid</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link @if (request()->routeIs('authors.*')) active @endif" href="{{ route('authors.index') }}">Autorid</a>

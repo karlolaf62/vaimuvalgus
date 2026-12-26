@@ -65,7 +65,11 @@
                             <div class="d-flex justify-content-between gap-3">
                                 <div>
                                     <span class="text-body-secondary me-1">{{ $loop->iteration }}.</span>
-                                    <strong>{{ $chapter->title }}</strong>
+                                    @if ($chapter->has_text)
+                                        <a href="{{ route('chapters.show', $chapter->urlKey()) }}" class="fw-bold">{{ $chapter->title }}</a>
+                                    @else
+                                        <strong>{{ $chapter->title }}</strong>
+                                    @endif
                                     @if ($chapter->bible_passage || $chapter->date)
                                         <div class="small text-body-secondary">
                                             {{ $chapter->bible_passage }}

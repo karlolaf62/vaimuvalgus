@@ -43,10 +43,16 @@
                 </div>
             </section>
         @empty
-            <p class="text-body-secondary">
-                {{ $search !== '' ? 'Otsingule vastavaid dokumente ei leitud.' : 'Dokumente pole veel avaldatud.' }}
-            </p>
+            @if (! $foundChapters?->total())
+                <p class="text-body-secondary">
+                    {{ $search !== '' ? 'Otsingule vastavaid dokumente ei leitud.' : 'Dokumente pole veel avaldatud.' }}
+                </p>
+            @endif
         @endforelse
+
+        @if ($foundChapters?->total())
+            @include('documents._found-chapters')
+        @endif
     </div>
 </div>
 @endsection

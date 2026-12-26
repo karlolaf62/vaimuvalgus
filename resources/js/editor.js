@@ -30,6 +30,17 @@ const presets = {
         height: 520,
     },
 
+    // Peatüki (jutluse) täistekst: lihtne vormindus; lubatud märgendid nagu serveris (HtmlCleaner::chapter)
+    chapter: {
+        plugins: 'searchreplace code wordcount',
+        toolbar: 'undo redo | blocks | bold italic blockquote | searchreplace | removeformat | code',
+        block_formats: 'Lõik=p; Vahepealkiri=h3',
+        valid_elements: 'p,br,h3,blockquote,strong/b,em/i',
+        // Brauseri õigekirjakontroll aitab korrektuuril vigu leida
+        browser_spellcheck: true,
+        height: 700,
+    },
+
     // Laulusõnad koos akordidega (plugin: resources/js/tinymce/chords.js, kirjeldus: lyrics-editor.md)
     lyrics: {
         plugins: 'code chords',
