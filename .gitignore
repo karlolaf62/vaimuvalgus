@@ -22,6 +22,9 @@
 /storage/*.key
 /storage/pail
 /vendor
+/python/api_key.txt
+/python/ocr_full/___backup_files
+
 _ide_helper.php
 Homestead.json
 Homestead.yaml

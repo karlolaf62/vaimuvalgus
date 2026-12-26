@@ -1,0 +1,2 @@
+et.dic and et.aff: Estonian spelling dictionary from https://www.meso.ee, packaged by
+https://github.com/wooorm/dictionaries (dictionary-et). Licence: LGPL-2.1. Unmodified, renamed.
