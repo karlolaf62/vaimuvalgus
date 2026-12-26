@@ -4,6 +4,12 @@
 .song {
     // Kirja suurust muudab song.js (A− / A+)
     --song-scale: 1;
+    // Akordid on sõnadest heledamad ja sinised, kuid kontrast taustaga jääb üle 4,5:1 (WCAG AA)
+    --chord-color: #0a58ca;
+}
+
+[data-bs-theme='dark'] .song {
+    --chord-color: var(--bs-primary-text-emphasis);
 }
 
 .song-lyrics {
@@ -75,10 +81,10 @@
     display: block;
     padding-right: 0.35em;
     font-style: normal;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.82em;
     line-height: 1.2;
-    color: var(--bs-primary-text-emphasis);
+    color: var(--chord-color);
     white-space: nowrap;
 }
 
@@ -192,8 +198,12 @@
         font-size: 11pt;
     }
 
+    // Akordid u 45% heledamad kui mustad sõnad; heledamaks mitte, muidu langeb kontrast valgel paberil alla 4,5:1
     .c {
-        color: #000;
+        color: #757575;
+        // Ilma selleta teeb Chrome heleda teksti prindil ise tumedaks (kui taustagraafika on väljas)
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 
     .song-part,

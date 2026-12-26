@@ -207,7 +207,8 @@ Mobiilis on tegevused kokku pandud: nähtavad on akordid, transponeerimine ja t�
 - `@media print` CSS: navbar, tööriistariba, jalus ja viited peidetakse; pealkiri ja helistik jäävad.
 - Prinditakse **praeguses olekus**: transponeeritud või mitte, akordidega või ilma.
 - `break-inside: avoid` laulu osadel, et salm ei jaguneks kahele lehele.
-- Must tekst valgel taustal, akordid paksus kirjas.
+- Must tekst valgel taustal, akordid poolpaksus kirjas ja hallid (`#757575`, u 45% sõnadest heledamad).
+  - ✅ Parandatud 26.12.2026: Chrome tegi hallid akordid prindil tumedaks, kui taustagraafika oli väljas; lahendus on `print-color-adjust: exact`.
 - **Kaks veergu** (kinnitatud): tööriistaribal valik "Prindi kahes veerus". Vaikimisi on see sees pikkade laulude puhul (nt üle 40 rea, lävi täpsustatakse testimisel). CSS `columns: 2; column-gap: 2rem`; laulu osad ei jagune veergude vahel (`break-inside: avoid`).
 - Prinditud lehe jaluses on paremal saidi domeen (`APP_URL`-i host), muudetud 03.12.2026.
 
