@@ -2,6 +2,7 @@
 # Üks parandus real: aasta/jutluse number | tekst Wordis | õige tekst
 # Tekst peab olema täpselt nagu Wordis (suured ja väikesed tähed loevad), aga tühikuid ja rõhutust ei pea jälgima.
 # Leheküljenumbri võib kirjutada kujul [39]. Parandatakse ainult terveid sõnu, kõik kohad selles jutluses.
+# Lõiguvahetuse märk on ¶.
 
 # Jumala nimed ja nimetused suure algustähega
 1966/23 | võib ta olla looja | võib ta olla Looja
@@ -391,3 +392,28 @@
 1966/22 | äs-[186] ja valminud | äsja [186] valminud
 1969/21 | maailmasõ-[179] ja järele | maailmasõja [179] järele
 1975/17 | viljaväl-[160] ja ees | viljavälja [160] ees
+
+# Leheküljevahetusele jäänud number ja korduv pealkiri (või raamatukogu tempel) lause keskel
+1966/17 | vastu [144] -1441-¶Täisvaärtuslik evangeelium¶elu hinnaga | vastu [144] elu hinnaga
+1966/26 | tunnistamine [219] -213[?]-¶Kahe mehe erinevad kohustused¶ei olnud | tunnistamine [219] ei olnud
+1966/40 | mida [329] -329[?]-¶Uued sügavused¶ta teenib | mida [329] ta teenib
+1967/5 | kasvataja [46] - 46 [?] -¶Rõhutud pilliroog¶pole hoolitsenud | kasvataja [46] pole hoolitsenud
+1967/9 | ilm-[78] - 78 [?] -¶Naiste eeskujulik usk¶selt juba | ilmselt [78] juba
+1967/11 | kohtame [97] - 91 [?] -¶Uskumine tulemustega¶oma | kohtame [97] oma
+1967/15 | [137] - 137[?] -¶Kas on raske olla usklik?¶Selle järele | [137] Selle järele
+1967/17 | [152] - 192 [?] -¶"Otsani kindlad"¶I. | [152] I.
+1967/18 | tea, [164] - 164 [?] -¶Eeskujulik kogudus¶kus on | tea, [164] kus on
+1967/18 | Jeruusalem-[169] - 169[?] -¶Eeskujulik kogudus¶mas ega | Jeruusalemmas [169] ega
+1967/23 | suurimaks [219] - 215[?] -¶Pilk Nehemia usuellu¶patuseks | suurimaks [219] patuseks
+1968/18 | nende [164] -164-[?]¶Uus lootus¶inimeste | nende [164] inimeste
+1968/19 | evangeeliumi [177] -177[?]-¶Headus ei hävi¶on endast | evangeeliumi [177] on endast
+1968/31 | Jo-[286] -286[?]-¶Oled sina see?¶hannes kõrbesse | Johannes [286] kõrbesse
+1968/41 | ini-[391] -391-[?]¶Jumala tühistatud nõu¶mesi, kes | inimesi, [391] kes
+1969/33 | väär-[283] - 203[?] -¶Surma kasulikud kaaslased¶tusi õigesti | väärtusi [283] õigesti
+1971/20 | üsna [168] - 168[?] -¶Loti päästmine¶tavaline | üsna [168] tavaline
+1972/2 | ar-¶EEKBL OLEVISTE KOGUDUS RAAMATUKOGU. NR. ..................¶[17] vama neist | arvama [17] neist
+1972/8 | valitsek-[76] - 78 [?] -¶Kaks võimalust¶sid tema | valitseksid [76] tema
+1972/20 | osa-[200] - 2 00 -¶Jumalast juhitud¶duses sellega | osaduses [200] sellega
+1973/12 | pühale [108] - lo8 -¶Hoiatus võõra ikke eest¶tööle | pühale [108] tööle
+1974/5 | on [51] \- 51 -¶Armu ja rahu¶vaja endi | on [51] vaja endi
+1975/2 | 12.01.1975.a. - 10 - | 12.01.1975.a.

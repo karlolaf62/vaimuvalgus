@@ -44,7 +44,7 @@ const presets = {
     // Laulusõnad koos akordidega (plugin: resources/js/tinymce/chords.js, kirjeldus: lyrics-editor.md)
     lyrics: {
         plugins: 'code chords',
-        toolbar: 'undo redo | chord transpose songpart chorusref | importsong | bold italic | removeformat | code',
+        toolbar: 'undo redo | chord songpart chorusref | importsong | transpose | bold italic | removeformat | code',
         height: 560,
         // Akordid, laulu osad ja refrääni viide peavad redaktoris alles jääma
         extended_valid_elements: 'section[class|data-part],span[class|data-chord|contenteditable],p[class|data-ref]',

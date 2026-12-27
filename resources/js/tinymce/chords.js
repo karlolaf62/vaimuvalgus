@@ -6,6 +6,7 @@
 // Topeltklikk akordil:  akordi muutmine või eemaldamine
 
 import { chordSpanHtml, isValidChord, KEY_PATTERN, parseSongText } from '../chords-core.js';
+import { musicXmlToChordPro } from '../musicxml.js';
 import { registerTranspose } from './transpose.js';
 
 const PARTS = [
@@ -219,6 +220,24 @@ export function registerChordsPlugin(tinymce) {
             }
         };
 
+        // MusicXML faili valimine: teisendatud tekst pannakse dialoogi tekstivälja, et seda saaks enne importi parandada
+        const pickMusicXml = (api) => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.musicxml';
+
+            input.addEventListener('change', async () => {
+                try {
+                    api.setData({ text: musicXmlToChordPro(await input.files[0].text()) });
+                    api.focus('text');
+                } catch (error) {
+                    editor.windowManager.alert(error.message);
+                }
+            });
+
+            input.click();
+        };
+
         const openImportDialog = () => {
             editor.windowManager.open({
                 title: 'Impordi laulu tekst',
@@ -230,8 +249,10 @@ export function registerChordsPlugin(tinymce) {
                             type: 'htmlpanel',
                             html: '<p>Kleebi laulu tekst. Toetatud vormingud: <b>ChordPro</b> (<code>[Am]sõna</code>, <code>{title: …}</code>, <code>{soc}</code>) '
                                 + 'ja <b>akordid rea kohal</b>. Tühi rida alustab uut osa; read „Refr.”, „Salm 2”, „Bridge:” ja numbrid „1.” '
-                                + 'tuvastatakse; üksik „Refr.” muutub refrääni viiteks.</p>',
+                                + 'tuvastatakse; üksik „Refr.” muutub refrääni viiteks.</p>'
+                                + '<p>Või vali MuseScore Studiost eksporditud <b>.musicxml</b> fail: sõnad ja akordid ilmuvad tekstiväljale.</p>',
                         },
+                        { type: 'button', name: 'musicxml', text: 'Vali MusicXML fail…', buttonType: 'secondary' },
                         { type: 'textarea', name: 'text', label: 'Tekst', maximized: true },
                         { type: 'checkbox', name: 'replace', label: 'Asenda kogu senine sisu' },
                     ],
@@ -241,6 +262,11 @@ export function registerChordsPlugin(tinymce) {
                     { type: 'cancel', text: 'Tühista' },
                     { type: 'submit', text: 'Impordi', buttonType: 'primary' },
                 ],
+                onAction: (api, details) => {
+                    if (details.name === 'musicxml') {
+                        pickMusicXml(api);
+                    }
+                },
                 onSubmit: (api) => {
                     const { text, replace } = api.getData();
 
@@ -271,7 +297,7 @@ export function registerChordsPlugin(tinymce) {
 
         editor.ui.registry.addButton('importsong', {
             text: 'Impordi',
-            tooltip: 'Impordi tekst (ChordPro või akordid rea kohal)',
+            tooltip: 'Impordi tekst (ChordPro, akordid rea kohal või MusicXML fail)',
             onAction: openImportDialog,
         });
 

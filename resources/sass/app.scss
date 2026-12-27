@@ -71,3 +71,14 @@
     font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
     min-height: 22rem;
 }
+
+// Akordi lisamise dialoog: laulus kasutatud akordid murduvad järgmistele ridadele (muidu tekib rõhtne kerimisriba).
+// :not(:has(input)) jätab välja otsingudialoogi nupurea
+.tox .tox-dialog .tox-label + .tox-bar:not(:has(input)) {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+
+    > * {
+        margin: 0;
+    }
+}

@@ -193,18 +193,20 @@ def read_corrections(path):
 
 def correction_pattern(text, in_html):
     """Regulaaravaldis paranduse vanale tekstile: terved sõnad; tühiku kohal võib HTML-is rõhutus katkeda."""
-    space = r"(?:</em>\s<em>|\s)" if in_html else r"\s+"
+    space = r"(?:</em>\s<em>|\s)" if in_html else r"[^\S\n]+"
     out = []
-    for part in re.split(r"(\s*\[\d{1,3}\]\s*|\s+)", text):
+    for part in re.split(r"(\s*\[\d{1,3}\]\s*|\s*¶\s*|\s+)", text):
         number = part.strip(" []")
         if part and part.strip() and part.strip().startswith("[") and number.isdigit():
             # Leheküljenumber sõna keskel; rõhutuse lõpp ja algus selle ümber jäävad alles
             out.append(rf'(</em>)?\s*<span class="page-mark"[^>]*>{number}</span>\s*(<em>)?' if in_html
                        else rf"\s*\[{number}\]\s*")
+        elif part.strip() == "¶":
+            out.append(r"(?:</em>)?\s*</p>\n<p>(?:<em>)?" if in_html else r"\s*\n\s*")
         elif part.isspace():
             out.append(space)
         else:
-            out.append(re.escape(escape(part) if in_html else part))
+            out.append(re.escape(piece_html(part, False) if in_html else part))
     start = r"(?<!\w)" if text[0].isalnum() else ""
     end = r"(?!\w)" if text[-1].isalnum() else ""
     return re.compile(start + "".join(out) + end)
@@ -219,7 +221,7 @@ def correction_result(match, text, in_html):
     if page:
         result = re.sub(r"\s*\[\d{1,3}\]\s*",
                         lambda _: f"{match[1] or ''} {page[0]} {match[2] or ''}", result)
-    return result
+    return result.strip()
 
 
 def correct(sermon, corrections):
@@ -230,7 +232,7 @@ def correct(sermon, corrections):
         if pattern.search(sermon["body"]):
             sermon["body"] = pattern.sub(lambda m: correction_result(m, new, True), sermon["body"])
             plain_pattern = correction_pattern(old, False)
-            sermon["paragraphs"] = [plain_pattern.sub(lambda m: new, p) for p in sermon["paragraphs"]]
+            sermon["paragraphs"] = plain_pattern.sub(lambda m: new, "\n".join(sermon["paragraphs"])).split("\n")
         elif not correction_pattern(new, True).search(sermon["body"]):
             missing.append(f"{sermon['year']}/{sermon['number']}: {old}")
     return missing

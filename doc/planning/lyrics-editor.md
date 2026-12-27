@@ -131,6 +131,11 @@ Nupp **"Impordi"** avab dialoogi suure tekstiväljaga. Kleebitud tekst teisendat
   - ChordPro direktiivid `{title:}`, `{key:}`, `{capo:}`, `{start_of_chorus}` / `{end_of_chorus}` → vastavad väljad ja osad.
 - Pealkiri, helistik ja kapodaster täidetakse vormil ainult siis, kui need on tühjad.
 - Teisendusloogika on failis `chords-core.js`. Serveripoolset massimporti ei tehta.
+- **MusicXML** (lisatud 27.12.2026): nupp "Vali MusicXML fail…" loeb MuseScore Studiost eksporditud `.musicxml` faili brauseris (`musicxml.js`) ja paneb ChordPro teksti dialoogi tekstivälja, kus seda saab enne importi parandada.
+  - Rea vahetus tuleb noodirea vahetusest, salm laulusõnade numbrist; salmi number ("1.") eemaldatakse.
+  - Suured ja väikesed tähed jäävad nii, nagu need noodis on.
+  - Refrääni ei tuvastata (see jääb 1. salmi osaks); ilma sõnadeta noodiread jäetakse vahele.
+  - Pakitud `.mxl` faile ei toetata.
 
 ### 3.6 Refrääni viide
 - Nupp **"Refrääni viide"** lisab kursori kohale mittemuudetava rea `<p class="song-ref" data-ref="chorus"></p>`.
@@ -233,6 +238,7 @@ Mobiilis on tegevused kokku pandud: nähtavad on akordid, transponeerimine ja t�
 ```
 resources/js/tinymce/chords.js     redaktori plugin (akord, laulu osa, import)
 resources/js/chords-core.js        akordi süntaks ja laulu teksti import
+resources/js/musicxml.js           MusicXML faili teisendamine ChordPro tekstiks
 resources/js/transpose.js          transponeerimise arvutused (kasutavad nii redaktor kui avalik pool)
 resources/js/tinymce/transpose.js  redaktori transponeerimise dialoog
 resources/js/song.js               avaliku laululehe tööriistariba

@@ -22,7 +22,7 @@
                 Iga rida eraldi lõiguna (Enter). <b>Akord</b> (Ctrl+Shift+K) lisab akordi kursori kohale, topeltklikk akordil muudab seda.
                 <b>Transponeeri</b> viib kogu laulu teise helistikku ja muudab ka välja „Helistik”.
                 <b>Laulu osa</b> märgib valitud read salmiks, refrääniks vms. <b>↳ Refr.</b> lisab refrääni viite.
-                <b>Impordi</b> teisendab kleebitud teksti (ChordPro või akordid rea kohal).
+                <b>Impordi</b> teisendab kleebitud teksti (ChordPro või akordid rea kohal) või MuseScore Studio <code>.musicxml</code> faili.
             </div>
             @error('lyrics')
                 <div class="invalid-feedback d-block">{{ $message }}</div>

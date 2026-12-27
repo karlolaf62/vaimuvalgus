@@ -1,4 +1,4 @@
--- Jutluste parandused: suured algustähed ja poolitatud sõnad (sama loend: python/tark_parandused.txt).
+-- Jutluste parandused: suured algustähed, poolitatud sõnad ja leheküljevahetuse jäägid (sama loend: python/tark_parandused.txt).
 -- Muudab juba imporditud tekste; võib korduvalt käivitada. Enne tee andmebaasist varukoopia.
 SET NAMES utf8mb4;
 START TRANSACTION;
@@ -138,16 +138,22 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'egi käsutund ja ast', '
 WHERE id = 15 AND document_id = 2 AND LOCATE(BINARY 'egi käsutund ja ast', BINARY search_text) > 0;
 
 -- 1966/17 TÄISVÄÄRTUSLIK EVANGEELIUM
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 17 AND document_id = 2 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'vahemees', 'Vahemees'), updated_at = UTC_TIMESTAMP()
 WHERE id = 17 AND document_id = 2 AND LOCATE(BINARY 'vahemees', BINARY body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'ust. Ja ta-l oleks õ', 'ust. Ja tal oleks õ'), updated_at = UTC_TIMESTAMP()
 WHERE id = 17 AND document_id = 2 AND LOCATE(BINARY 'ust. Ja ta-l oleks õ', BINARY body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'nam Jumala-st eem', 'nam Jumalast eem'), updated_at = UTC_TIMESTAMP()
 WHERE id = 17 AND document_id = 2 AND LOCATE(BINARY 'nam Jumala-st eem', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('vastu <span class="page-mark" title="Lehekülg 144">144</span> -1441-</p>', CHAR(10 USING utf8mb4), '<p><em>Täisvaärtuslik evangeelium</em></p>', CHAR(10 USING utf8mb4), '<p>elu hinnaga'), 'vastu <span class="page-mark" title="Lehekülg 144">144</span> elu hinnaga'), updated_at = UTC_TIMESTAMP()
+WHERE id = 17 AND document_id = 2 AND LOCATE(BINARY CONCAT('vastu <span class="page-mark" title="Lehekülg 144">144</span> -1441-</p>', CHAR(10 USING utf8mb4), '<p><em>Täisvaärtuslik evangeelium</em></p>', CHAR(10 USING utf8mb4), '<p>elu hinnaga'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'nam jumala st eem', 'nam jumalast eem'), updated_at = UTC_TIMESTAMP()
 WHERE id = 17 AND document_id = 2 AND LOCATE(BINARY 'nam jumala st eem', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'dust ja ta l oleks õ', 'dust ja tal oleks õ'), updated_at = UTC_TIMESTAMP()
 WHERE id = 17 AND document_id = 2 AND LOCATE(BINARY 'dust ja ta l oleks õ', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, '1441 täisvaärtuslik evangeelium ', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 17 AND document_id = 2 AND LOCATE(BINARY '1441 täisvaärtuslik evangeelium ', BINARY search_text) > 0;
 
 -- 1966/21 "KES USUB MEIE KUULUTUST?"
 UPDATE chapters SET body = REPLACE(body, 'st, nii na-gu evangee', 'st, nii nagu evangee'), updated_at = UTC_TIMESTAMP()
@@ -178,10 +184,16 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'dis tal le aad', 'dis ta
 WHERE id = 24 AND document_id = 2 AND LOCATE(BINARY 'dis tal le aad', BINARY search_text) > 0;
 
 -- 1966/26 KAHE MEHE ERINEVAD KOHUSTUSED
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 26 AND document_id = 2 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'on vahemehe amet', 'on Vahemehe amet'), updated_at = UTC_TIMESTAMP()
 WHERE id = 26 AND document_id = 2 AND LOCATE(BINARY 'on vahemehe amet', BINARY body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'Ta on vahemees Jumala', 'Ta on Vahemees Jumala'), updated_at = UTC_TIMESTAMP()
 WHERE id = 26 AND document_id = 2 AND LOCATE(BINARY 'Ta on vahemees Jumala', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('tunnistamine <span class="page-mark" title="Lehekülg 219">219</span> -213<span class="unsure" title="Ebakindel sõna">[?]</span>-</p>', CHAR(10 USING utf8mb4), '<p><em>Kahe mehe erinevad kohustused</em></p>', CHAR(10 USING utf8mb4), '<p>ei olnud'), 'tunnistamine <span class="page-mark" title="Lehekülg 219">219</span> ei olnud'), updated_at = UTC_TIMESTAMP()
+WHERE id = 26 AND document_id = 2 AND LOCATE(BINARY CONCAT('tunnistamine <span class="page-mark" title="Lehekülg 219">219</span> -213<span class="unsure" title="Ebakindel sõna">[?]</span>-</p>', CHAR(10 USING utf8mb4), '<p><em>Kahe mehe erinevad kohustused</em></p>', CHAR(10 USING utf8mb4), '<p>ei olnud'), BINARY body) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, ' 213 kahe mehe erinevad kohustused', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 26 AND document_id = 2 AND LOCATE(BINARY ' 213 kahe mehe erinevad kohustused', BINARY search_text) > 0;
 
 -- 1966/29 LIHA TEOD JA VAIMU VILI
 UPDATE chapters SET body = REPLACE(body, 'imu vil- ja. <e', 'imu vilja. <e'), updated_at = UTC_TIMESTAMP()
@@ -265,6 +277,16 @@ WHERE id = 39 AND document_id = 2 AND LOCATE(BINARY 'ala va stu see', BINARY sea
 UPDATE chapters SET search_text = REPLACE(search_text, 'das nur ja aja', 'das nurja aja'), updated_at = UTC_TIMESTAMP()
 WHERE id = 39 AND document_id = 2 AND LOCATE(BINARY 'das nur ja aja', BINARY search_text) > 0;
 
+-- 1966/40 UUED SÜGAVUSED
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 40 AND document_id = 2 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('mida <span class="page-mark" title="Lehekülg 329">329</span> -329<span class="unsure" title="Ebakindel sõna">[?]</span>-</p>', CHAR(10 USING utf8mb4), '<p>Uued sügavused</p>', CHAR(10 USING utf8mb4), '<p>ta teenib'), 'mida <span class="page-mark" title="Lehekülg 329">329</span> ta teenib'), updated_at = UTC_TIMESTAMP()
+WHERE id = 40 AND document_id = 2 AND LOCATE(BINARY CONCAT('mida <span class="page-mark" title="Lehekülg 329">329</span> -329<span class="unsure" title="Ebakindel sõna">[?]</span>-</p>', CHAR(10 USING utf8mb4), '<p>Uued sügavused</p>', CHAR(10 USING utf8mb4), '<p>ta teenib'), BINARY body) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'uus:uue:uued:uueks:uuele:uuest:uut:uutele', 'uus:uue:uueks:uuele:uuest:uut:uutele'), updated_at = UTC_TIMESTAMP()
+WHERE id = 40 AND document_id = 2 AND LOCATE(BINARY 'uus:uue:uued:uueks:uuele:uuest:uut:uutele', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, ' 329 uued sügavused', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 40 AND document_id = 2 AND LOCATE(BINARY ' 329 uued sügavused', BINARY search_text) > 0;
+
 -- 1966/41 "MUUTUGE TEISEKS"
 UPDATE chapters SET body = REPLACE(body, 'Jesa-</em> <em>ja', 'Jesaja'), updated_at = UTC_TIMESTAMP()
 WHERE id = 41 AND document_id = 2 AND LOCATE(BINARY 'Jesa-</em> <em>ja', BINARY body) > 0;
@@ -311,6 +333,14 @@ WHERE id = 47 AND document_id = 3 AND LOCATE(BINARY 'algama:alga:algab', BINARY 
 UPDATE chapters SET search_text = REPLACE(search_text, 'elt alga s pro', 'elt algas pro'), updated_at = UTC_TIMESTAMP()
 WHERE id = 47 AND document_id = 3 AND LOCATE(BINARY 'elt alga s pro', BINARY search_text) > 0;
 
+-- 1967/5 RÕHUTUD PILLIROOG
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 50 AND document_id = 3 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('kasvataja <span class="page-mark" title="Lehekülg 46">46</span> - 46 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p>Rõhutud pilliroog</p>', CHAR(10 USING utf8mb4), '<p>pole hoolitsenud'), 'kasvataja <span class="page-mark" title="Lehekülg 46">46</span> pole hoolitsenud'), updated_at = UTC_TIMESTAMP()
+WHERE id = 50 AND document_id = 3 AND LOCATE(BINARY CONCAT('kasvataja <span class="page-mark" title="Lehekülg 46">46</span> - 46 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p>Rõhutud pilliroog</p>', CHAR(10 USING utf8mb4), '<p>pole hoolitsenud'), BINARY body) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, '46 rõhutud pilliroog ', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 50 AND document_id = 3 AND LOCATE(BINARY '46 rõhutud pilliroog ', BINARY search_text) > 0;
+
 -- 1967/6 SAMMHAAVAL
 UPDATE chapters SET body = REPLACE(body, ' ma kur- ja..."', ' ma kurja..."'), updated_at = UTC_TIMESTAMP()
 WHERE id = 51 AND document_id = 3 AND LOCATE(BINARY ' ma kur- ja..."', BINARY body) > 0;
@@ -330,14 +360,30 @@ UPDATE chapters SET body = REPLACE(body, 'millal jeesus ei kõnele', 'millal Jee
 WHERE id = 53 AND document_id = 3 AND LOCATE(BINARY 'millal jeesus ei kõnele', BINARY body) > 0;
 
 -- 1967/9 NAISTE EESKUJULIK USK
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 54 AND document_id = 3 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'egi vasta-ta,kui', 'egi vastata,kui'), updated_at = UTC_TIMESTAMP()
 WHERE id = 54 AND document_id = 3 AND LOCATE(BINARY 'egi vasta-ta,kui', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('ilm-<span class="page-mark" title="Lehekülg 78">78</span> - 78 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Naiste eeskujulik usk</em></p>', CHAR(10 USING utf8mb4), '<p>selt juba'), 'ilmselt <span class="page-mark" title="Lehekülg 78">78</span> juba'), updated_at = UTC_TIMESTAMP()
+WHERE id = 54 AND document_id = 3 AND LOCATE(BINARY CONCAT('ilm-<span class="page-mark" title="Lehekülg 78">78</span> - 78 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Naiste eeskujulik usk</em></p>', CHAR(10 USING utf8mb4), '<p>selt juba'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'vastama:vasta:vastata', 'vastama:vastata'), updated_at = UTC_TIMESTAMP()
 WHERE id = 54 AND document_id = 3 AND LOCATE(BINARY 'vastama:vasta:vastata', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'see:need:needki:neid:neile:neist:nende:seda:selle:sellega:selleks:sellele:selles:sellest:selleta:selt', 'see:need:needki:neid:neist:nende:seda:selle:sellega:selleks:sellele:selles:sellest:selleta:selt'), updated_at = UTC_TIMESTAMP()
 WHERE id = 54 AND document_id = 3 AND LOCATE(BINARY 'see:need:needki:neid:neile:neist:nende:seda:selle:sellega:selleks:sellele:selles:sellest:selleta:selt', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'egi vasta ta kui', 'egi vastata kui'), updated_at = UTC_TIMESTAMP()
 WHERE id = 54 AND document_id = 3 AND LOCATE(BINARY 'egi vasta ta kui', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'see:need:needki:neid:neist:nende:seda:selle:sellega:selleks:sellele:selles:sellest:selleta:selt', 'see:need:needki:neid:neist:nende:seda:selle:sellega:selleks:sellele:selles:sellest:selleta'), updated_at = UTC_TIMESTAMP()
+WHERE id = 54 AND document_id = 3 AND LOCATE(BINARY 'see:need:needki:neid:neist:nende:seda:selle:sellega:selleks:sellele:selles:sellest:selleta:selt', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'ilm 78 naiste eeskujulik usk selt', 'ilmselt'), updated_at = UTC_TIMESTAMP()
+WHERE id = 54 AND document_id = 3 AND LOCATE(BINARY 'ilm 78 naiste eeskujulik usk selt', BINARY search_text) > 0;
+
+-- 1967/11 USKUMINE TULEMUSTEGA
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 56 AND document_id = 3 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('kohtame <span class="page-mark" title="Lehekülg 97">97</span> - 91 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Uskumine tulemustega</em></p>', CHAR(10 USING utf8mb4), '<p>oma'), 'kohtame <span class="page-mark" title="Lehekülg 97">97</span> oma'), updated_at = UTC_TIMESTAMP()
+WHERE id = 56 AND document_id = 3 AND LOCATE(BINARY CONCAT('kohtame <span class="page-mark" title="Lehekülg 97">97</span> - 91 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Uskumine tulemustega</em></p>', CHAR(10 USING utf8mb4), '<p>oma'), BINARY body) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, ' 91 uskumine tulemustega', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 56 AND document_id = 3 AND LOCATE(BINARY ' 91 uskumine tulemustega', BINARY search_text) > 0;
 
 -- 1967/12 VAIMU PÕLD JA LIHA PÕLD
 UPDATE chapters SET body = REPLACE(body, 'use kir- ja 5. ', 'use kirja 5. '), updated_at = UTC_TIMESTAMP()
@@ -362,12 +408,18 @@ UPDATE chapters SET search_text = REPLACE(search_text, ' issand e i ole jät', '
 WHERE id = 59 AND document_id = 3 AND LOCATE(BINARY ' issand e i ole jät', BINARY search_text) > 0;
 
 -- 1967/15 KAS ON RASKE OLLA USKLIK?
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 60 AND document_id = 3 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'ka nõrkusest päästjaks', 'ka nõrkusest Päästjaks'), updated_at = UTC_TIMESTAMP()
 WHERE id = 60 AND document_id = 3 AND LOCATE(BINARY 'ka nõrkusest päästjaks', BINARY body) > 0;
 UPDATE chapters SET body = REPLACE(body, ' on va- ja aeg', ' on vaja aeg'), updated_at = UTC_TIMESTAMP()
 WHERE id = 60 AND document_id = 3 AND LOCATE(BINARY ' on va- ja aeg', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('<span class="page-mark" title="Lehekülg 137">137</span> - 137<span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Kas on raske olla usklik?</em></p>', CHAR(10 USING utf8mb4), '<p>Selle järele'), '<span class="page-mark" title="Lehekülg 137">137</span> Selle järele'), updated_at = UTC_TIMESTAMP()
+WHERE id = 60 AND document_id = 3 AND LOCATE(BINARY CONCAT('<span class="page-mark" title="Lehekülg 137">137</span> - 137<span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Kas on raske olla usklik?</em></p>', CHAR(10 USING utf8mb4), '<p>Selle järele'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'rast on va ja aegajal', 'rast on vaja aegajal'), updated_at = UTC_TIMESTAMP()
 WHERE id = 60 AND document_id = 3 AND LOCATE(BINARY 'rast on va ja aegajal', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, '137 kas on raske olla usklik ', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 60 AND document_id = 3 AND LOCATE(BINARY '137 kas on raske olla usklik ', BINARY search_text) > 0;
 
 -- 1967/16 VASKMADU
 UPDATE chapters SET body = REPLACE(body, 'tõepoolest jumalat rohkem', 'tõepoolest Jumalat rohkem'), updated_at = UTC_TIMESTAMP()
@@ -378,16 +430,32 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'ste näh tuste juu', 'st
 WHERE id = 61 AND document_id = 3 AND LOCATE(BINARY 'ste näh tuste juu', BINARY search_text) > 0;
 
 -- 1967/17 OTSANI KINDLAD
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 62 AND document_id = 3 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'ust kir- ja,mis', 'ust kirja,mis'), updated_at = UTC_TIMESTAMP()
 WHERE id = 62 AND document_id = 3 AND LOCATE(BINARY 'ust kir- ja,mis', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('<span class="page-mark" title="Lehekülg 152">152</span> - 192 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>"Otsani kindlad"</em></p>', CHAR(10 USING utf8mb4), '<p>I.'), '<span class="page-mark" title="Lehekülg 152">152</span> I.'), updated_at = UTC_TIMESTAMP()
+WHERE id = 62 AND document_id = 3 AND LOCATE(BINARY CONCAT('<span class="page-mark" title="Lehekülg 152">152</span> - 192 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>"Otsani kindlad"</em></p>', CHAR(10 USING utf8mb4), '<p>I.'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'ust kir ja mis', 'ust kirja mis'), updated_at = UTC_TIMESTAMP()
 WHERE id = 62 AND document_id = 3 AND LOCATE(BINARY 'ust kir ja mis', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, ' otsani kindlad 192', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 62 AND document_id = 3 AND LOCATE(BINARY ' otsani kindlad 192', BINARY search_text) > 0;
 
 -- 1967/18 EESKUJULIK K-OGUDUS
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 63 AND document_id = 3 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'ead vil- ja ka ', 'ead vilja ka '), updated_at = UTC_TIMESTAMP()
 WHERE id = 63 AND document_id = 3 AND LOCATE(BINARY 'ead vil- ja ka ', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('tea, <span class="page-mark" title="Lehekülg 164">164</span> - 164 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p>Eeskujulik kogudus</p>', CHAR(10 USING utf8mb4), '<p>kus on'), 'tea, <span class="page-mark" title="Lehekülg 164">164</span> kus on'), updated_at = UTC_TIMESTAMP()
+WHERE id = 63 AND document_id = 3 AND LOCATE(BINARY CONCAT('tea, <span class="page-mark" title="Lehekülg 164">164</span> - 164 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p>Eeskujulik kogudus</p>', CHAR(10 USING utf8mb4), '<p>kus on'), BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('Jeruusalem-<span class="page-mark" title="Lehekülg 169">169</span> - 169<span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Eeskujulik kogudus</em></p>', CHAR(10 USING utf8mb4), '<p>mas ega'), 'Jeruusalemmas <span class="page-mark" title="Lehekülg 169">169</span> ega'), updated_at = UTC_TIMESTAMP()
+WHERE id = 63 AND document_id = 3 AND LOCATE(BINARY CONCAT('Jeruusalem-<span class="page-mark" title="Lehekülg 169">169</span> - 169<span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Eeskujulik kogudus</em></p>', CHAR(10 USING utf8mb4), '<p>mas ega'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'ead vil ja ka ', 'ead vilja ka '), updated_at = UTC_TIMESTAMP()
 WHERE id = 63 AND document_id = 3 AND LOCATE(BINARY 'ead vil ja ka ', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'jeruusalem 169 eeskujulik kogudus mas', 'jeruusalemmas'), updated_at = UTC_TIMESTAMP()
+WHERE id = 63 AND document_id = 3 AND LOCATE(BINARY 'jeruusalem 169 eeskujulik kogudus mas', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, ' 164 eeskujulik kogudus', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 63 AND document_id = 3 AND LOCATE(BINARY ' 164 eeskujulik kogudus', BINARY search_text) > 0;
 
 -- 1967/20 HINGE JANU
 UPDATE chapters SET body = REPLACE(body, 'taeva ja maa loojat', 'taeva ja maa Loojat'), updated_at = UTC_TIMESTAMP()
@@ -400,6 +468,14 @@ UPDATE chapters SET body = REPLACE(body, 'ba, janune- ja ole', 'ba, januneja ole
 WHERE id = 67 AND document_id = 3 AND LOCATE(BINARY 'ba, janune- ja ole', BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'iba janune ja ole', 'iba januneja ole'), updated_at = UTC_TIMESTAMP()
 WHERE id = 67 AND document_id = 3 AND LOCATE(BINARY 'iba janune ja ole', BINARY search_text) > 0;
+
+-- 1967/23 PILK NEHEMIA USUELLU
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 68 AND document_id = 3 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('suurimaks <span class="page-mark" title="Lehekülg 219">219</span> - 215<span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Pilk Nehemia usuellu</em></p>', CHAR(10 USING utf8mb4), '<p>patuseks'), 'suurimaks <span class="page-mark" title="Lehekülg 219">219</span> patuseks'), updated_at = UTC_TIMESTAMP()
+WHERE id = 68 AND document_id = 3 AND LOCATE(BINARY CONCAT('suurimaks <span class="page-mark" title="Lehekülg 219">219</span> - 215<span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Pilk Nehemia usuellu</em></p>', CHAR(10 USING utf8mb4), '<p>patuseks'), BINARY body) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, '215 pilk nehemia usuellu ', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 68 AND document_id = 3 AND LOCATE(BINARY '215 pilk nehemia usuellu ', BINARY search_text) > 0;
 
 -- 1967/24 AVATUD ALLIKAS
 UPDATE chapters SET body = REPLACE(body, 'kka väl- ja" (J', 'kka välja" (J'), updated_at = UTC_TIMESTAMP()
@@ -526,20 +602,32 @@ UPDATE chapters SET search_text = REPLACE(search_text, ' jumala po ja inimese', 
 WHERE id = 98 AND document_id = 4 AND LOCATE(BINARY ' jumala po ja inimese', BINARY search_text) > 0;
 
 -- 1968/18 UUS LOOTUS
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 99 AND document_id = 4 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'Jumala vaimu templiks', 'Jumala Vaimu templiks'), updated_at = UTC_TIMESTAMP()
 WHERE id = 99 AND document_id = 4 AND LOCATE(BINARY 'Jumala vaimu templiks', BINARY body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'oma kir- ja, mi', 'oma kirja, mi'), updated_at = UTC_TIMESTAMP()
 WHERE id = 99 AND document_id = 4 AND LOCATE(BINARY 'oma kir- ja, mi', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('nende <span class="page-mark" title="Lehekülg 164">164</span> -164-<span class="unsure" title="Ebakindel sõna">[?]</span></p>', CHAR(10 USING utf8mb4), '<p>Uus lootus</p>', CHAR(10 USING utf8mb4), '<p>inimeste'), 'nende <span class="page-mark" title="Lehekülg 164">164</span> inimeste'), updated_at = UTC_TIMESTAMP()
+WHERE id = 99 AND document_id = 4 AND LOCATE(BINARY CONCAT('nende <span class="page-mark" title="Lehekülg 164">164</span> -164-<span class="unsure" title="Ebakindel sõna">[?]</span></p>', CHAR(10 USING utf8mb4), '<p>Uus lootus</p>', CHAR(10 USING utf8mb4), '<p>inimeste'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'innitab kirjutam', 'innitab kiri:kirja kirjutam'), updated_at = UTC_TIMESTAMP()
 WHERE id = 99 AND document_id = 4 AND LOCATE(BINARY 'innitab kirjutam', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'oma kir ja mil', 'oma kirja mil'), updated_at = UTC_TIMESTAMP()
 WHERE id = 99 AND document_id = 4 AND LOCATE(BINARY 'oma kir ja mil', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, ' 164 uus lootus', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 99 AND document_id = 4 AND LOCATE(BINARY ' 164 uus lootus', BINARY search_text) > 0;
 
 -- 1968/19 HEADUS EI HÄVI
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 100 AND document_id = 4 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'sid väl- ja kah', 'sid välja kah'), updated_at = UTC_TIMESTAMP()
 WHERE id = 100 AND document_id = 4 AND LOCATE(BINARY 'sid väl- ja kah', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('evangeeliumi <span class="page-mark" title="Lehekülg 177">177</span> -177<span class="unsure" title="Ebakindel sõna">[?]</span>-</p>', CHAR(10 USING utf8mb4), '<p><em>Headus ei hävi</em></p>', CHAR(10 USING utf8mb4), '<p>on endast'), 'evangeeliumi <span class="page-mark" title="Lehekülg 177">177</span> on endast'), updated_at = UTC_TIMESTAMP()
+WHERE id = 100 AND document_id = 4 AND LOCATE(BINARY CONCAT('evangeeliumi <span class="page-mark" title="Lehekülg 177">177</span> -177<span class="unsure" title="Ebakindel sõna">[?]</span>-</p>', CHAR(10 USING utf8mb4), '<p><em>Headus ei hävi</em></p>', CHAR(10 USING utf8mb4), '<p>on endast'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'sid väl ja kah', 'sid välja kah'), updated_at = UTC_TIMESTAMP()
 WHERE id = 100 AND document_id = 4 AND LOCATE(BINARY 'sid väl ja kah', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, '177 headus ei hävi ', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 100 AND document_id = 4 AND LOCATE(BINARY '177 headus ei hävi ', BINARY search_text) > 0;
 
 -- 1968/20 KOHTUMINE RISTI ALL
 UPDATE chapters SET body = REPLACE(body, 'iks pidi- surema ris', 'iks pidi surema ris'), updated_at = UTC_TIMESTAMP()
@@ -598,12 +686,18 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'nti väl ja sur', 'nti v
 WHERE id = 111 AND document_id = 4 AND LOCATE(BINARY 'nti väl ja sur', BINARY search_text) > 0;
 
 -- 1968/31 OLED SINA SEE ?
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 112 AND document_id = 4 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'use vil- ja. Si', 'use vilja. Si'), updated_at = UTC_TIMESTAMP()
 WHERE id = 112 AND document_id = 4 AND LOCATE(BINARY 'use vil- ja. Si', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('Jo-<span class="page-mark" title="Lehekülg 286">286</span> -286<span class="unsure" title="Ebakindel sõna">[?]</span>-</p>', CHAR(10 USING utf8mb4), '<p><em>Oled sina see?</em></p>', CHAR(10 USING utf8mb4), '<p>hannes kõrbesse'), 'Johannes <span class="page-mark" title="Lehekülg 286">286</span> kõrbesse'), updated_at = UTC_TIMESTAMP()
+WHERE id = 112 AND document_id = 4 AND LOCATE(BINARY CONCAT('Jo-<span class="page-mark" title="Lehekülg 286">286</span> -286<span class="unsure" title="Ebakindel sõna">[?]</span>-</p>', CHAR(10 USING utf8mb4), '<p><em>Oled sina see?</em></p>', CHAR(10 USING utf8mb4), '<p>hannes kõrbesse'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, ':viitas visklabi', ':viitas vili:vilja visklabi'), updated_at = UTC_TIMESTAMP()
 WHERE id = 112 AND document_id = 4 AND LOCATE(BINARY ':viitas visklabi', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'use vil ja sii', 'use vilja sii'), updated_at = UTC_TIMESTAMP()
 WHERE id = 112 AND document_id = 4 AND LOCATE(BINARY 'use vil ja sii', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'jo 286 oled sina see hannes', 'johannes'), updated_at = UTC_TIMESTAMP()
+WHERE id = 112 AND document_id = 4 AND LOCATE(BINARY 'jo 286 oled sina see hannes', BINARY search_text) > 0;
 
 -- 1968/33 JULGUSE SALADUS
 UPDATE chapters SET body = REPLACE(body, 'inimese Poeg', 'Inimese Poeg'), updated_at = UTC_TIMESTAMP()
@@ -668,10 +762,18 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'uba jesa ja kau', 'uba j
 WHERE id = 121 AND document_id = 4 AND LOCATE(BINARY 'uba jesa ja kau', BINARY search_text) > 0;
 
 -- 1968/41 JUMALA TÜHISTATUD NÕU
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 122 AND document_id = 4 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, ' on va- ja vai', ' on vaja vai'), updated_at = UTC_TIMESTAMP()
 WHERE id = 122 AND document_id = 4 AND LOCATE(BINARY ' on va- ja vai', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('ini-<span class="page-mark" title="Lehekülg 391">391</span> -391-<span class="unsure" title="Ebakindel sõna">[?]</span></p>', CHAR(10 USING utf8mb4), '<p><em>Jumala tühistatud nõu</em></p>', CHAR(10 USING utf8mb4), '<p>mesi, kes'), 'inimesi, <span class="page-mark" title="Lehekülg 391">391</span> kes'), updated_at = UTC_TIMESTAMP()
+WHERE id = 122 AND document_id = 4 AND LOCATE(BINARY CONCAT('ini-<span class="page-mark" title="Lehekülg 391">391</span> -391-<span class="unsure" title="Ebakindel sõna">[?]</span></p>', CHAR(10 USING utf8mb4), '<p><em>Jumala tühistatud nõu</em></p>', CHAR(10 USING utf8mb4), '<p>mesi, kes'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'aäda on va ja vaid jä', 'aäda on vaja vaid jä'), updated_at = UTC_TIMESTAMP()
 WHERE id = 122 AND document_id = 4 AND LOCATE(BINARY 'aäda on va ja vaid jä', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'tühistama:tühistab:tühistada:tühistanud:tühistas:tühistasid:tühistatud', 'tühistama:tühistab:tühistada:tühistanud:tühistas:tühistasid'), updated_at = UTC_TIMESTAMP()
+WHERE id = 122 AND document_id = 4 AND LOCATE(BINARY 'tühistama:tühistab:tühistada:tühistanud:tühistas:tühistasid:tühistatud', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'ini 391 jumala tühistatud nõu mesi', 'inimesi'), updated_at = UTC_TIMESTAMP()
+WHERE id = 122 AND document_id = 4 AND LOCATE(BINARY 'ini 391 jumala tühistatud nõu mesi', BINARY search_text) > 0;
 
 -- 1968/42 SUUR RÕÕM
 UPDATE chapters SET body = REPLACE(body, 'nas Õnnistegi- ja, ke', 'nas Õnnistegija, ke'), updated_at = UTC_TIMESTAMP()
@@ -888,6 +990,16 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'hva esinda ja las', 'hva
 WHERE id = 157 AND document_id = 5 AND LOCATE(BINARY 'hva esinda ja las', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'oli pääst ja iga', 'oli päästja iga'), updated_at = UTC_TIMESTAMP()
 WHERE id = 157 AND document_id = 5 AND LOCATE(BINARY 'oli pääst ja iga', BINARY search_text) > 0;
+
+-- 1969/33 SURMA KASULIKUD KAASLASED
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 158 AND document_id = 5 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('väär-<span class="page-mark" title="Lehekülg 283">283</span> - 203<span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Surma kasulikud kaaslased</em></p>', CHAR(10 USING utf8mb4), '<p>tusi õigesti'), 'väärtusi <span class="page-mark" title="Lehekülg 283">283</span> õigesti'), updated_at = UTC_TIMESTAMP()
+WHERE id = 158 AND document_id = 5 AND LOCATE(BINARY CONCAT('väär-<span class="page-mark" title="Lehekülg 283">283</span> - 203<span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Surma kasulikud kaaslased</em></p>', CHAR(10 USING utf8mb4), '<p>tusi õigesti'), BINARY body) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'kaaslane:kaaslased:kaaslaseks', 'kaaslane:kaaslaseks'), updated_at = UTC_TIMESTAMP()
+WHERE id = 158 AND document_id = 5 AND LOCATE(BINARY 'kaaslane:kaaslased:kaaslaseks', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'väär 203 surma kasulikud kaaslased tusi', 'väärtusi'), updated_at = UTC_TIMESTAMP()
+WHERE id = 158 AND document_id = 5 AND LOCATE(BINARY 'väär 203 surma kasulikud kaaslased tusi', BINARY search_text) > 0;
 
 -- 1969/34 LÕIKUSPÜHAKS
 UPDATE chapters SET body = REPLACE(body, 'ist leivavil- ja.Kõi', 'ist leivavilja.Kõi'), updated_at = UTC_TIMESTAMP()
@@ -1227,6 +1339,14 @@ WHERE id = 232 AND document_id = 7 AND LOCATE(BINARY 'nud kuri:kurjad kus', BINA
 UPDATE chapters SET search_text = REPLACE(search_text, ' ja kur ja suh', ' ja kurja suh'), updated_at = UTC_TIMESTAMP()
 WHERE id = 232 AND document_id = 7 AND LOCATE(BINARY ' ja kur ja suh', BINARY search_text) > 0;
 
+-- 1971/20 LOTI PÄÄSTMINE
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 233 AND document_id = 7 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('üsna <span class="page-mark" title="Lehekülg 168">168</span> - 168<span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Loti päästmine</em></p>', CHAR(10 USING utf8mb4), '<p>tavaline'), 'üsna <span class="page-mark" title="Lehekülg 168">168</span> tavaline'), updated_at = UTC_TIMESTAMP()
+WHERE id = 233 AND document_id = 7 AND LOCATE(BINARY CONCAT('üsna <span class="page-mark" title="Lehekülg 168">168</span> - 168<span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p><em>Loti päästmine</em></p>', CHAR(10 USING utf8mb4), '<p>tavaline'), BINARY body) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, ' 168 loti päästmine', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 233 AND document_id = 7 AND LOCATE(BINARY ' 168 loti päästmine', BINARY search_text) > 0;
+
 -- 1971/21 HUKKUMINE ÕIGEL TEEL
 UPDATE chapters SET body = REPLACE(body, 'naise-</em> <em>ja', 'naise ja'), updated_at = UTC_TIMESTAMP()
 WHERE id = 234 AND document_id = 7 AND LOCATE(BINARY 'naise-</em> <em>ja', BINARY body) > 0;
@@ -1326,16 +1446,22 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'änu jumala le et ', 'ä
 WHERE id = 245 AND document_id = 8 AND LOCATE(BINARY 'änu jumala le et ', BINARY search_text) > 0;
 
 -- 1972/2 TEE UUELE ELULE
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 246 AND document_id = 8 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'ad. Ka-dunud poj', 'ad. Kadunud poj'), updated_at = UTC_TIMESTAMP()
 WHERE id = 246 AND document_id = 8 AND LOCATE(BINARY 'ad. Ka-dunud poj', BINARY body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'iti Jumala-t lau', 'iti Jumalat lau'), updated_at = UTC_TIMESTAMP()
 WHERE id = 246 AND document_id = 8 AND LOCATE(BINARY 'iti Jumala-t lau', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('ar-</p>', CHAR(10 USING utf8mb4), '<p>EEKBL OLEVISTE KOGUDUS RAAMATUKOGU. NR. ..................</p>', CHAR(10 USING utf8mb4), '<p><span class="page-mark" title="Lehekülg 17">17</span> vama neist'), 'arvama <span class="page-mark" title="Lehekülg 17">17</span> neist'), updated_at = UTC_TIMESTAMP()
+WHERE id = 246 AND document_id = 8 AND LOCATE(BINARY CONCAT('ar-</p>', CHAR(10 USING utf8mb4), '<p>EEKBL OLEVISTE KOGUDUS RAAMATUKOGU. NR. ..................</p>', CHAR(10 USING utf8mb4), '<p><span class="page-mark" title="Lehekülg 17">17</span> vama neist'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'dad dunuma:dunud eksi', 'dad eksi'), updated_at = UTC_TIMESTAMP()
 WHERE id = 246 AND document_id = 8 AND LOCATE(BINARY 'dad dunuma:dunud eksi', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'iti jumala t lau', 'iti jumalat lau'), updated_at = UTC_TIMESTAMP()
 WHERE id = 246 AND document_id = 8 AND LOCATE(BINARY 'iti jumala t lau', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'jad ka dunud poj', 'jad kadunud poj'), updated_at = UTC_TIMESTAMP()
 WHERE id = 246 AND document_id = 8 AND LOCATE(BINARY 'jad ka dunud poj', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'ar eekbl oleviste kogudus raamatukogu nr vama', 'arvama'), updated_at = UTC_TIMESTAMP()
+WHERE id = 246 AND document_id = 8 AND LOCATE(BINARY 'ar eekbl oleviste kogudus raamatukogu nr vama', BINARY search_text) > 0;
 
 -- 1972/3 TÕELINE USKLIKKUS
 UPDATE chapters SET body = REPLACE(body, 'patuste päästjast', 'patuste Päästjast'), updated_at = UTC_TIMESTAMP()
@@ -1374,14 +1500,22 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'ist vil ja kas', 'ist vi
 WHERE id = 251 AND document_id = 8 AND LOCATE(BINARY 'ist vil ja kas', BINARY search_text) > 0;
 
 -- 1972/8 KAKS VÕIMALUST
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 252 AND document_id = 8 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, ' ja Maar- ja lah', ' ja Maarja lah'), updated_at = UTC_TIMESTAMP()
 WHERE id = 252 AND document_id = 8 AND LOCATE(BINARY ' ja Maar- ja lah', BINARY body) > 0;
 UPDATE chapters SET body = REPLACE(body, ' on va- ja and', ' on vaja and'), updated_at = UTC_TIMESTAMP()
 WHERE id = 252 AND document_id = 8 AND LOCATE(BINARY ' on va- ja and', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('valitsek-<span class="page-mark" title="Lehekülg 76">76</span> - 78 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p>Kaks võimalust</p>', CHAR(10 USING utf8mb4), '<p>sid tema'), 'valitseksid <span class="page-mark" title="Lehekülg 76">76</span> tema'), updated_at = UTC_TIMESTAMP()
+WHERE id = 252 AND document_id = 8 AND LOCATE(BINARY CONCAT('valitsek-<span class="page-mark" title="Lehekülg 76">76</span> - 78 <span class="unsure" title="Ebakindel sõna">[?]</span> -</p>', CHAR(10 USING utf8mb4), '<p>Kaks võimalust</p>', CHAR(10 USING utf8mb4), '<p>sid tema'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'meil on va ja anda tõ', 'meil on vaja anda tõ'), updated_at = UTC_TIMESTAMP()
 WHERE id = 252 AND document_id = 8 AND LOCATE(BINARY 'meil on va ja anda tõ', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, ' ja maar ja lah', ' ja maarja lah'), updated_at = UTC_TIMESTAMP()
 WHERE id = 252 AND document_id = 8 AND LOCATE(BINARY ' ja maar ja lah', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'ida valitsema:valitseb:valitseda:valitseks var', 'ida valitsema:valitseb:valitseda:valitseks:valitseksid var'), updated_at = UTC_TIMESTAMP()
+WHERE id = 252 AND document_id = 8 AND LOCATE(BINARY 'ida valitsema:valitseb:valitseda:valitseks var', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'valitsek 78 kaks võimalust sid', 'valitseksid'), updated_at = UTC_TIMESTAMP()
+WHERE id = 252 AND document_id = 8 AND LOCATE(BINARY 'valitsek 78 kaks võimalust sid', BINARY search_text) > 0;
 
 -- 1972/10 PUHTAD SÕNA PÄRAST
 UPDATE chapters SET body = REPLACE(body, 'neid pühakirja kohti', 'neid Pühakirja kohti'), updated_at = UTC_TIMESTAMP()
@@ -1504,12 +1638,16 @@ UPDATE chapters SET search_text = REPLACE(search_text, ' on jumala l vee', ' on 
 WHERE id = 263 AND document_id = 8 AND LOCATE(BINARY ' on jumala l vee', BINARY search_text) > 0;
 
 -- 1972/20 JUMALAST JUHITUD
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 264 AND document_id = 8 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, ' ja Maar- ja läh', ' ja Maarja läh'), updated_at = UTC_TIMESTAMP()
 WHERE id = 264 AND document_id = 8 AND LOCATE(BINARY ' ja Maar- ja läh', BINARY body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'mis lubava-d ini', 'mis lubavad ini'), updated_at = UTC_TIMESTAMP()
 WHERE id = 264 AND document_id = 8 AND LOCATE(BINARY 'mis lubava-d ini', BINARY body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'nud ülitarga-sti, as', 'nud ülitargasti, as'), updated_at = UTC_TIMESTAMP()
 WHERE id = 264 AND document_id = 8 AND LOCATE(BINARY 'nud ülitarga-sti, as', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('osa-<span class="page-mark" title="Lehekülg 200">200</span> - 2 00 -</p>', CHAR(10 USING utf8mb4), '<p><em>Jumalast juhitud</em></p>', CHAR(10 USING utf8mb4), '<p>duses sellega'), 'osaduses <span class="page-mark" title="Lehekülg 200">200</span> sellega'), updated_at = UTC_TIMESTAMP()
+WHERE id = 264 AND document_id = 8 AND LOCATE(BINARY CONCAT('osa-<span class="page-mark" title="Lehekülg 200">200</span> - 2 00 -</p>', CHAR(10 USING utf8mb4), '<p><em>Jumalast juhitud</em></p>', CHAR(10 USING utf8mb4), '<p>duses sellega'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'ülitark:ülitarga ', ''), updated_at = UTC_TIMESTAMP()
 WHERE id = 264 AND document_id = 8 AND LOCATE(BINARY 'ülitark:ülitarga ', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'vad lubama:luba:lubanud:lubatakse läh', 'vad lubama:luba:lubanud:lubatakse:lubavad läh'), updated_at = UTC_TIMESTAMP()
@@ -1520,6 +1658,8 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'nud ülitarga sti ase', 
 WHERE id = 264 AND document_id = 8 AND LOCATE(BINARY 'nud ülitarga sti ase', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'mis lubava d ini', 'mis lubavad ini'), updated_at = UTC_TIMESTAMP()
 WHERE id = 264 AND document_id = 8 AND LOCATE(BINARY 'mis lubava d ini', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, 'osa 2 00 jumalast juhitud duses', 'osaduses'), updated_at = UTC_TIMESTAMP()
+WHERE id = 264 AND document_id = 8 AND LOCATE(BINARY 'osa 2 00 jumalast juhitud duses', BINARY search_text) > 0;
 
 -- 1972/21 EKSIMINE TÜHJUSES
 UPDATE chapters SET body = REPLACE(body, 'nde aha-stusest nin', 'nde ahastusest nin'), updated_at = UTC_TIMESTAMP()
@@ -1630,12 +1770,18 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'ures on va ja kindlal', 
 WHERE id = 283 AND document_id = 9 AND LOCATE(BINARY 'ures on va ja kindlal', BINARY search_text) > 0;
 
 -- 1973/12 HOIATUS VÕÕRA IKKE EEST
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 284 AND document_id = 9 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'ulus ei jä-ä rahule ', 'ulus ei jää rahule '), updated_at = UTC_TIMESTAMP()
 WHERE id = 284 AND document_id = 9 AND LOCATE(BINARY 'ulus ei jä-ä rahule ', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('pühale <span class="page-mark" title="Lehekülg 108">108</span> - lo8 -</p>', CHAR(10 USING utf8mb4), '<p><em>Hoiatus võõra ikke eest</em></p>', CHAR(10 USING utf8mb4), '<p>tööle'), 'pühale <span class="page-mark" title="Lehekülg 108">108</span> tööle'), updated_at = UTC_TIMESTAMP()
+WHERE id = 284 AND document_id = 9 AND LOCATE(BINARY CONCAT('pühale <span class="page-mark" title="Lehekülg 108">108</span> - lo8 -</p>', CHAR(10 USING utf8mb4), '<p><em>Hoiatus võõra ikke eest</em></p>', CHAR(10 USING utf8mb4), '<p>tööle'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'jääma:jääb:jääda:jääks:jäänud', 'jääma:jää:jääb:jääda:jääks:jäänud'), updated_at = UTC_TIMESTAMP()
 WHERE id = 284 AND document_id = 9 AND LOCATE(BINARY 'jääma:jääb:jääda:jääks:jäänud', BINARY search_text) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'ulus ei jä ä rahule ', 'ulus ei jää rahule '), updated_at = UTC_TIMESTAMP()
 WHERE id = 284 AND document_id = 9 AND LOCATE(BINARY 'ulus ei jä ä rahule ', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, ' lo8 hoiatus võõra ikke eest', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 284 AND document_id = 9 AND LOCATE(BINARY ' lo8 hoiatus võõra ikke eest', BINARY search_text) > 0;
 
 -- 1973/13 ELAVA JUMALA TEMPEL
 UPDATE chapters SET body = REPLACE(body, 'kõigeväeline Issand', 'Kõigeväeline Issand'), updated_at = UTC_TIMESTAMP()
@@ -1746,10 +1892,16 @@ UPDATE chapters SET search_text = REPLACE(search_text, 'iis kur ja kui', 'iis ku
 WHERE id = 300 AND document_id = 10 AND LOCATE(BINARY 'iis kur ja kui', BINARY search_text) > 0;
 
 -- 1974/5 ARMU JA RAHU
+UPDATE chapters SET body = REPLACE(body, CHAR(13 USING utf8mb4), '')
+WHERE id = 301 AND document_id = 10 AND LOCATE(CHAR(13 USING utf8mb4), body) > 0;
 UPDATE chapters SET body = REPLACE(body, 'ese kir- ja Tes', 'ese kirja Tes'), updated_at = UTC_TIMESTAMP()
 WHERE id = 301 AND document_id = 10 AND LOCATE(BINARY 'ese kir- ja Tes', BINARY body) > 0;
+UPDATE chapters SET body = REPLACE(body, CONCAT('on <span class="page-mark" title="Lehekülg 51">51</span> &#92;- 51 -</p>', CHAR(10 USING utf8mb4), '<p><em>Armu ja rahu</em></p>', CHAR(10 USING utf8mb4), '<p>vaja endi'), 'on <span class="page-mark" title="Lehekülg 51">51</span> vaja endi'), updated_at = UTC_TIMESTAMP()
+WHERE id = 301 AND document_id = 10 AND LOCATE(BINARY CONCAT('on <span class="page-mark" title="Lehekülg 51">51</span> &#92;- 51 -</p>', CHAR(10 USING utf8mb4), '<p><em>Armu ja rahu</em></p>', CHAR(10 USING utf8mb4), '<p>vaja endi'), BINARY body) > 0;
 UPDATE chapters SET search_text = REPLACE(search_text, 'ese kir ja tes', 'ese kirja tes'), updated_at = UTC_TIMESTAMP()
 WHERE id = 301 AND document_id = 10 AND LOCATE(BINARY 'ese kir ja tes', BINARY search_text) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, ' 51 armu ja rahu', ''), updated_at = UTC_TIMESTAMP()
+WHERE id = 301 AND document_id = 10 AND LOCATE(BINARY ' 51 armu ja rahu', BINARY search_text) > 0;
 
 -- 1974/7 KRISTUSE KOGUDUSE ÜKSMEEL
 UPDATE chapters SET body = REPLACE(body, ' ja väl- ja sur', ' ja välja sur'), updated_at = UTC_TIMESTAMP()
@@ -1868,6 +2020,12 @@ WHERE id = 321 AND document_id = 10 AND LOCATE(BINARY 'meie lunastaja Jeesuse', 
 -- 1975/1 EESKUJULIK ALGUS
 UPDATE chapters SET body = REPLACE(body, 'ka vahemees üks', 'ka Vahemees üks'), updated_at = UTC_TIMESTAMP()
 WHERE id = 322 AND document_id = 11 AND LOCATE(BINARY 'ka vahemees üks', BINARY body) > 0;
+
+-- 1975/2 JUMALA TEGU
+UPDATE chapters SET body = REPLACE(body, '12.01.1975.a. - 10 -', '12.01.1975.a.'), updated_at = UTC_TIMESTAMP()
+WHERE id = 323 AND document_id = 11 AND LOCATE(BINARY '12.01.1975.a. - 10 -', BINARY body) > 0;
+UPDATE chapters SET search_text = REPLACE(search_text, '1 1975 a 10 jeesus ', '1 1975 a jeesus '), updated_at = UTC_TIMESTAMP()
+WHERE id = 323 AND document_id = 11 AND LOCATE(BINARY '1 1975 a 10 jeesus ', BINARY search_text) > 0;
 
 -- 1975/5 KOLM RISTI KOLGATAL
 UPDATE chapters SET body = REPLACE(body, 'va-</em> <em>ja', 'vaja'), updated_at = UTC_TIMESTAMP()
