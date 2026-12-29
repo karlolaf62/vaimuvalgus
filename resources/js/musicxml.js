@@ -177,14 +177,29 @@ function verseText(syllables, chords) {
     return lines.map((line) => line.replace(/\s+/g, ' ').trim()).join('\n');
 }
 
-function readTitle(root) {
+// Noodilehele trükitud tekst (type: title, composer)
+function readCredit(root, type) {
     const credit = Array.from(root.querySelectorAll('credit'))
-        .find((element) => textOf(element, 'credit-type') === 'title');
-    const title = (credit && textOf(credit, 'credit-words'))
-        || textOf(root, 'movement-title')
-        || textOf(root, 'work-title');
+        .find((element) => textOf(element, 'credit-type') === type);
 
-    return title === 'Untitled score' ? '' : title.replace(/[{}]/g, '').replace(/\s+/g, ' ');
+    return credit ? textOf(credit, 'credit-words') : '';
+}
+
+// ChordPro direktiivi väärtus peab olema ühel real ja ilma looksulgudeta
+const cleanValue = (value) => value.replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+
+function readTitle(root) {
+    const title = readCredit(root, 'title') || textOf(root, 'movement-title') || textOf(root, 'work-title');
+
+    return title === 'Untitled score' ? '' : cleanValue(title);
+}
+
+// Viisi autor: lehele trükitud nimi on tähtsam kui faili metaandmed (need võivad erineda)
+function readComposer(root) {
+    const composer = readCredit(root, 'composer') || textOf(root, 'creator[type="composer"]');
+
+    // MuseScore'i täitmata välja vaiketekst
+    return composer === 'Composer / arranger' ? '' : cleanValue(composer);
 }
 
 // Mažoor või minoor: kui fail seda ei ütle, otsustab laulu viimane akord
@@ -224,7 +239,12 @@ export function musicXmlToChordPro(xml) {
 
     const title = readTitle(root);
     const key = readKey(root, chords);
-    const header = [title && `{title: ${title}}`, key && `{key: ${key}}`].filter(Boolean).join('\n');
+    const composer = readComposer(root);
+    const header = [
+        title && `{title: ${title}}`,
+        composer && `{composer: ${composer}}`,
+        key && `{key: ${key}}`,
+    ].filter(Boolean).join('\n');
 
     return [header, ...verses.map((syllables) => verseText(syllables, chords))].filter(Boolean).join('\n\n');
 }

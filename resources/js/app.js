@@ -5,6 +5,9 @@ import '../sass/app.scss';
 // Suurte PDF-failide üleslaadimine tükkidena (viidete vorm halduses)
 import './chunked-upload.js';
 
+// Küpsiste nõusoleku dialoog; Google Analytics laaditakse ainult nõusolekul
+import './cookie-consent.js';
+
 // Kinnituse küsimine vormidel, millel on atribuut data-confirm (nt kustutamine)
 document.addEventListener('submit', (event) => {
     const message = event.target.dataset?.confirm;

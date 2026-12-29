@@ -128,13 +128,14 @@ Nupp **"Impordi"** avab dialoogi suure tekstiväljaga. Kleebitud tekst teisendat
   - tühjad read → uus laulu osa,
   - read nagu `Refr.`, `Refrään:`, `Chorus:` → refrään,
   - `1.`, `2.` rea alguses → salm,
-  - ChordPro direktiivid `{title:}`, `{key:}`, `{capo:}`, `{start_of_chorus}` / `{end_of_chorus}` → vastavad väljad ja osad.
-- Pealkiri, helistik ja kapodaster täidetakse vormil ainult siis, kui need on tühjad.
+  - ChordPro direktiivid `{title:}`, `{composer:}`, `{key:}`, `{capo:}`, `{start_of_chorus}` / `{end_of_chorus}` → vastavad väljad ja osad.
+- Pealkiri, viisi autor, helistik ja kapodaster täidetakse vormil ainult siis, kui need on tühjad.
 - Teisendusloogika on failis `chords-core.js`. Serveripoolset massimporti ei tehta.
 - **MusicXML** (lisatud 27.12.2026): nupp "Vali MusicXML fail…" loeb MuseScore Studiost eksporditud `.musicxml` faili brauseris (`musicxml.js`) ja paneb ChordPro teksti dialoogi tekstivälja, kus seda saab enne importi parandada.
   - Rea vahetus tuleb noodirea vahetusest, salm laulusõnade numbrist; salmi number ("1.") eemaldatakse.
   - Suured ja väikesed tähed jäävad nii, nagu need noodis on.
   - Refrääni ei tuvastata (see jääb 1. salmi osaks); ilma sõnadeta noodiread jäetakse vahele.
+  - Viisi autor võetakse noodilehele trükitud nimest; kui seda pole, siis faili metaandmetest.
   - Pakitud `.mxl` faile ei toetata.
 
 ### 3.6 Refrääni viide

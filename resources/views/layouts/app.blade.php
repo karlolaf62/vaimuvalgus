@@ -1,12 +1,6 @@
 <!doctype html>
 <html lang="et">
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KCH5S25L"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-    </script>
     @include('layouts.partials.head')
 </head>
 <body class="d-flex flex-column min-vh-100 @yield('body_class')">
@@ -73,12 +67,22 @@
 
     <footer class="border-top py-3 small text-body-secondary site-footer">
         <div class="container d-flex flex-wrap justify-content-between gap-2">
-            <span>{{ config('app.name') }}</span>
+            <span>
+                {{ config('app.name') }} · Autoriõigused kuuluvad materjalide autoritele või teistele õiguste omajatele,
+                kui ei ole märgitud teisiti.
+            </span>
+            <span class="d-flex flex-wrap column-gap-3">
+                <a href="{{ route('copyright') }}" class="link-secondary">Autoriõigus</a>
+                <a href="{{ route('privacy') }}" class="link-secondary">Privaatsus</a>
+                {{-- Avab küpsiste nõusoleku dialoogi uuesti (resources/js/cookie-consent.js) --}}
+                <button type="button" class="btn btn-sm btn-link link-secondary p-0 border-0" data-cookie-settings>Küpsiste seaded</button>
+            </span>
             {{-- Halduse link on alati nähtav; sisselogimata kasutaja suunatakse sisselogimislehele --}}
             <a href="{{ route('admin.dashboard') }}" class="link-secondary" rel="nofollow">Haldus</a>
         </div>
     </footer>
 
+    @include('partials.cookie-consent')
     @include('layouts.partials.scripts')
 </body>
 </html>

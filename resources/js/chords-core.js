@@ -126,7 +126,7 @@ function chordProLine(line) {
 /**
  * Teisendab kleebitud laulu teksti redaktori HTML-iks.
  *
- * @returns {{ html: string, meta: { title?: string, key?: string, capo?: number } }}
+ * @returns {{ html: string, meta: { title?: string, composer?: string, key?: string, capo?: number } }}
  */
 export function parseSongText(text) {
     const meta = {};
@@ -184,6 +184,8 @@ export function parseSongText(text) {
 
                 if (['title', 't'].includes(name)) {
                     meta.title = value;
+                } else if (name === 'composer') {
+                    meta.composer = value;
                 } else if (['key', 'k'].includes(name)) {
                     meta.key = value;
                 } else if (name === 'capo' && /^\d{1,2}$/.test(value)) {

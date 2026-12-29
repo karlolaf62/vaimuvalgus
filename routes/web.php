@@ -33,6 +33,10 @@ Route::get('/laul/{song:slug}', [SongController::class, 'show'])->name('songs.sh
 Route::get('/autorid', [AuthorController::class, 'index'])->name('authors.index');
 Route::get('/autor/{author:slug}', [AuthorController::class, 'show'])->name('authors.show');
 
+// Infolehed (lingid jaluses)
+Route::view('/autorioigus', 'info.copyright')->name('copyright');
+Route::view('/privaatsus', 'info.privacy')->name('privacy');
+
 // Sisselogimine; registreerimine, parooli lähtestamine ja e-posti kinnitamine on välja lülitatud
 Auth::routes([
     'register' => false,

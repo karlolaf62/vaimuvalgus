@@ -287,6 +287,7 @@ export function registerChordsPlugin(tinymce) {
                     });
 
                     fillEmptyField('title', meta.title);
+                    fillEmptyField('music_author', meta.composer);
                     fillEmptyField('music_key', meta.key && KEY_PATTERN.test(meta.key) ? meta.key : undefined);
                     fillEmptyField('capo', meta.capo);
 
