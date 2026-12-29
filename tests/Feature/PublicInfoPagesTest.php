@@ -42,7 +42,10 @@ class PublicInfoPagesTest extends TestCase
             ->assertSee(route('privacy'), false)
             ->assertSee(route('copyright'), false)
             // Google'i skripti tohib laadida ainult cookie-consent.js pärast nõusolekut
-            ->assertDontSee('googletagmanager.com', false);
+            ->assertDontSee('googletagmanager.com', false)
+            // Ikoonid tulevad saidi enda serverist, mitte CDN-ist
+            ->assertSee('vendor/bootstrap-icons/bootstrap-icons.min.css', false)
+            ->assertDontSee('cdn.jsdelivr.net', false);
     }
 
     public function test_admin_login_page_keeps_working(): void

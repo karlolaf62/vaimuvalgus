@@ -353,6 +353,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"bootstrap-icons@npm:^1.13.2":
+  version: 1.13.2
+  resolution: "bootstrap-icons@npm:1.13.2"
+  checksum: 10c0/865f6e036836432cbbf7587406a2822674bcb79d4e5f454c081d6c664ee3b429ec9e5807851be6245a2059be32055790a6e23cceacc1badd38d2d271aff9c77b
+  languageName: node
+  linkType: hard
+
 "bootstrap@npm:^5.3.9":
   version: 5.3.9
   resolution: "bootstrap@npm:5.3.9"
@@ -1020,6 +1027,7 @@ __metadata:
     "@laravel/multiplex": "npm:^0.4.1"
     "@popperjs/core": "npm:^2.11.8"
     bootstrap: "npm:^5.3.9"
+    bootstrap-icons: "npm:^1.13.2"
     concurrently: "npm:^10.0.3"
     sass: "npm:^1.56.1"
     tinymce: "npm:^8"

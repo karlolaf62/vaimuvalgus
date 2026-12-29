@@ -87,8 +87,7 @@
         <h2 class="h5 mt-4">Muud andmed</h2>
         <p>
             Saidi toimimiseks ja turvalisuse tagamiseks töötleb server külastaja IP-aadressi ja brauseri andmeid
-            (seanss ja serveri logid). Ikoonide font laaditakse jsDelivri serverist, mis näeb seejuures samuti
-            külastaja IP-aadressi. Töötlemise alus on meie õigustatud huvi hoida sait töökorras ja turvalisena.
+            (seanss ja serveri logid). Töötlemise alus on meie õigustatud huvi hoida sait töökorras ja turvalisena.
         </p>
 
         <h2 class="h5 mt-4">Sinu õigused</h2>
